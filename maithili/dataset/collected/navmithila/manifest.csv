@@ -1,0 +1,156 @@
+timestamp,url,filename,words,status
+,http://www.navmithila.com/2014/11/blog-post_26.html,,0,no_snapshot
+,http://www.navmithila.com/2014/11/blog-post_27.html,,0,no_snapshot
+,http://www.navmithila.com/2014/12/14.html,,0,no_snapshot
+,http://www.navmithila.com/2014/12/blog-post_17.html,,0,no_snapshot
+,http://www.navmithila.com/2016/01/blog-post.html,,0,no_snapshot
+,http://www.navmithila.com/2016/01/blog-post_6.html,,0,no_snapshot
+,http://www.navmithila.com/2016/03/blog-post_14.html,,0,no_snapshot
+,http://www.navmithila.com/2016/03/blog-post_21.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/14-15-2016.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/29.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/blog-post_13.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/blog-post_20.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/blog-post_23.html,,0,no_snapshot
+,http://www.navmithila.com/2016/05/blog-post_31.html,,0,no_snapshot
+,http://www.navmithila.com/2016/06/blog-post.html,,0,no_snapshot
+,http://www.navmithila.com/2016/06/blog-post_16.html,,0,no_snapshot
+,http://www.navmithila.com/2016/06/blog-post_17.html,,0,no_snapshot
+,http://www.navmithila.com/2016/06/blog-post_24.html,,0,no_snapshot
+,http://www.navmithila.com/2016/06/blog-post_27.html,,0,no_snapshot
+,http://www.navmithila.com/2016/07/2_25.html,,0,no_snapshot
+,http://www.navmithila.com/2016/07/blog-post.html,,0,no_snapshot
+,http://www.navmithila.com/2016/07/blog-post_18.html,,0,no_snapshot
+,http://www.navmithila.com/2016/07/blog-post_23.html,,0,no_snapshot
+,http://www.navmithila.com/2014/12/blog-post_38.html,,0,lookup_failed
+,http://www.navmithila.com/2015/01/blog-post.html,,0,lookup_failed
+,http://www.navmithila.com/2015/01/blog-post_66.html,,0,lookup_failed
+,http://www.navmithila.com/2016/07/blog-post_29.html,,0,lookup_failed
+,http://www.navmithila.com/2016/08/blog-post_30.html,,0,lookup_failed
+,http://www.navmithila.com/2016/11/27.html,,0,lookup_failed
+20170426084333,http://www.navmithila.com/2014/10/blog-post_21.html,2014_10_blog-post_21.txt,389,ok
+20150312073530,http://www.navmithila.com:80/2014/10/blog-post_25.html,2014_10_blog-post_25.txt,229,ok
+20150312073535,http://www.navmithila.com:80/2014/11/blog-post.html,2014_11_blog-post.txt,237,ok
+20150312071202,http://www.navmithila.com:80/2014/11/blog-post_17.html,2014_11_blog-post_17.txt,646,ok
+20150312142527,http://www.navmithila.com:80/2014/12/blog-post_21.html,2014_12_blog-post_21.txt,85,ok
+20150312142532,http://www.navmithila.com:80/2014/12/blog-post_24.html,2014_12_blog-post_24.txt,467,ok
+20150312142539,http://www.navmithila.com:80/2014/12/blog-post_25.html,2014_12_blog-post_25.txt,122,ok
+20150312142545,http://www.navmithila.com:80/2014/12/blog-post_27.html,2014_12_blog-post_27.txt,147,ok
+20150311175032,http://www.navmithila.com:80/2014/12/blog-post_29.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150311175032id_/http://www.navmithila.com:80/2014/12/blog-post_29.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142551,http://www.navmithila.com:80/2014/12/blog-post_31.html,2014_12_blog-post_31.txt,717,ok
+20150312142202,http://www.navmithila.com:80/2014/12/blog-post_38.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142202id_/http://www.navmithila.com:80/2014/12/blog-post_38.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142314,http://www.navmithila.com:80/2014/12/blog-post_41.html,2014_12_blog-post_41.txt,196,ok
+20150312142557,http://www.navmithila.com:80/2014/12/blog-post_49.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142557id_/http://www.navmithila.com:80/2014/12/blog-post_49.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142319,http://www.navmithila.com:80/2014/12/blog-post_66.html,2014_12_blog-post_66.txt,568,ok
+20150312142324,http://www.navmithila.com:80/2015/01/14-15.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142324id_/http://www.navmithila.com:80/2015/01/14-15.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142329,http://www.navmithila.com:80/2015/01/blog-post.html,2015_01_blog-post.txt,704,ok
+20150312142334,http://www.navmithila.com:80/2015/01/blog-post_21.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142334id_/http://www.navmithila.com:80/2015/01/blog-post_21.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142340,http://www.navmithila.com:80/2015/01/blog-post_4.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142340id_/http://www.navmithila.com:80/2015/01/blog-post_4.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142602,http://www.navmithila.com:80/2015/01/blog-post_66.html,2015_01_blog-post_66.txt,302,ok
+20150311175539,http://www.navmithila.com:80/2015/01/blog-post_71.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150311175539id_/http://www.navmithila.com:80/2015/01/blog-post_71.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150311175543,http://www.navmithila.com:80/2015/01/blog-post_79.html,2015_01_blog-post_79.txt,573,ok
+20150312142345,http://www.navmithila.com:80/2015/02/blog-post.html,2015_02_blog-post.txt,544,ok
+20150312142350,http://www.navmithila.com:80/2015/02/blog-post_19.html,2015_02_blog-post_19.txt,658,ok
+20150312142356,http://www.navmithila.com:80/2015/03/blog-post.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142356id_/http://www.navmithila.com:80/2015/03/blog-post.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20211101050133,http://www.navmithila.com/2015/08/blog-post_18.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20211101050133id_/http://www.navmithila.com/2015/08/blog-post_18.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160924100258,http://www.navmithila.com:80/2015/12/blog-post.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160924100258id_/http://www.navmithila.com:80/2015/12/blog-post.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160924195428,http://www.navmithila.com:80/2015/12/blog-post_11.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160924195428id_/http://www.navmithila.com:80/2015/12/blog-post_11.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160922100930,http://www.navmithila.com:80/2015/12/blog-post_8.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160922100930id_/http://www.navmithila.com:80/2015/12/blog-post_8.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20170708031240,http://www.navmithila.com/2016/01/2015.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20170708031240id_/http://www.navmithila.com/2016/01/2015.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20170708024353,http://www.navmithila.com/2016/01/24-31.html,2016_01_24-31.txt,382,ok
+20170708015736,http://www.navmithila.com/2016/01/blog-post_12.html,2016_01_blog-post_12.txt,573,ok
+20170708032753,http://www.navmithila.com/2016/01/blog-post_25.html,2016_01_blog-post_25.txt,755,ok
+20170708020120,http://www.navmithila.com/2016/01/blog-post_28.html,2016_01_blog-post_28.txt,362,ok
+20170708031920,http://www.navmithila.com/2016/02/blog-post.html,2016_02_blog-post.txt,1035,ok
+20160506065249,http://www.navmithila.com:80/2016/02/blog-post_11.html,2016_02_blog-post_11.txt,223,ok
+20170708021357,http://www.navmithila.com/2016/02/blog-post_5.html,2016_02_blog-post_5.txt,68,ok
+20170708014758,http://www.navmithila.com/2016/02/blog-post_77.html,2016_02_blog-post_77.txt,314,ok
+20170708031238,http://www.navmithila.com/2016/02/blog-post_8.html,2016_02_blog-post_8.txt,533,ok
+20171210001052,http://www.navmithila.com:80/2016/03/blog-post_59.html,2016_03_blog-post_59.txt,177,ok
+20170501182902,http://www.navmithila.com:80/2016/04/blog-post.html,2016_04_blog-post.txt,238,ok
+20171209235200,http://www.navmithila.com:80/2016/05/blog-post.html,2016_05_blog-post.txt,284,ok
+20160925111424,http://www.navmithila.com:80/2016/07/blog-post_26.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160925111424id_/http://www.navmithila.com:80/2016/07/blog-post_26.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160927075104,http://www.navmithila.com:80/2016/07/blog-post_29.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160927075104id_/http://www.navmithila.com:80/2016/07/blog-post_29.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160925110742,http://www.navmithila.com:80/2016/08/15.html,2016_08_15.txt,110,ok
+20160924195322,http://www.navmithila.com:80/2016/08/blog-post_16.html,2016_08_blog-post_16.txt,147,ok
+20160925105336,http://www.navmithila.com:80/2016/08/blog-post_2.html,2016_08_blog-post_2.txt,432,ok
+20160924195433,http://www.navmithila.com:80/2016/08/blog-post_23.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160924195433id_/http://www.navmithila.com:80/2016/08/blog-post_23.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160925103706,http://www.navmithila.com:80/2016/08/blog-post_24.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160925103706id_/http://www.navmithila.com:80/2016/08/blog-post_24.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160924194602,http://www.navmithila.com:80/2016/08/blog-post_3.html,2016_08_blog-post_3.txt,635,ok
+20160924194607,http://www.navmithila.com:80/2016/08/blog-post_30.html,2016_08_blog-post_30.txt,371,ok
+20160924194612,http://www.navmithila.com:80/2016/08/blog-post_50.html,2016_08_blog-post_50.txt,517,ok
+20160927075109,http://www.navmithila.com:80/2016/08/blog-post_8.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160927075109id_/http://www.navmithila.com:80/2016/08/blog-post_8.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160924194622,http://www.navmithila.com:80/2016/09/blog-post.html,2016_09_blog-post.txt,216,ok
+20160924194521,http://www.navmithila.com:80/2016/09/blog-post_19.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160924194521id_/http://www.navmithila.com:80/2016/09/blog-post_19.html (Caused by NameResolutionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to resolve 'web.archive.org' ([Errno -5] No address associated with hostname)""))"
+20170426144204,http://www.navmithila.com/2016/10/birth-of-navmithila.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20170426144204id_/http://www.navmithila.com/2016/10/birth-of-navmithila.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20170426062626,http://www.navmithila.com/2016/10/blog-post.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20170426062626id_/http://www.navmithila.com/2016/10/blog-post.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20170425042323,http://www.navmithila.com:80/2016/11/27.html,2016_11_27.txt,303,ok
+20211101050235,http://www.navmithila.com/2016/11/mss-blood-donation-camp.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20211101050235id_/http://www.navmithila.com/2016/11/mss-blood-donation-camp.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20171210001302,http://www.navmithila.com:80/2016/12/antarrashtriy-maithli-sammelan.html,2016_12_antarrashtriy-maithli-sammelan.txt,475,ok
+20171210001116,http://www.navmithila.com:80/2016/12/blog-post.html,2016_12_blog-post.txt,306,ok
+20170425005746,http://www.navmithila.com:80/2016/12/election-commission-icon-manikantjha.html,2016_12_election-commission-icon-manikantjha.txt,174,ok
+20170425011335,http://www.navmithila.com:80/2016/12/msu-organisation.html,2016_12_msu-organisation.txt,452,ok
+20170425034617,http://www.navmithila.com:80/2016/12/mvp-meet-Governor.html,2016_12_mvp-meet-Governor.txt,332,ok
+20171209235249,http://www.navmithila.com:80/2017/03/05.html,2017_03_05.txt,139,ok
+20171210000340,http://www.navmithila.com:80/2017/03/blog-post.html,,0,empty_or_short
+20171209235355,http://www.navmithila.com:80/2017/11/navmithila.com.html,2017_11_navmithila_com.txt,292,ok
+20180122205926,http://www.navmithila.com:80/2017/12/navmithila.com_40.html,2017_12_navmithila_com_40.txt,180,ok
+20180122205930,http://www.navmithila.com:80/2017/12/navmithilanews20.html,2017_12_navmithilanews20.txt,94,ok
+20180122031202,http://www.navmithila.com:80/2018/01/navmithilanews_15.html,2018_01_navmithilanews_15.txt,161,ok
+20180120050946,http://www.navmithila.com:80/2018/01/navmithilanews_16.html,2018_01_navmithilanews_16.txt,108,ok
+20180419041202,http://www.navmithila.com:80/2018/02/navmithilanews_27.html,2018_02_navmithilanews_27.txt,114,ok
+20180319040409,http://www.navmithila.com:80/2018/03/navmithilanews_14.html,2018_03_navmithilanews_14.txt,253,ok
+20190820234251,https://www.navmithila.com/2018/09/navmithila.com.html,2018_09_navmithila_com.txt,78,ok
+20190820223511,https://www.navmithila.com/2018/10/navmithila.com.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20190820223511id_/https://www.navmithila.com/2018/10/navmithila.com.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20190820222710,https://www.navmithila.com/2019/01/navmithilanews.html,2019_01_navmithilanews.txt,352,ok
+20190820232659,https://www.navmithila.com/2019/01/navmithilanews_31.html,2019_01_navmithilanews_31.txt,92,ok
+20190820233920,https://www.navmithila.com/2019/04/navmithilanews.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20190820233920id_/https://www.navmithila.com/2019/04/navmithilanews.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20190820222241,https://www.navmithila.com/2019/04/navmithilanews_8.html,2019_04_navmithilanews_8.txt,297,ok
+20190820224449,https://www.navmithila.com/2019/06/navmithilanews.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20190820224449id_/https://www.navmithila.com/2019/06/navmithilanews.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20191016020344,https://www.navmithila.com/2019/09/blog-post.html,2019_09_blog-post.txt,697,ok
+20210918051521,https://www.navmithila.com/2019/12/5.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20210918051521id_/https://www.navmithila.com/2019/12/5.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20210918041707,https://www.navmithila.com/2020/04/Janta-Koshi-College.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20210918041707id_/https://www.navmithila.com/2020/04/Janta-Koshi-College.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20210918043125,https://www.navmithila.com/2020/05/breaking-news-howrah-darbhanga.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20210918043125id_/https://www.navmithila.com/2020/05/breaking-news-howrah-darbhanga.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312073530,http://www.navmithila.com/2014/10/blog-post_25.html,2014_10_blog-post_25.txt,229,ok
+20150312073535,http://www.navmithila.com/2014/11/blog-post.html,2014_11_blog-post.txt,237,ok
+20150312071202,http://www.navmithila.com/2014/11/blog-post_17.html,2014_11_blog-post_17.txt,646,ok
+20150312142527,http://www.navmithila.com/2014/12/blog-post_21.html,2014_12_blog-post_21.txt,85,ok
+20150312142532,http://www.navmithila.com/2014/12/blog-post_24.html,2014_12_blog-post_24.txt,467,ok
+20150312142539,http://www.navmithila.com/2014/12/blog-post_25.html,2014_12_blog-post_25.txt,122,ok
+20150312142545,http://www.navmithila.com/2014/12/blog-post_27.html,2014_12_blog-post_27.txt,147,ok
+20150311175032,http://www.navmithila.com/2014/12/blog-post_29.html,2014_12_blog-post_29.txt,542,ok
+20150312142551,http://www.navmithila.com/2014/12/blog-post_31.html,2014_12_blog-post_31.txt,717,ok
+20150312142314,http://www.navmithila.com/2014/12/blog-post_41.html,2014_12_blog-post_41.txt,196,ok
+20150312142557,http://www.navmithila.com/2014/12/blog-post_49.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20150312142557id_/http://www.navmithila.com/2014/12/blog-post_49.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20150312142319,http://www.navmithila.com/2014/12/blog-post_66.html,2014_12_blog-post_66.txt,568,ok
+20150312142324,http://www.navmithila.com/2015/01/14-15.html,2015_01_14-15.txt,302,ok
+20150312142334,http://www.navmithila.com/2015/01/blog-post_21.html,2015_01_blog-post_21.txt,121,ok
+20150312142340,http://www.navmithila.com/2015/01/blog-post_4.html,2015_01_blog-post_4.txt,199,ok
+20150311175539,http://www.navmithila.com/2015/01/blog-post_71.html,2015_01_blog-post_71.txt,225,ok
+20150311175543,http://www.navmithila.com/2015/01/blog-post_79.html,2015_01_blog-post_79.txt,573,ok
+20150312142345,http://www.navmithila.com/2015/02/blog-post.html,2015_02_blog-post.txt,544,ok
+20150312142350,http://www.navmithila.com/2015/02/blog-post_19.html,2015_02_blog-post_19.txt,658,ok
+20150312142356,http://www.navmithila.com/2015/03/blog-post.html,,0,empty_or_short
+20160924100258,http://www.navmithila.com/2015/12/blog-post.html,2015_12_blog-post.txt,209,ok
+20160922100930,http://www.navmithila.com/2015/12/blog-post_8.html,2015_12_blog-post_8.txt,311,ok
+20171210001052,http://www.navmithila.com/2016/03/blog-post_59.html,2016_03_blog-post_59.txt,177,ok
+20170501182902,http://www.navmithila.com/2016/04/blog-post.html,2016_04_blog-post.txt,238,ok
+20171209235200,http://www.navmithila.com/2016/05/blog-post.html,2016_05_blog-post.txt,284,ok
+20160925111424,http://www.navmithila.com/2016/07/blog-post_26.html,,0,"error: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20160925111424id_/http://www.navmithila.com/2016/07/blog-post_26.html (Caused by NewConnectionError(""HTTPSConnection(host='web.archive.org', port=443): Failed to establish a new connection: [Errno 111] Connection refused""))"
+20160925110742,http://www.navmithila.com/2016/08/15.html,2016_08_15.txt,110,ok
+20160924195322,http://www.navmithila.com/2016/08/blog-post_16.html,2016_08_blog-post_16.txt,147,ok
+20160925105336,http://www.navmithila.com/2016/08/blog-post_2.html,2016_08_blog-post_2.txt,432,ok
+20160924195433,http://www.navmithila.com/2016/08/blog-post_23.html,2016_08_blog-post_23.txt,685,ok
+20160925103706,http://www.navmithila.com/2016/08/blog-post_24.html,2016_08_blog-post_24.txt,245,ok
+20160924194602,http://www.navmithila.com/2016/08/blog-post_3.html,2016_08_blog-post_3.txt,635,ok
+20160924194612,http://www.navmithila.com/2016/08/blog-post_50.html,2016_08_blog-post_50.txt,517,ok
+20160927075109,http://www.navmithila.com/2016/08/blog-post_8.html,2016_08_blog-post_8.txt,410,ok
+20160924194622,http://www.navmithila.com/2016/09/blog-post.html,2016_09_blog-post.txt,216,ok
+20160924194521,http://www.navmithila.com/2016/09/blog-post_19.html,2016_09_blog-post_19.txt,133,ok
+20171210001302,http://www.navmithila.com/2016/12/antarrashtriy-maithli-sammelan.html,2016_12_antarrashtriy-maithli-sammelan.txt,475,ok
+20171210001116,http://www.navmithila.com/2016/12/blog-post.html,2016_12_blog-post.txt,306,ok
+20170425005746,http://www.navmithila.com/2016/12/election-commission-icon-manikantjha.html,2016_12_election-commission-icon-manikantjha.txt,174,ok
+20170425011335,http://www.navmithila.com/2016/12/msu-organisation.html,2016_12_msu-organisation.txt,452,ok
+20170425034617,http://www.navmithila.com/2016/12/mvp-meet-Governor.html,2016_12_mvp-meet-Governor.txt,332,ok
+20171209235249,http://www.navmithila.com/2017/03/05.html,2017_03_05.txt,139,ok
+20171210000340,http://www.navmithila.com/2017/03/blog-post.html,,0,empty_or_short

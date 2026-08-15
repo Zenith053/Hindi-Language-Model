@@ -1,0 +1,9 @@
+{
+  "dataset": "ai4bharat/IndicCorpV2",
+  "split": "hin_Deva",
+  "skip_words": 40973906,
+  "skipped_docs": 711445,
+  "new_docs": 1430114,
+  "new_bytes": 1073742193,
+  "elapsed_seconds": 492.9
+}
