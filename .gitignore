@@ -1,3 +1,7 @@
 *.txt
 .env
-
+*.jsonl
+*.json
+*.log
+*.pyc
+*.bz2

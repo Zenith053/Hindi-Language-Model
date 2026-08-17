@@ -1,18 +1,16 @@
 """
-Shared logging setup for maithili data-collection scripts. Every script
+Shared logging setup for Nepali data-collection scripts. Every script
 should call get_logger("script_name") instead of using print() directly,
 so run history accumulates in one persistent file across every script
 instead of scattering across separate terminal sessions with nothing kept.
 
-Writes to ../logs/maithili.log (append mode, shared across all scripts,
+Writes to ../logs/nepali.log (append mode, shared across all scripts,
 anchored to this file's location so it works from any cwd) and mirrors
-everything to the terminal too.
+everything to the terminal too. Same convention as hindi/scripts/ and the
+old maithili/scripts/logging_setup.py.
 
-Pass an explicit name (not __name__) so log lines are attributable --
-every script runs as "__main__", so __name__ would be indistinguishable
-in the shared file:
     from logging_setup import get_logger
-    log = get_logger("import_archive")
+    log = get_logger("import_indiccorp_nepali")
     log.info("...")
 """
 
@@ -22,7 +20,7 @@ import os
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_DIR = os.path.join(SCRIPT_DIR, "..", "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
-LOG_PATH = os.path.join(LOG_DIR, "maithili.log")
+LOG_PATH = os.path.join(LOG_DIR, "nepali.log")
 
 _configured = False
 

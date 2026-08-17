@@ -1,11 +1,17 @@
 """
-Maithili Wikipedia dump pipeline -- downloads the latest maiwiki
+Nepali Wikibooks dump pipeline -- downloads the latest newikibooks
 pages-articles XML dump straight from dumps.wikimedia.org and extracts
-plain-text article bodies from the raw wikitext, no external extractor
-(wikiextractor et al.) needed: streams the bz2 dump directly through
-xml.etree.ElementTree.iterparse (never holds the decompressed dump on
-disk or in memory as a whole) and converts each article's wikitext to
-plaintext with mwparserfromhell.
+plain-text book/chapter bodies from the raw wikitext. Same pipeline as
+wikidump_nepali.py (Wikipedia), just retargeted at the newikibooks
+project -- confirmed live (HTTP 200 on the dump URL, distinct from
+Wikisource/Wikiquote/Wikinews/Wikiversity/Wikivoyage, which all 404 for
+Nepali) before writing this.
+
+Deliberately not Wiktionary (newiktionary, which does exist for Nepali):
+dictionary/glossary "word: definition" entries were already judged bad LM
+signal for this project when the Maithili side's archive.org dictionary
+works were excluded from training -- same call applies here, so
+Wiktionary isn't collected at all rather than collected-and-excluded.
 
 Per <page>:
   - only ns==0 (main/article namespace) is kept -- Talk:, Category:,
@@ -16,20 +22,18 @@ Per <page>:
     are removed first (mwparserfromhell's strip_code alone would leave
     citation/caption text inline as running prose), then strip_code()
     converts the remainder to plaintext.
-  - same clean_text filter as hindi/scripts/wikidump_hindi.py: NFC
-    normalize, collapse blank lines, reject too-short or
-    non-Devanagari-majority text (maiwiki is small -- ~14MB compressed --
-    so mai Wikipedia's full archive finishes in well under a minute).
+  - same clean_text filter as the rest of this project: NFC normalize,
+    collapse blank lines, reject too-short or non-Devanagari-majority
+    text.
 
-Output: dataset/collected/wikipedia/wikipedia_maithili.jsonl, one
+Output: dataset/collected/wikibooks/wikibooks_nepali.jsonl, one
 {"source", "url", "title", "text", "words"} record per line. Resumable
-via wikipedia_maithili.done_titles.txt (same checkpoint convention as
-the WebScrape .done_urls.txt files) -- a re-run skips titles already
+via wikibooks_nepali.done_titles.txt -- a re-run skips titles already
 written and appends rather than overwriting.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python maithili/scripts/wikidump_maithili.py
-    myenv/bin/python maithili/scripts/wikidump_maithili.py --limit 500   # smoke test
+    myenv/bin/python nepali/scripts/wikidump_nepali_wikibooks.py
+    myenv/bin/python nepali/scripts/wikidump_nepali_wikibooks.py --limit 500   # smoke test
 """
 
 import argparse
@@ -45,11 +49,12 @@ import requests
 
 from logging_setup import get_logger
 
-log = get_logger("wikidump_maithili")
+log = get_logger("wikidump_nepali_wikibooks")
 
-WIKI_DB = "maiwiki"
-LANG_CODE = "mai"
-SOURCE_NAME = "wikipedia"
+WIKI_DB = "newikibooks"
+LANG_CODE = "ne"
+WIKI_SUBDOMAIN = "wikibooks"
+SOURCE_NAME = "wikibooks"
 DUMP_URL = f"https://dumps.wikimedia.org/{WIKI_DB}/latest/{WIKI_DB}-latest-pages-articles.xml.bz2"
 # dumps.wikimedia.org 403s the default python-requests UA; Wikimedia's
 # policy requires a descriptive UA with contact info for bulk downloads.
@@ -64,17 +69,17 @@ STRIPPED_TAGS = {"ref", "table", "gallery", "timeline", "math", "score"}
 DROPPED_LINK_PREFIXES = {"file", "image", "category"}
 
 DOWNLOAD_CHUNK = 1024 * 1024  # 1MB
-LOG_EVERY_BYTES = 20 * 1024 * 1024  # 20MB
-LOG_EVERY_PAGES = 2000
+LOG_EVERY_BYTES = 5 * 1024 * 1024  # 5MB -- wikibooks dump is much smaller than wikipedia's
+LOG_EVERY_PAGES = 500
 
 
 def download_dump(url: str, dest: Path):
     if dest.exists() and dest.stat().st_size > 0:
-        log.info(f"[wikidump_maithili] dump already present at {dest} ({dest.stat().st_size:,} bytes), skipping download")
+        log.info(f"[wikidump_nepali_wikibooks] dump already present at {dest} ({dest.stat().st_size:,} bytes), skipping download")
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    log.info(f"[wikidump_maithili] downloading {url} ...")
+    log.info(f"[wikidump_nepali_wikibooks] downloading {url} ...")
     with requests.get(url, headers=HEADERS, stream=True, timeout=60) as resp:
         resp.raise_for_status()
         total = int(resp.headers.get("content-length", 0))
@@ -86,10 +91,10 @@ def download_dump(url: str, dest: Path):
                 written += len(chunk)
                 if written >= next_log:
                     pct = f" ({100 * written / total:.1f}%)" if total else ""
-                    log.info(f"[wikidump_maithili]   {written:,}/{total:,} bytes{pct}")
+                    log.info(f"[wikidump_nepali_wikibooks]   {written:,}/{total:,} bytes{pct}")
                     next_log += LOG_EVERY_BYTES
     tmp.rename(dest)
-    log.info(f"[wikidump_maithili] download complete: {dest} ({dest.stat().st_size:,} bytes)")
+    log.info(f"[wikidump_nepali_wikibooks] download complete: {dest} ({dest.stat().st_size:,} bytes)")
 
 
 def clean_text(raw: str):
@@ -180,7 +185,7 @@ def extract(dump_path: Path, out_path: Path, limit=None):
             if text:
                 words = len(text.split())
                 if words >= MIN_WORDS:
-                    url = f"https://{LANG_CODE}.wikipedia.org/wiki/{title.replace(' ', '_')}"
+                    url = f"https://{LANG_CODE}.{WIKI_SUBDOMAIN}.org/wiki/{title.replace(' ', '_')}"
                     rec = {"source": SOURCE_NAME, "url": url, "title": title, "text": text, "words": words}
                     out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     saved += 1
@@ -190,26 +195,26 @@ def extract(dump_path: Path, out_path: Path, limit=None):
             done_titles.add(title)
 
             if seen_pages % LOG_EVERY_PAGES == 0:
-                log.info(f"[wikidump_maithili] {seen_pages:,} articles seen | {saved:,} saved | {total_words:,} words")
+                log.info(f"[wikidump_nepali_wikibooks] {seen_pages:,} pages seen | {saved:,} saved | {total_words:,} words")
             if limit is not None and saved >= limit:
                 break
 
-    log.info(f"[wikidump_maithili] DONE: {saved:,} articles saved, {total_words:,} words")
-    log.info(f"[wikidump_maithili] saved to: {out_path}")
+    log.info(f"[wikidump_nepali_wikibooks] DONE: {saved:,} pages saved, {total_words:,} words")
+    log.info(f"[wikidump_nepali_wikibooks] saved to: {out_path}")
     return saved, total_words
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", default=None, help="Output JSONL path (default: ../dataset/collected/wikipedia/wikipedia_maithili.jsonl)")
-    ap.add_argument("--raw-dir", default=None, help="Directory to store the downloaded dump (default: ../dataset/collected/wikipedia/raw)")
-    ap.add_argument("--limit", type=int, default=None, help="Cap on articles to save (default: none -- full dump)")
+    ap.add_argument("--out", default=None, help="Output JSONL path (default: ../dataset/collected/wikibooks/wikibooks_nepali.jsonl)")
+    ap.add_argument("--raw-dir", default=None, help="Directory to store the downloaded dump (default: ../dataset/collected/wikibooks/raw)")
+    ap.add_argument("--limit", type=int, default=None, help="Cap on pages to save (default: none -- full dump)")
     ap.add_argument("--force-download", action="store_true", help="Re-download the dump even if already present")
     args = ap.parse_args()
 
     script_dir = Path(__file__).resolve().parent
-    out_path = Path(args.out) if args.out else script_dir / ".." / "dataset" / "collected" / "wikipedia" / "wikipedia_maithili.jsonl"
-    raw_dir = Path(args.raw_dir) if args.raw_dir else script_dir / ".." / "dataset" / "collected" / "wikipedia" / "raw"
+    out_path = Path(args.out) if args.out else script_dir / ".." / "dataset" / "collected" / "wikibooks" / "wikibooks_nepali.jsonl"
+    raw_dir = Path(args.raw_dir) if args.raw_dir else script_dir / ".." / "dataset" / "collected" / "wikibooks" / "raw"
     dump_path = raw_dir / f"{WIKI_DB}-latest-pages-articles.xml.bz2"
 
     if args.force_download and dump_path.exists():
