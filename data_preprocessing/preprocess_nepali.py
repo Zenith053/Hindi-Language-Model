@@ -1,49 +1,40 @@
 """
-Single combined clean + normalize + dedup pass over every Hindi source
-collected so far (dataset/imported/* and dataset/collected/*), independent
-of the Maithili pipeline (preprocess_maithili.py) -- no code, data, or
-output is shared between the two beyond the same *shape* of script.
+Single combined clean + normalize + dedup pass over every Nepali source
+collected so far (nepali/dataset/imported/* and nepali/dataset/collected/*),
+independent of the Hindi pipeline (preprocess_hindi.py) -- no code, data,
+or output is shared between the two beyond the same *shape* of script.
+This is Nepali's first preprocessing pass -- unlike Hindi (and the old
+Maithili), nothing here has been cleaned or deduped yet.
 
 Per document: NFC-normalize, strip HTML remnants/control chars, collapse
 whitespace, drop docs that are too short or not majority-Devanagari, then
 drop exact duplicates via a SHA-256 content hash. Exact-dedup only -- no
-near-duplicate (MinHash etc.) pass yet, that's future work.
+near-duplicate (MinHash etc.) pass yet, that's future work (see the
+near-dedup pipeline plan discussed separately).
 
-Dedup is global across all sources for one language (a doc scraped from a
-news site that's also verbatim in IndicCorpV2 collapses to one record).
-SOURCES below lists every "collected" source before any "imported" one, so
-on a cross-source duplicate the collected (scraped/curated) copy is kept
-and the imported (bulk-dataset) copy is the one dropped -- collected docs
-carry provenance (url, curation) that the bulk imports don't, so they're
-worth keeping over an imported duplicate.
+Dedup is global across all sources for one language. SOURCES below lists
+every "collected" source before any "imported" one, so on a cross-source
+duplicate the collected (scraped/curated) copy is kept and the imported
+(bulk-dataset) copy is the one dropped -- collected docs carry provenance
+(url, curation) that the bulk imports don't.
 
 Each source is read in the format it was actually written in:
-  - "linedoc"  -- dataset/imported/*.txt, one document per line (this is
-                  the source datasets' own granularity for IndicCorpV2 --
-                  see maithili/README.md's median-9-words-per-line note --
-                  not an artifact introduced here). GigaLekh is written the
-                  same way by import_text.py; if any individual GigaLekh
-                  document happened to contain internal newlines it will
-                  come back as several line-fragments rather than one
-                  record -- accepted rather than worked around, since nothing
-                  in this repo recorded per-document boundaries for it.
-  - "marked"   -- dataset/imported/iitb/shard-0(1).txt, which (unlike the
-                  Maithili IITB import) still has its original
-                  <DOC_START>/<DOC_END> markers, so multi-line documents
-                  are reconstructed by joining everything between a pair.
-  - "jsonl"    -- dataset/collected/**/*.jsonl, one {"text": ...} record
-                  per line (wikipedia also carries source/url/title/words,
-                  only "text" is trusted here -- word counts are recomputed
-                  post-clean rather than reusing the stored ones).
+  - "linedoc" -- nepali/dataset/imported/*.txt, one document per line.
+                 This includes iitb here (unlike Hindi's, which kept
+                 <DOC_START>/<DOC_END> markers) since
+                 import_iitb_nepali.py already flattened each document
+                 to one line at collection time, same convention as the
+                 old Maithili IITB import.
+  - "jsonl"   -- nepali/dataset/collected/**/*.jsonl, one {"text": ...}
+                 record per line -- word counts are recomputed post-clean
+                 rather than reusing each record's stored "words" field.
 
-Output: dataset/preprocessed_partial/<source>.jsonl (one cleaned/deduped
+Output: nepali/dataset/preprocessed/<source>.jsonl (one cleaned/deduped
 record per line: id, source, source_type, url, words, text) plus a
-stats.json with per-source and total counts. "partial" because this is
-exact-dedup only -- a later pass (fuzzy dedup, quality filtering) is still
-expected before this is final pretraining data.
+stats.json with per-source and total counts.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python hindi/scripts/preprocess_hindi.py
+    myenv/bin/python data_preprocessing/preprocess_nepali.py
 """
 
 import argparse
@@ -55,29 +46,32 @@ import re
 import time
 import unicodedata
 
-from logging_setup import get_logger
+from nepali_logging_setup import get_logger
 
-log = get_logger("preprocess_hindi")
+log = get_logger("preprocess_nepali")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "dataset")
-OUT_DIR = os.path.join(DATASET_DIR, "preprocessed_partial")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "dataset")
+OUT_DIR = os.path.join(DATASET_DIR, "preprocessed")
 
-# (name, source_type, format, path relative to dataset/) -- collected
+# (name, source_type, format, path relative to nepali/dataset/) -- collected
 # sources listed first so they win over imported ones on a dedup collision.
 SOURCES = [
-    ("wikipedia", "collected", "jsonl", "collected/wikipedia/wikipedia_hindi.jsonl"),
-    ("pib_hindi", "collected", "jsonl", "collected/WebScrape/pib_hindi.jsonl"),
-    ("jagran", "collected", "jsonl", "collected/WebScrape/jagran.jsonl"),
-    ("bhaskar", "collected", "jsonl", "collected/WebScrape/bhaskar.jsonl"),
-    ("gigalekh", "imported", "linedoc", "imported/GigaLekh/gigalekh_hindi_raw.txt"),
-    ("indiccorp", "imported", "linedoc", "imported/indiccorp/indiccorp_hindi.txt"),
-    ("iitb", "imported", "marked", "imported/iitb/shard-0(1).txt"),
+    ("wikipedia", "collected", "jsonl", "collected/wikipedia/wikipedia_nepali.jsonl"),
+    ("wikibooks", "collected", "jsonl", "collected/wikibooks/wikibooks_nepali.jsonl"),
+    ("onlinekhabar", "collected", "jsonl", "collected/onlinekhabar/onlinekhabar.jsonl"),
+    ("nepalnews", "collected", "jsonl", "collected/nepalnews/nepalnews.jsonl"),
+    ("nepalpatra", "collected", "jsonl", "collected/nepalpatra/nepalpatra.jsonl"),
+    ("deshsanchar", "collected", "jsonl", "collected/deshsanchar/deshsanchar.jsonl"),
+    ("sangraha", "imported", "linedoc", "imported/sangraha/sangraha_nepali.txt"),
+    ("indiccorp", "imported", "linedoc", "imported/indiccorp/indiccorp_nepali.txt"),
+    ("nepali_text_corpus", "imported", "linedoc", "imported/nepali_text_corpus/nepali_text_corpus.txt"),
+    ("iitb", "imported", "linedoc", "imported/iitb/iitb_nepali.txt"),
 ]
 
-# IndicCorpV2/GigaLekh fragments run short (median ~9 words for the
-# IndicCorpV2 line-granularity, see maithili/README.md) -- a stricter
-# word floor would gut the bulk imports, so this only clears out
+# IndicCorpV2/Sangraha fragments run short (same short-line-per-document
+# granularity documented on the Hindi/Maithili side) -- a stricter word
+# floor would gut the bulk imports, so this only clears out
 # effectively-empty junk, not real short fragments.
 MIN_CHARS = 8
 MIN_WORDS = 3
@@ -123,26 +117,6 @@ def iter_linedoc(path):
                 yield line, None
 
 
-def iter_marked(path):
-    buf = []
-    in_doc = False
-    with open(path, encoding="utf-8") as f:
-        for raw_line in f:
-            stripped = raw_line.strip()
-            if stripped == "<DOC_START>":
-                buf, in_doc = [], True
-                continue
-            if stripped == "<DOC_END>":
-                if in_doc:
-                    doc = "\n".join(buf).strip()
-                    if doc:
-                        yield doc, None
-                buf, in_doc = [], False
-                continue
-            if in_doc:
-                buf.append(raw_line.rstrip("\n"))
-
-
 def iter_jsonl(path):
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -158,7 +132,7 @@ def iter_jsonl(path):
                 yield text, rec.get("url")
 
 
-READERS = {"linedoc": iter_linedoc, "marked": iter_marked, "jsonl": iter_jsonl}
+READERS = {"linedoc": iter_linedoc, "jsonl": iter_jsonl}
 
 
 def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=None):
@@ -238,7 +212,7 @@ def main():
     total_docs_in = sum(s["docs_in"] for s in per_source)
 
     stats = {
-        "language": "hindi",
+        "language": "nepali",
         "sources": per_source,
         "total_docs_in": total_docs_in,
         "total_docs_kept": total_docs_kept,
@@ -247,11 +221,11 @@ def main():
     with open(os.path.join(OUT_DIR, "stats.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
 
-    log.info("=== HINDI PREPROCESSING DONE ===")
+    log.info("=== NEPALI PREPROCESSING DONE ===")
     for s in per_source:
-        log.info(f"  {s['source']:<12} ({s['source_type']:<9}) "
+        log.info(f"  {s['source']:<20} ({s['source_type']:<9}) "
                   f"{s['docs_kept']:>10,} docs  {s['words_kept']:>13,} words")
-    log.info(f"  {'TOTAL':<12} {'':<11}{total_docs_kept:>10,} docs  {total_words:>13,} words")
+    log.info(f"  {'TOTAL':<20} {'':<11}{total_docs_kept:>10,} docs  {total_words:>13,} words")
     log.info(f"Output: {OUT_DIR}")
 
 
