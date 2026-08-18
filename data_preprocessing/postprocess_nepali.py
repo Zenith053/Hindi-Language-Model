@@ -42,9 +42,14 @@ no page-stamped OCR scans, but kept for pipeline symmetry) -> boilerplate
 stripping (source-specific + generic) -> wrong-script *segment* filtering
 (drops individual non-Devanagari-majority lines without discarding an
 otherwise-fine document) -> re-apply the same length/script floor as
-stage 1, since stripping can push a document under it -> re-hash and
-re-dedup (exact only; a doc that only became identical to another after
-stripping wouldn't have been caught by stage 1's hashes).
+stage 1, since stripping can push a document under it -> hash and
+exact-dedup.
+
+This is the corpus's only exact-dedup pass (preprocess_nepali.py no longer
+dedups -- see its docstring). Hashing here, after all cleaning, is
+strictly better than hashing twice: it catches everything an earlier pass
+would have (identical raw docs are still identical post-cleaning) plus
+docs that only became identical *because* of stripping.
 
 Needs ftfy (`myenv/bin/pip install ftfy`).
 

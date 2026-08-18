@@ -8,17 +8,22 @@ the collection scripts) alongside its Nepali counterpart, so every
 preprocessing script for every language sits in one place.
 
 Per document: NFC-normalize, strip HTML remnants/control chars, collapse
-whitespace, drop docs that are too short or not majority-Devanagari, then
-drop exact duplicates via a SHA-256 content hash. Exact-dedup only -- no
-near-duplicate (MinHash etc.) pass yet, that's future work.
+whitespace, drop docs that are too short or not majority-Devanagari. No
+dedup here -- exact-dedup (SHA-256 content hash, global across all sources)
+happens exactly once, at the end of postprocess_hindi.py, after PII
+redaction/encoding repair/boilerplate stripping. Deduping here too used to
+be redundant with that: since the whole pipeline is deterministic, anything
+this stage's dedup caught would also be caught by postprocess's, so a
+second pass here added no correctness value, only extra hashing work and
+skipped some of postprocess's per-doc cost for docs that were already exact
+duplicates pre-cleaning -- not worth the complexity of two dedup passes for
+that. See postprocess_hindi.py's docstring for the dedup-ordering rationale.
 
-Dedup is global across all sources for one language (a doc scraped from a
-news site that's also verbatim in IndicCorpV2 collapses to one record).
-SOURCES below lists every "collected" source before any "imported" one, so
-on a cross-source duplicate the collected (scraped/curated) copy is kept
-and the imported (bulk-dataset) copy is the one dropped -- collected docs
-carry provenance (url, curation) that the bulk imports don't, so they're
-worth keeping over an imported duplicate.
+SOURCES below lists every "collected" source before any "imported" one --
+postprocess_hindi.py's single dedup pass processes sources in this same
+order, so on a cross-source duplicate the collected (scraped/curated) copy
+is kept and the imported (bulk-dataset) copy is the one dropped, since
+collected docs carry provenance (url, curation) that bulk imports don't.
 
 Each source is read in the format it was actually written in:
   - "linedoc"  -- hindi/dataset/imported/*.txt, one document per line (this
@@ -45,18 +50,17 @@ book-page text, already filtered to ProofreadPage quality>=3 at collection
 time, so no additional source-specific quality gate is needed here beyond
 the standard length/script floor every source gets.
 
-Output: hindi/dataset/preprocessed_partial/<source>.jsonl (one
-cleaned/deduped record per line: id, source, source_type, url, words,
+Output: hindi/dataset/preprocessed_partial/<source>.jsonl (one cleaned
+record per line, not yet deduped: id, source, source_type, url, words,
 text) plus a stats.json with per-source and total counts. "partial"
-because this is exact-dedup only -- a later pass (fuzzy dedup, quality
-filtering) is still expected before this is final pretraining data.
+because dedup (exact, then near-dup) and PII/encoding/boilerplate
+cleanup still happen downstream before this is final pretraining data.
 
 Run with the project venv (works from any cwd):
     myenv/bin/python data_preprocessing/preprocess_hindi.py
 """
 
 import argparse
-import hashlib
 import html
 import json
 import os
@@ -83,6 +87,7 @@ SOURCES = [
     ("gigalekh", "imported", "linedoc", "imported/GigaLekh/gigalekh_hindi_raw.txt"),
     ("indiccorp", "imported", "linedoc", "imported/indiccorp/indiccorp_hindi.txt"),
     ("iitb", "imported", "marked", "imported/iitb/shard-0(1).txt"),
+    ("iitb_shard1", "imported", "marked", "imported/iitb/shard-1.txt"),
 ]
 
 # IndicCorpV2/GigaLekh fragments run short (median ~9 words for the
@@ -171,9 +176,9 @@ def iter_jsonl(path):
 READERS = {"linedoc": iter_linedoc, "marked": iter_marked, "jsonl": iter_jsonl}
 
 
-def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=None):
+def process_source(name, source_type, fmt, path, out_dir, limit=None):
     out_path = os.path.join(out_dir, f"{name}.jsonl")
-    docs_in = docs_kept = dropped_low_quality = dropped_dup = 0
+    docs_in = docs_kept = dropped_low_quality = 0
     words_kept = 0
     start = time.time()
 
@@ -185,12 +190,6 @@ def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=Non
                 dropped_low_quality += 1
                 continue
             text, words = cleaned
-
-            digest = hashlib.sha256(text.encode("utf-8")).digest()
-            if digest in seen_hashes:
-                dropped_dup += 1
-                continue
-            seen_hashes.add(digest)
 
             rec = {
                 "id": docs_kept,
@@ -212,15 +211,14 @@ def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=Non
 
     elapsed = round(time.time() - start, 1)
     log.info(f"[{name}] DONE: {docs_in:,} read -> {docs_kept:,} kept "
-              f"({dropped_low_quality:,} low-quality, {dropped_dup:,} exact "
-              f"dupes dropped), {words_kept:,} words, {elapsed}s")
+              f"({dropped_low_quality:,} low-quality dropped, not yet "
+              f"deduped), {words_kept:,} words, {elapsed}s")
     return {
         "source": name,
         "source_type": source_type,
         "docs_in": docs_in,
         "docs_kept": docs_kept,
         "dropped_low_quality": dropped_low_quality,
-        "dropped_exact_dup": dropped_dup,
         "words_kept": words_kept,
         "elapsed_seconds": elapsed,
     }
@@ -233,14 +231,13 @@ def main():
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    seen_hashes = set()
     per_source = []
 
     for name, source_type, fmt, rel_path in SOURCES:
         path = os.path.join(DATASET_DIR, rel_path)
         log.info(f"[{name}] starting ({fmt}, {source_type}) <- {path}")
         per_source.append(
-            process_source(name, source_type, fmt, path, OUT_DIR, seen_hashes, args.limit)
+            process_source(name, source_type, fmt, path, OUT_DIR, args.limit)
         )
 
     total_words = sum(s["words_kept"] for s in per_source)

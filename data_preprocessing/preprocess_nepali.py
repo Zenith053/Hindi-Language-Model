@@ -7,16 +7,21 @@ This is Nepali's first preprocessing pass -- unlike Hindi (and the old
 Maithili), nothing here has been cleaned or deduped yet.
 
 Per document: NFC-normalize, strip HTML remnants/control chars, collapse
-whitespace, drop docs that are too short or not majority-Devanagari, then
-drop exact duplicates via a SHA-256 content hash. Exact-dedup only -- no
-near-duplicate (MinHash etc.) pass yet, that's future work (see the
-near-dedup pipeline plan discussed separately).
+whitespace, drop docs that are too short or not majority-Devanagari. No
+dedup here -- exact-dedup (SHA-256 content hash, global across all sources)
+happens exactly once, at the end of postprocess_nepali.py, after PII
+redaction/encoding repair/boilerplate stripping. Deduping here too used to
+be redundant with that: since the whole pipeline is deterministic, anything
+this stage's dedup caught would also be caught by postprocess's, so a
+second pass here added no correctness value, only extra hashing work -- not
+worth the complexity of two dedup passes for that. See postprocess_nepali.py's
+docstring for the dedup-ordering rationale.
 
-Dedup is global across all sources for one language. SOURCES below lists
-every "collected" source before any "imported" one, so on a cross-source
-duplicate the collected (scraped/curated) copy is kept and the imported
-(bulk-dataset) copy is the one dropped -- collected docs carry provenance
-(url, curation) that the bulk imports don't.
+SOURCES below lists every "collected" source before any "imported" one --
+postprocess_nepali.py's single dedup pass processes sources in this same
+order, so on a cross-source duplicate the collected (scraped/curated) copy
+is kept and the imported (bulk-dataset) copy is the one dropped, since
+collected docs carry provenance (url, curation) that bulk imports don't.
 
 Each source is read in the format it was actually written in:
   - "linedoc" -- nepali/dataset/imported/*.txt, one document per line.
@@ -29,8 +34,8 @@ Each source is read in the format it was actually written in:
                  record per line -- word counts are recomputed post-clean
                  rather than reusing each record's stored "words" field.
 
-Output: nepali/dataset/preprocessed/<source>.jsonl (one cleaned/deduped
-record per line: id, source, source_type, url, words, text) plus a
+Output: nepali/dataset/preprocessed/<source>.jsonl (one cleaned record per
+line, not yet deduped: id, source, source_type, url, words, text) plus a
 stats.json with per-source and total counts.
 
 Run with the project venv (works from any cwd):
@@ -38,7 +43,6 @@ Run with the project venv (works from any cwd):
 """
 
 import argparse
-import hashlib
 import html
 import json
 import os
@@ -135,9 +139,9 @@ def iter_jsonl(path):
 READERS = {"linedoc": iter_linedoc, "jsonl": iter_jsonl}
 
 
-def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=None):
+def process_source(name, source_type, fmt, path, out_dir, limit=None):
     out_path = os.path.join(out_dir, f"{name}.jsonl")
-    docs_in = docs_kept = dropped_low_quality = dropped_dup = 0
+    docs_in = docs_kept = dropped_low_quality = 0
     words_kept = 0
     start = time.time()
 
@@ -149,12 +153,6 @@ def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=Non
                 dropped_low_quality += 1
                 continue
             text, words = cleaned
-
-            digest = hashlib.sha256(text.encode("utf-8")).digest()
-            if digest in seen_hashes:
-                dropped_dup += 1
-                continue
-            seen_hashes.add(digest)
 
             rec = {
                 "id": docs_kept,
@@ -176,15 +174,14 @@ def process_source(name, source_type, fmt, path, out_dir, seen_hashes, limit=Non
 
     elapsed = round(time.time() - start, 1)
     log.info(f"[{name}] DONE: {docs_in:,} read -> {docs_kept:,} kept "
-              f"({dropped_low_quality:,} low-quality, {dropped_dup:,} exact "
-              f"dupes dropped), {words_kept:,} words, {elapsed}s")
+              f"({dropped_low_quality:,} low-quality dropped, not yet "
+              f"deduped), {words_kept:,} words, {elapsed}s")
     return {
         "source": name,
         "source_type": source_type,
         "docs_in": docs_in,
         "docs_kept": docs_kept,
         "dropped_low_quality": dropped_low_quality,
-        "dropped_exact_dup": dropped_dup,
         "words_kept": words_kept,
         "elapsed_seconds": elapsed,
     }
@@ -197,14 +194,13 @@ def main():
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    seen_hashes = set()
     per_source = []
 
     for name, source_type, fmt, rel_path in SOURCES:
         path = os.path.join(DATASET_DIR, rel_path)
         log.info(f"[{name}] starting ({fmt}, {source_type}) <- {path}")
         per_source.append(
-            process_source(name, source_type, fmt, path, OUT_DIR, seen_hashes, args.limit)
+            process_source(name, source_type, fmt, path, OUT_DIR, args.limit)
         )
 
     total_words = sum(s["words_kept"] for s in per_source)

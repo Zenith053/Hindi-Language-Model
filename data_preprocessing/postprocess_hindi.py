@@ -42,9 +42,15 @@ stripping (source-specific + generic) -> wrong-script *segment* filtering
 (drops individual non-Devanagari-majority lines -- e.g. leftover English
 nav text -- without discarding an otherwise-fine document) -> re-apply the
 same length/script floor as stage 1, since stripping can push a document
-under it -> re-hash and re-dedup (exact only, same as stage 1; a doc that
-only became identical to another after stripping wouldn't have been
-caught by stage 1's hashes).
+under it -> hash and exact-dedup.
+
+This is the corpus's only exact-dedup pass (preprocess_hindi.py no longer
+dedups -- see its docstring). Hashing here, after all cleaning, is
+strictly better than hashing twice: it catches everything an earlier pass
+would have (identical raw docs are still identical post-cleaning) plus
+docs that only became identical *because* of stripping (e.g. two PIB
+releases differing only in their "रिलीज़ आईडी: N" footer) -- something a
+pre-cleaning hash pass can never catch.
 
 Needs ftfy (`myenv/bin/pip install ftfy`).
 
@@ -73,7 +79,7 @@ OUT_DIR = os.path.join(DATASET_DIR, "cleaned")
 # Collected sources first, same rationale as preprocess_hindi.py: on a
 # cross-source duplicate (possible now that boilerplate stripping can make
 # two previously-distinct docs identical) the collected copy wins.
-SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
+SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb", "iitb_shard1"]
 
 MIN_CHARS = 8
 MIN_WORDS = 3
