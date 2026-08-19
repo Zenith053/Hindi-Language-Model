@@ -249,35 +249,26 @@ informative unknown-token number) tracks each corpus's ~2–3% code-mixed Englis
 - Nepali, onlinekhabar: "फिफा विश्वकप २०२६ को आज राती अमेरिका र क्यानडामा उद्घाटन समारोह आयोजना हुँदैछ ।"
   → `▁फिफा ▁विश्वकप ▁२० २६ ▁को ▁आज ▁राती ▁अमेरिका ▁र ▁क्यानडा मा ▁उद्घाटन ▁समारोह ▁आयोजना ▁हुँदैछ ▁।` (14 words → 16 tokens, fertility 1.143)
 
-  ## Splits
+## Splits
 
-Document-level, stratified per source, deterministic hash-based assignment — same seed every run,
-so splits are reproducible without storing random state. Recorded in
-`{hindi,nepali}/dataset/splits/split_ids.json` (exactly which (source, line-index) pairs belong to
-val/test) plus a `split_manifest.json` with per-source doc/word counts. **98% / 1% / 1%**
-train/val/test.
+Document-level, stratified per source, deterministic hash-based assignment
+(`data_preprocessing/make_splits_{hindi,nepali}.py`) — `blake2b(f"{source}:{index}")` mapped to a
+float in `[0, 1)` per document, so the same document always lands in the same split with no random
+state to store. Hashing per-source (not one hash over the whole corpus) is what makes it
+stratified: every source lands at ~98/1/1 individually, not just in aggregate.
+
+
+`split:98% / 1% / 1% train/val/test.`
 
 | | Hindi | Nepali |
 |---|---:|---:|
-| Train docs | 2,746,476 | 9,292,425 |
-| Val docs / words | 27,540 / 4,833,783 | 94,742 / 5,005,502 |
-| Test docs / words | 28,141 / 4,926,351 | 94,947 / 4,937,980 |
+| Train docs | 2,746,157 | 9,292,872 |
+| Val docs / words | 27,966 / 4,694,416 | 94,541 / 4,985,822 |
+| Test docs / words | 28,034 / 5,008,034 | 94,701 / 4,942,646 |
 
-Val and test are materialized directly (`dataset/splits/{val,test}.jsonl`). **Train is not
-duplicated on disk** — `split_ids.json` records only which (source, line-index) pairs are val/test,
-and train is defined as everything in `dataset/final/` not listed there, avoiding a second copy of
-~98% of the corpus.
+Val and test are materialized directly (`dataset/splits/{val,test}.jsonl`, copied verbatim from
+`dataset/final/`). **Train is not materialized as a separate file** — its index lists are in
+`split_ids.json` alongside val/test, but the actual document text isn't duplicated; a data loader
+treats every `(source, index)` not present in `split_ids.json["val"]`/`["test"]` as train, reading
+straight from `dataset/final/` and avoiding a second copy of ~98% of the corpus.
 
-## Reproduction
-
-```bash
-# from Assignment1/, using the project venv
-myenv/bin/python data_preprocessing/preprocess_hindi.py
-myenv/bin/python data_preprocessing/postprocess_hindi.py
-myenv/bin/python data_preprocessing/near_dedup_hindi.py
-myenv/bin/python data_preprocessing/build_tokenizer_corpus_hindi.py
-myenv/bin/python data_preprocessing/train_tokenizer_hindi.py
-myenv/bin/python data_preprocessing/eval_tokenizer_hindi.py
-myenv/bin/python data_preprocessing/tokenizer_report_hindi.py
-# same pattern with _nepali for Model L
-```
