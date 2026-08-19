@@ -1,0 +1,140 @@
+{
+  "train": {
+    "wikipedia": {
+      "docs": 26162
+    },
+    "wikibooks": {
+      "docs": 176
+    },
+    "onlinekhabar": {
+      "docs": 9739
+    },
+    "nepalnews": {
+      "docs": 9534
+    },
+    "nepalpatra": {
+      "docs": 8671
+    },
+    "deshsanchar": {
+      "docs": 1651
+    },
+    "sangraha": {
+      "docs": 4200774
+    },
+    "indiccorp": {
+      "docs": 3994432
+    },
+    "nepali_text_corpus": {
+      "docs": 541610
+    },
+    "iitb": {
+      "docs": 33917
+    },
+    "gorkhapatraonline": {
+      "docs": 196910
+    },
+    "kantipur_epaper": {
+      "docs": 269296
+    }
+  },
+  "val": {
+    "wikipedia": {
+      "docs": 262,
+      "words": 80530
+    },
+    "wikibooks": {
+      "docs": 1,
+      "words": 216
+    },
+    "onlinekhabar": {
+      "docs": 100,
+      "words": 45651
+    },
+    "nepalnews": {
+      "docs": 96,
+      "words": 40143
+    },
+    "nepalpatra": {
+      "docs": 100,
+      "words": 25477
+    },
+    "deshsanchar": {
+      "docs": 19,
+      "words": 4545
+    },
+    "sangraha": {
+      "docs": 42823,
+      "words": 1732762
+    },
+    "indiccorp": {
+      "docs": 40556,
+      "words": 1380574
+    },
+    "nepali_text_corpus": {
+      "docs": 5504,
+      "words": 1404517
+    },
+    "iitb": {
+      "docs": 333,
+      "words": 81928
+    },
+    "gorkhapatraonline": {
+      "docs": 1992,
+      "words": 80561
+    },
+    "kantipur_epaper": {
+      "docs": 2755,
+      "words": 108918
+    }
+  },
+  "test": {
+    "wikipedia": {
+      "docs": 271,
+      "words": 57643
+    },
+    "wikibooks": {
+      "docs": 0,
+      "words": 0
+    },
+    "onlinekhabar": {
+      "docs": 73,
+      "words": 30942
+    },
+    "nepalnews": {
+      "docs": 87,
+      "words": 22628
+    },
+    "nepalpatra": {
+      "docs": 83,
+      "words": 25593
+    },
+    "deshsanchar": {
+      "docs": 26,
+      "words": 6964
+    },
+    "sangraha": {
+      "docs": 42863,
+      "words": 1759664
+    },
+    "indiccorp": {
+      "docs": 40640,
+      "words": 1373880
+    },
+    "nepali_text_corpus": {
+      "docs": 5503,
+      "words": 1345918
+    },
+    "iitb": {
+      "docs": 372,
+      "words": 113999
+    },
+    "gorkhapatraonline": {
+      "docs": 1994,
+      "words": 84846
+    },
+    "kantipur_epaper": {
+      "docs": 2789,
+      "words": 120569
+    }
+  }
+}

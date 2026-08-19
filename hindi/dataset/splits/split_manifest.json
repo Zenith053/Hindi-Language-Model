@@ -1,0 +1,96 @@
+{
+  "train": {
+    "wikipedia": {
+      "docs": 135007
+    },
+    "wikisource": {
+      "docs": 73343
+    },
+    "pib_hindi": {
+      "docs": 3793
+    },
+    "jagran": {
+      "docs": 490
+    },
+    "bhaskar": {
+      "docs": 488
+    },
+    "gigalekh": {
+      "docs": 288558
+    },
+    "indiccorp": {
+      "docs": 2084786
+    },
+    "iitb": {
+      "docs": 159692
+    }
+  },
+  "val": {
+    "wikipedia": {
+      "docs": 1377,
+      "words": 410612
+    },
+    "wikisource": {
+      "docs": 764,
+      "words": 226917
+    },
+    "pib_hindi": {
+      "docs": 41,
+      "words": 45692
+    },
+    "jagran": {
+      "docs": 2,
+      "words": 1019
+    },
+    "bhaskar": {
+      "docs": 4,
+      "words": 1698
+    },
+    "gigalekh": {
+      "docs": 2958,
+      "words": 2226900
+    },
+    "indiccorp": {
+      "docs": 21217,
+      "words": 1205694
+    },
+    "iitb": {
+      "docs": 1603,
+      "words": 575884
+    }
+  },
+  "test": {
+    "wikipedia": {
+      "docs": 1415,
+      "words": 443509
+    },
+    "wikisource": {
+      "docs": 753,
+      "words": 219333
+    },
+    "pib_hindi": {
+      "docs": 37,
+      "words": 36300
+    },
+    "jagran": {
+      "docs": 6,
+      "words": 2585
+    },
+    "bhaskar": {
+      "docs": 8,
+      "words": 2342
+    },
+    "gigalekh": {
+      "docs": 2961,
+      "words": 2505778
+    },
+    "indiccorp": {
+      "docs": 21193,
+      "words": 1194912
+    },
+    "iitb": {
+      "docs": 1661,
+      "words": 603275
+    }
+  }
+}
