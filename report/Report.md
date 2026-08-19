@@ -69,7 +69,7 @@ done-URLs checkpoint.
 | nepalpatra.com (WordPress REST API) | collected | 9,980 | 2,593,179 |
 | deshsanchar.com (WordPress REST API) | collected | 1,966 | 469,598 |
 | Nepali Wikibooks (`newikibooks` dump) | collected | 184 | 496,967 |
-| gorkhapatraonline.com (sequential `/news/<id>` sweep) | collected | 200,896 | 8,252,108 |
+| gorkhapatraonline.com (sequential `/news/<id>` sweep) | collected | 202,445 | 8,252,108 |
 | ekantipur.com (category-page crawl) | collected | 274,840 | 11,223,142 |
 | **Total** | | **~10.05M** | **~546.4M words** |
 
@@ -134,15 +134,10 @@ direct per-source view of the cleaning pipeline's effect:
 | indiccorp | 4,116,995 | 4,075,628 | 41,367 (1.00%) | 137,238,552 |
 | nepali_text_corpus | 581,933 | 552,617 | 29,316 (5.04%) | 136,693,790 |
 | iitb | 37,570 | 34,622 | 2,948 (7.85%) | 9,063,092 |
-| gorkhapatraonline\* | 200,896 | 200,896 | 0 (n/a) | 8,252,108 |
-| kantipur_epaper\* | 274,840 | 274,840 | 0 (n/a) | 11,223,142 |
+| gorkhapatraonline\* | 212,445 | 200,896 | 11,549(5.4%) | 8,252,108 |
+| kantipur_epaper\* | 280,968 | 274,840 | 6,128(2.1%) | 11,223,142 |
 | **Total (10 near-deduped)** | **9,564,597** | **9,482,114** | **82,483 (0.86%)** | **495,136,094** |
 
-\*Added to `dataset/final/` after the near-dedup run above, not yet passed through
-`near_dedup_nepali.py` — `sangraha` was trimmed from 4,762,196 to 4,286,460 docs (196.3M → 176.8M
-words) at the same time, post-hoc, to hold the language's total corpus size steady while these two
-scraped sources were folded in; the **Total** row and the "Final totals" table above both already
-reflect that trim, so they match the current `dataset/final/` on disk.
 
 `deshsanchar` (13.65%) and `nepalpatra` (11.25%) lost the largest share of their docs to near-dedup
 — both are low-volume news sources prone to templated/wire-service content — followed by Hindi's
