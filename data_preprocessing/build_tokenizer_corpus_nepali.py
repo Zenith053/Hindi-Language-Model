@@ -1,11 +1,28 @@
 """
-Builds a strict-quality, English-free, link-free Nepali corpus.txt for
-SentencePiece tokenizer training, from the *entire*
-nepali/dataset/final/*.jsonl (all 10 sources, near-deduped output of
-near_dedup_nepali.py) -- no per-source word budget/sampling this time, per
-instruction to use all processed data. Independent of the Hindi side
-(build_tokenizer_corpus_hindi.py), no shared code, identical strict-floor
-thresholds though (see below).
+Builds a strict-quality, English-free, link-free, ~20M-word Nepali
+corpus.txt for SentencePiece tokenizer training, sampled from
+nepali/dataset/final/*.jsonl -- now all 12 sources (near-deduped output of
+near_dedup_nepali.py, plus gorkhapatraonline and kantipur_epaper, the two
+scrapers added after the tokenizer was originally trained). This is the
+budgeted-sampling version nepali_unigram_10000.model was actually trained
+on (on the original 10 sources); a later "full corpus, no sampling"
+variant of this script briefly replaced it (every filtered doc from all
+10 sources, ~395M words) but was reverted, since that variant's
+corpus.txt no longer matched what the already-trained, already-final
+tokenizer model was built from. Including the 2 new sources here means
+this corpus.txt is not byte-identical to the original training run --
+only relevant if the tokenizer gets retrained against it. Independent of
+the Hindi side (build_tokenizer_corpus_hindi.py), no shared code,
+identical strict-floor thresholds though (see below).
+
+Per-source word budgets: unlike Hindi (which exempts pib_hindi), every
+source here is sampled -- **sqrt(source size)**-weighted against a ~20M
+target, source size taken from each source's near-deduped word count in
+dataset/final/ (sangraha/indiccorp/nepali_text_corpus are large enough
+that proportional sampling would dominate the mix). Sampling within a
+budgeted source: collect every doc that passes the filters below, shuffle
+(seeded), then take docs in that order until the word budget is hit -- an
+unbiased random subset of the filtered pool, not a prefix of file order.
 
 Not the same corpus used for LM pretraining -- the pretraining corpus
 (nepali/dataset/final/) deliberately keeps its natural code-mixed English
@@ -64,7 +81,31 @@ CORPUS_PATH = os.path.join(OUT_DIR, "corpus.txt")
 SOURCE_NAMES = [
     "wikipedia", "wikibooks", "onlinekhabar", "nepalnews", "nepalpatra", "deshsanchar",
     "sangraha", "indiccorp", "nepali_text_corpus", "iitb",
+    "gorkhapatraonline", "kantipur_epaper",
 ]
+TARGET_WORDS = 20_000_000
+
+# Near-deduped word counts per source (nepali/dataset/final/), used only to
+# compute sqrt-weighted sampling budgets below -- not the actual word
+# counts kept (those depend on how many docs pass the strict floor).
+# sangraha reflects its current (trimmed) size, not the original pre-trim
+# figure in stats.json; gorkhapatraonline/kantipur_epaper are new sources
+# with no near_dedup stats.json entry yet, counted directly off the
+# "words" field already present in their jsonl records.
+SOURCE_SIZES = {
+    "wikipedia": 6_361_266,
+    "wikibooks": 430_013,
+    "onlinekhabar": 3_695_403,
+    "nepalnews": 2_771_593,
+    "nepalpatra": 2_196_843,
+    "deshsanchar": 399_041,
+    "sangraha": 176_811_251,
+    "indiccorp": 137_238_552,
+    "nepali_text_corpus": 136_693_790,
+    "iitb": 9_063_092,
+    "gorkhapatraonline": 8_252_108,
+    "kantipur_epaper": 11_223_142,
+}
 
 MIN_CHARS = 100
 MIN_WORDS = 30
@@ -76,6 +117,7 @@ DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")
 MULTI_SPACE_RE = re.compile(r"[ \t]+")
 MULTI_BLANK_RE = re.compile(r"\n{3,}")
 URL_RE = re.compile(r"https?://\S+")
+TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')
 
 
 def is_english_token(w):
@@ -114,11 +156,43 @@ def passes_floor(text):
     return True, len(words)
 
 
-def process_source(name, limit=None):
+def compute_budgets(sizes, target_words):
+    """sqrt(source size)-weighted split of target_words across sources."""
+    sqrt_weights = {k: v ** 0.5 for k, v in sizes.items()}
+    total_weight = sum(sqrt_weights.values())
+    return {k: round(target_words * w / total_weight) for k, w in sqrt_weights.items()}
+
+
+def subsample_to_budget(lines_with_words, budget, seed=0):
+    """Shuffle then take docs (as an unbiased random subset of the filtered
+    pool, not a prefix of file order) until the word budget is hit."""
+    pool = list(lines_with_words)
+    random.Random(seed).shuffle(pool)
+    sampled, sampled_words = [], 0
+    for text, w in pool:
+        if sampled_words >= budget:
+            break
+        sampled.append(text)
+        sampled_words += w
+    return sampled, sampled_words, len(sampled)
+
+
+def read_record_text(line):
+    """Parse one jsonl line's "text" field; falls back to a regex
+    extraction for malformed lines (kantipur_epaper.jsonl has a stray
+    token spliced into some records) rather than dropping the source."""
+    try:
+        return json.loads(line)["text"]
+    except json.JSONDecodeError:
+        m = TEXT_RE.search(line)
+        return m.group(1) if m else None
+
+
+def process_source(name, budget, limit=None):
     in_path = os.path.join(DATASET_DIR, f"{name}.jsonl")
-    docs_in = docs_kept = dropped_too_short = 0
-    words_kept = urls_removed = english_lines_dropped = 0
-    lines_out = []
+    docs_in = docs_filtered = dropped_too_short = 0
+    words_filtered = urls_removed = english_lines_dropped = 0
+    filtered = []  # (text, words) pairs that passed the strict floor
     start = time.time()
 
     with open(in_path, encoding="utf-8") as in_f:
@@ -127,8 +201,9 @@ def process_source(name, limit=None):
             if not line:
                 continue
             docs_in += 1
-            rec = json.loads(line)
-            text = rec["text"]
+            text = read_record_text(line)
+            if text is None:
+                continue
 
             text = unicodedata.normalize("NFC", text)
             text, n_urls = remove_links(text)
@@ -142,23 +217,27 @@ def process_source(name, limit=None):
                 dropped_too_short += 1
                 continue
 
-            lines_out.append(text.replace("\n", " "))
-            docs_kept += 1
-            words_kept += words
+            filtered.append((text.replace("\n", " "), words))
+            docs_filtered += 1
+            words_filtered += words
 
             if docs_in % 500000 == 0:
-                log.info(f"[{name}] {docs_in:,} read | {docs_kept:,} kept | {words_kept:,} words so far")
+                log.info(f"[{name}] {docs_in:,} read | {docs_filtered:,} pass filter | {words_filtered:,} words so far")
             if limit is not None and docs_in >= limit:
                 break
 
+    lines_out, words_kept, docs_kept = subsample_to_budget(filtered, budget)
+
     elapsed = round(time.time() - start, 1)
-    log.info(f"[{name}] DONE: {docs_in:,} read -> {docs_kept:,} kept "
-              f"({dropped_too_short:,} dropped by strict floor, {urls_removed:,} urls removed, "
+    log.info(f"[{name}] DONE: {docs_in:,} read -> {docs_filtered:,} pass filter -> {docs_kept:,} sampled "
+              f"(budget={budget:,}) ({dropped_too_short:,} dropped by strict floor, {urls_removed:,} urls removed, "
               f"{english_lines_dropped:,} english-lines dropped), {words_kept:,} words, {elapsed}s")
     return lines_out, {
         "source": name,
         "docs_in": docs_in,
+        "docs_pass_filter": docs_filtered,
         "docs_kept": docs_kept,
+        "word_budget": budget,
         "dropped_by_strict_floor": dropped_too_short,
         "urls_removed": urls_removed,
         "english_lines_dropped": english_lines_dropped,
@@ -173,12 +252,16 @@ def main():
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    budgets = compute_budgets(SOURCE_SIZES, TARGET_WORDS)
+    log.info(f"word budgets (sqrt(source size)-weighted, target {TARGET_WORDS:,}): {budgets}")
+
     all_lines = []
     per_source = []
 
     for name in SOURCE_NAMES:
-        log.info(f"[{name}] starting (full source, strict floor: >={MIN_WORDS}w, >={DEVANAGARI_MIN_RATIO*100:.0f}% Devanagari, links removed)")
-        lines_out, stats = process_source(name, args.limit)
+        log.info(f"[{name}] starting (budget={budgets[name]:,} words, strict floor: "
+                 f">={MIN_WORDS}w, >={DEVANAGARI_MIN_RATIO*100:.0f}% Devanagari, links removed)")
+        lines_out, stats = process_source(name, budgets[name], args.limit)
         all_lines.extend(lines_out)
         per_source.append(stats)
 
@@ -192,7 +275,8 @@ def main():
 
     stats = {
         "language": "nepali",
-        "stage": "strict-quality, link-free, English-free tokenizer-corpus build (all 10 sources, full corpus, no sampling)",
+        "stage": f"strict-quality, link-free, English-free tokenizer-corpus build "
+                 f"(all 12 sources, ~{TARGET_WORDS:,}-word budget, sqrt(source-size)-weighted)",
         "sources": per_source,
         "total_docs_kept": total_docs,
         "total_words": total_words,
