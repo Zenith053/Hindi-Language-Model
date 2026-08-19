@@ -1,0 +1,113 @@
+{
+  "language": "nepali",
+  "model": "/home/cypher/LMA/Assignment1/nepali/tokenizer/nepali_unigram_10000.model",
+  "vocab_size": 10000,
+  "eos_id": 2,
+  "dtype": "uint16",
+  "bin_path": "/home/cypher/LMA/Assignment1/nepali/dataset/tokenized/nepali_unigram_10000.bin",
+  "offsets_path": "/home/cypher/LMA/Assignment1/nepali/dataset/tokenized/nepali_unigram_10000.offsets.npy",
+  "total_docs": 9482114,
+  "total_words": 495136094,
+  "total_tokens_no_separators": 726239019,
+  "total_stream_length_with_eos": 735721133,
+  "fertility": 1.4667,
+  "elapsed_seconds": 435.8,
+  "sources": [
+    {
+      "source": "wikipedia",
+      "docs": 26695,
+      "words": 6361266,
+      "tokens": 11587335,
+      "fertility": 1.8215,
+      "elapsed_seconds": 4.8
+    },
+    {
+      "source": "wikibooks",
+      "docs": 177,
+      "words": 430013,
+      "tokens": 915111,
+      "fertility": 2.1281,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "source": "onlinekhabar",
+      "docs": 9912,
+      "words": 3695403,
+      "tokens": 5496938,
+      "fertility": 1.4875,
+      "elapsed_seconds": 2.6
+    },
+    {
+      "source": "nepalnews",
+      "docs": 9717,
+      "words": 2771593,
+      "tokens": 4273678,
+      "fertility": 1.542,
+      "elapsed_seconds": 2.1
+    },
+    {
+      "source": "nepalpatra",
+      "docs": 8854,
+      "words": 2196843,
+      "tokens": 3171706,
+      "fertility": 1.4438,
+      "elapsed_seconds": 1.6
+    },
+    {
+      "source": "deshsanchar",
+      "docs": 1696,
+      "words": 399041,
+      "tokens": 612987,
+      "fertility": 1.5362,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "source": "sangraha",
+      "docs": 4286460,
+      "words": 176811251,
+      "tokens": 261341737,
+      "fertility": 1.4781,
+      "elapsed_seconds": 158.7
+    },
+    {
+      "source": "indiccorp",
+      "docs": 4075628,
+      "words": 137238552,
+      "tokens": 202230912,
+      "fertility": 1.4736,
+      "elapsed_seconds": 134.2
+    },
+    {
+      "source": "nepali_text_corpus",
+      "docs": 552617,
+      "words": 136693790,
+      "tokens": 194377128,
+      "fertility": 1.422,
+      "elapsed_seconds": 104.3
+    },
+    {
+      "source": "iitb",
+      "docs": 34622,
+      "words": 9063092,
+      "tokens": 13404013,
+      "fertility": 1.479,
+      "elapsed_seconds": 6.7
+    },
+    {
+      "source": "gorkhapatraonline",
+      "docs": 200896,
+      "words": 8252108,
+      "tokens": 12203387,
+      "fertility": 1.4788,
+      "elapsed_seconds": 7.6
+    },
+    {
+      "source": "kantipur_epaper",
+      "docs": 274840,
+      "words": 11223142,
+      "tokens": 16624087,
+      "fertility": 1.4812,
+      "elapsed_seconds": 10.9
+    }
+  ]
+}

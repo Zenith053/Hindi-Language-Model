@@ -1,0 +1,81 @@
+{
+  "language": "hindi",
+  "model": "/home/cypher/LMA/Assignment1/hindi/tokenizer/hindi_unigram_10000.model",
+  "vocab_size": 10000,
+  "eos_id": 2,
+  "dtype": "uint16",
+  "bin_path": "/home/cypher/LMA/Assignment1/hindi/dataset/tokenized/hindi_unigram_10000.bin",
+  "offsets_path": "/home/cypher/LMA/Assignment1/hindi/dataset/tokenized/hindi_unigram_10000.offsets.npy",
+  "total_docs": 2802157,
+  "total_words": 496787790,
+  "total_tokens_no_separators": 701049530,
+  "total_stream_length_with_eos": 703851687,
+  "fertility": 1.4112,
+  "elapsed_seconds": 311.5,
+  "sources": [
+    {
+      "source": "wikipedia",
+      "docs": 137799,
+      "words": 47083035,
+      "tokens": 75511423,
+      "fertility": 1.6038,
+      "elapsed_seconds": 31.8
+    },
+    {
+      "source": "wikisource",
+      "docs": 74860,
+      "words": 22082770,
+      "tokens": 36168914,
+      "fertility": 1.6379,
+      "elapsed_seconds": 13.3
+    },
+    {
+      "source": "pib_hindi",
+      "docs": 3871,
+      "words": 3422544,
+      "tokens": 4913797,
+      "fertility": 1.4357,
+      "elapsed_seconds": 2.1
+    },
+    {
+      "source": "jagran",
+      "docs": 498,
+      "words": 233771,
+      "tokens": 322191,
+      "fertility": 1.3782,
+      "elapsed_seconds": 0.1
+    },
+    {
+      "source": "bhaskar",
+      "docs": 500,
+      "words": 181722,
+      "tokens": 239467,
+      "fertility": 1.3178,
+      "elapsed_seconds": 0.1
+    },
+    {
+      "source": "gigalekh",
+      "docs": 294477,
+      "words": 241528060,
+      "tokens": 339168720,
+      "fertility": 1.4043,
+      "elapsed_seconds": 140.8
+    },
+    {
+      "source": "indiccorp",
+      "docs": 2127196,
+      "words": 122431249,
+      "tokens": 160900562,
+      "fertility": 1.3142,
+      "elapsed_seconds": 88.4
+    },
+    {
+      "source": "iitb",
+      "docs": 162956,
+      "words": 59824639,
+      "tokens": 83824456,
+      "fertility": 1.4012,
+      "elapsed_seconds": 34.3
+    }
+  ]
+}

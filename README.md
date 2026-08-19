@@ -62,12 +62,3 @@ Final tokenizer: `hindi/tokenizer/hindi_unigram_10000.{model,vocab}`.
 ```bash
 myenv/bin/python report/make_figures.py    # regenerates every chart in report/Report.md
 ```
-
-### Known gap
-
-Two outputs on disk currently have no generating script in the repo: **train/val/test split
-assignment** (`<lang>/dataset/splits/`) and **Hindi's full-corpus token-stream binarization**
-(`hindi/dataset/tokenized/`). Nepali's binarization script now exists
-(`data_preprocessing/tokenize_dataset_nepali.py`); a Hindi equivalent and the split-generation
-script for both languages still need to be (re)written before those two steps are reproducible
-from code alone — see [`report/Report.md`](report/Report.md) for details.
