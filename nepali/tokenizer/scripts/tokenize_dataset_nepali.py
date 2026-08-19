@@ -29,7 +29,7 @@ Output:
          eos_id, dtype, paths, totals, per-source breakdown)
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/tokenize_dataset_nepali.py
+    myenv/bin/python nepali/tokenizer/scripts/tokenize_dataset_nepali.py
 """
 
 import argparse

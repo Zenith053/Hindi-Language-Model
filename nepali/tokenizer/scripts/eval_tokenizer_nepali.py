@@ -19,7 +19,7 @@ Metrics per source (sampled, not the full source):
   - compression_bytes = utf-8 bytes / token
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/eval_tokenizer_nepali.py --model nepali/tokenizer/nepali_bpe_10000.model
+    myenv/bin/python nepali/tokenizer/scripts/eval_tokenizer_nepali.py --model nepali/tokenizer/nepali_bpe_10000.model
 """
 
 import argparse

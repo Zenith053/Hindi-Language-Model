@@ -22,7 +22,7 @@ different vocab sizes for comparison):
 Independent of the Nepali side (eval_tokenizer_nepali.py), no shared code.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/eval_tokenizer_hindi.py --model hindi/tokenizer/hindi_bpe_10000.model
+    myenv/bin/python hindi/tokenizer/scripts/eval_tokenizer_hindi.py --model hindi/tokenizer/hindi_bpe_10000.model
 """
 
 import argparse

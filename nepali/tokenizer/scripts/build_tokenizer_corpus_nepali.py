@@ -58,7 +58,7 @@ Output: nepali/train/dataset/corpus.txt (one doc's text per line,
 shuffled) plus stats.json.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/build_tokenizer_corpus_nepali.py
+    myenv/bin/python nepali/tokenizer/scripts/build_tokenizer_corpus_nepali.py
 """
 
 import argparse

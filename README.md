@@ -4,6 +4,38 @@ Two independent monolingual language models — **Hindi** (`hindi/`, Model H) an
 (`nepali/`, Model L). Full pipeline writeup, decisions, and statistics:
 [`report/Report.md`](report/Report.md).
 
+## Repository layout
+
+```
+Assignment1/
+  data_preprocessing/       # shared-shape, independently-implemented dataset pipeline (both languages)
+    preprocess_{hindi,nepali}.py       # clean & normalize
+    postprocess_{hindi,nepali}.py      # PII/boilerplate/exact-dedup
+    near_dedup_{hindi,nepali}.py       # MinHash+LSH near-dedup
+    make_splits_{hindi,nepali}.py      # train/val/test split assignment
+    {hindi,nepali}_logging_setup.py
+  hindi/                     # Model H
+    scripts/                 # collection: dump processors, HF importers, web scrapers
+    dataset/
+      collected/  imported/  cleaned/  final/   # pipeline stages, in order
+      splits/                # split_ids.json, split_manifest.json, val.jsonl, test.jsonl
+      tokenized/              # hindi_unigram_10000.{bin,offsets.npy,manifest.json}
+    train/dataset/            # tokenizer-training corpus.txt (~20M-word budgeted sample)
+    tokenizer/
+      *.{model,vocab}         # trained SentencePiece models (BPE & Unigram, multiple vocab sizes)
+      *_eval.json             # per-model fertility/compression eval
+      *_freq_report.json      # token-frequency/examples/unknown-token stats
+      scripts/                 # build_tokenizer_corpus, train_tokenizer, eval_tokenizer,
+                                # tokenizer_report, tokenize_dataset (all _hindi)
+    logs/
+  nepali/                    # Model L — same shape as hindi/ (scripts/, dataset/, train/, tokenizer/, logs/)
+  report/
+    Report.md                 # full pipeline writeup, decisions, statistics
+    make_figures.py           # regenerates every chart in Report.md
+    figures/
+  ocr_pipeline/               # OCR extraction tooling, not currently wired into the corpora
+```
+
 ## Large artifacts (Google Drive)
 
 Datasets, tokenized corpora, and other large binary artifacts are not committed to git.

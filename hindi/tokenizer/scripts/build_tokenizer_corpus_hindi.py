@@ -69,7 +69,7 @@ global pass, so the shuffle doesn't change what gets trained) plus
 stats.json.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/build_tokenizer_corpus_hindi.py
+    myenv/bin/python hindi/tokenizer/scripts/build_tokenizer_corpus_hindi.py
 """
 
 import argparse

@@ -28,7 +28,7 @@ Key settings and why:
     for LM training frameworks that expect a pad token to exist.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/train_tokenizer_hindi.py --vocab-size 10000
+    myenv/bin/python hindi/tokenizer/scripts/train_tokenizer_hindi.py --vocab-size 10000
 """
 
 import argparse

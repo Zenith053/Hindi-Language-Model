@@ -6,7 +6,7 @@ unknown-token statistics (true <unk> plus byte-fallback emissions).
 Independent of the Nepali side (tokenizer_report_nepali.py), no shared code.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/tokenizer_report_hindi.py
+    myenv/bin/python hindi/tokenizer/scripts/tokenizer_report_hindi.py
 """
 
 import argparse

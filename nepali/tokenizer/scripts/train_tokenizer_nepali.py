@@ -13,7 +13,7 @@ NFC-normalized by the preprocessing pipeline; SentencePiece's default
 would silently re-normalize on top of that).
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/train_tokenizer_nepali.py --vocab-size 10000
+    myenv/bin/python nepali/tokenizer/scripts/train_tokenizer_nepali.py --vocab-size 10000
 """
 
 import argparse
