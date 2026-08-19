@@ -1,81 +1,57 @@
 """
-Binarizes all of nepali/dataset/final/ with the final Nepali tokenizer
-(nepali_unigram_10000.model) into a single flat token stream for
-pretraining, replacing the stale nepali_unigram_10000.bin/.offsets.npy/
-.manifest.json on disk -- those were generated before gorkhapatraonline
-and kantipur_epaper were added to dataset/final/ (and before sangraha was
-trimmed to make room for them), so their source list and totals no longer
-match what's actually in dataset/final/ today. The script that produced
-the original .bin/.offsets.npy isn't present anywhere in this repo, so
-this is a fresh implementation, not a rerun of lost code -- the on-disk
-format below (uint16 token ids, one eos_id after every document, an
-int64 offsets array for O(1) per-document slicing) is inferred from the
-old manifest.json's own fields (total_stream_length_with_eos ==
-total_tokens_no_separators + total_docs, one eos per doc) and kept
-compatible with it.
-
-Independent of the Hindi side (no Hindi sources changed, so
-hindi_unigram_10000.bin/.offsets.npy/.manifest.json don't need
-regenerating) -- no shared code by the project's usual convention.
+Binarizes all of hindi/dataset/final/ with the final Hindi tokenizer
+(hindi_unigram_10000.model) into a single flat token stream for
+pretraining. Mirrors nepali/tokenizer/scripts/tokenize_dataset_nepali.py's
+on-disk format exactly (uint16 token ids, one eos_id after every
+document, an int64 offsets array for O(1) per-document slicing) so both
+languages' `dataset/tokenized/` outputs are interchangeable in the
+pretraining data loader. Independent of the Nepali side -- no shared code,
+no malformed-JSON handling needed here since none of Hindi's 8 sources
+have that issue.
 
 Output:
-  nepali/dataset/tokenized/nepali_unigram_10000.bin
+  hindi/dataset/tokenized/hindi_unigram_10000.bin
       -- uint16, all docs concatenated, eos_id (2) appended after each doc
-  nepali/dataset/tokenized/nepali_unigram_10000.offsets.npy
+  hindi/dataset/tokenized/hindi_unigram_10000.offsets.npy
       -- int64, shape (total_docs + 1,); doc i's ids (incl. trailing eos)
          are bin[offsets[i]:offsets[i+1]]
-  nepali/dataset/tokenized/nepali_unigram_10000.manifest.json
-      -- same schema as the previous manifest (language, model, vocab_size,
-         eos_id, dtype, paths, totals, per-source breakdown)
+  hindi/dataset/tokenized/hindi_unigram_10000.manifest.json
+      -- language, model, vocab_size, eos_id, dtype, paths, totals,
+         per-source breakdown
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/tokenize_dataset_nepali.py
+    myenv/bin/python hindi/tokenizer/scripts/tokenize_dataset_hindi.py
 """
 
 import argparse
 import json
 import os
-import re
 import time
 
 import numpy as np
 import sentencepiece as spm
 
-from nepali_logging_setup import get_logger
+from hindi_logging_setup import get_logger
 
-log = get_logger("tokenize_dataset_nepali")
+log = get_logger("tokenize_dataset_hindi")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "dataset", "final")
-OUT_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "dataset", "tokenized")
-DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "nepali", "tokenizer", "nepali_unigram_10000.model")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "tokenized")
+DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "hindi_unigram_10000.model")
 
-SOURCE_NAMES = [
-    "wikipedia", "wikibooks", "onlinekhabar", "nepalnews", "nepalpatra", "deshsanchar",
-    "sangraha", "indiccorp", "nepali_text_corpus", "iitb",
-    "gorkhapatraonline", "kantipur_epaper",
-]
+SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
 DTYPE = np.uint16
 EOS_ID = 2
 
-TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')
-
 
 def iter_texts(path):
-    """Yield each doc's text; falls back to a regex text-field extraction
-    for malformed JSON lines (kantipur_epaper.jsonl has a stray token
-    spliced into some records) rather than dropping the source entirely."""
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
                 continue
-            try:
-                yield json.loads(line)["text"]
-            except json.JSONDecodeError:
-                m = TEXT_RE.search(line)
-                if m:
-                    yield m.group(1)
+            yield json.loads(line)["text"]
 
 
 def main():
@@ -91,9 +67,9 @@ def main():
     log.info(f"loaded {args.model}, vocab_size={vocab_size}, eos_id={EOS_ID}, dtype={DTYPE.__name__}")
 
     os.makedirs(args.out_dir, exist_ok=True)
-    bin_path = os.path.join(args.out_dir, "nepali_unigram_10000.bin")
-    offsets_path = os.path.join(args.out_dir, "nepali_unigram_10000.offsets.npy")
-    manifest_path = os.path.join(args.out_dir, "nepali_unigram_10000.manifest.json")
+    bin_path = os.path.join(args.out_dir, "hindi_unigram_10000.bin")
+    offsets_path = os.path.join(args.out_dir, "hindi_unigram_10000.offsets.npy")
+    manifest_path = os.path.join(args.out_dir, "hindi_unigram_10000.manifest.json")
 
     offsets = [0]
     source_stats = []
@@ -115,7 +91,7 @@ def main():
                 src_tokens += len(ids) - 1  # exclude the eos we just appended
             elapsed = time.time() - t0
             fertility = src_tokens / max(src_words, 1)
-            log.info(f"  {name:<20} docs={src_docs:>9,} words={src_words:>12,} tokens={src_tokens:>12,} "
+            log.info(f"  {name:<12} docs={src_docs:>9,} words={src_words:>12,} tokens={src_tokens:>12,} "
                       f"fertility={fertility:.4f} ({elapsed:.1f}s)")
             source_stats.append({"source": name, "docs": src_docs, "words": src_words,
                                   "tokens": src_tokens, "fertility": round(fertility, 4),
@@ -132,7 +108,7 @@ def main():
     elapsed_total = time.time() - t_start
 
     manifest = {
-        "language": "nepali",
+        "language": "hindi",
         "model": os.path.abspath(args.model),
         "vocab_size": vocab_size,
         "eos_id": EOS_ID,

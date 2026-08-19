@@ -37,8 +37,8 @@ from hindi_logging_setup import get_logger
 log = get_logger("eval_tokenizer_hindi")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "dataset", "final")
-DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "hindi", "tokenizer", "hindi_bpe_10000.model")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "hindi_bpe_10000.model")
 
 SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
 SAMPLE_DOCS_PER_SOURCE = 2000

@@ -74,8 +74,8 @@ from nepali_logging_setup import get_logger
 log = get_logger("build_tokenizer_corpus_nepali")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "dataset", "final")
-OUT_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "train", "dataset")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "train", "dataset")
 CORPUS_PATH = os.path.join(OUT_DIR, "corpus.txt")
 
 SOURCE_NAMES = [

@@ -26,8 +26,8 @@ from nepali_logging_setup import get_logger
 log = get_logger("train_tokenizer_nepali")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-CORPUS_PATH = os.path.join(SCRIPT_DIR, "..", "nepali", "train", "dataset", "corpus.txt")
-OUT_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "tokenizer")
+CORPUS_PATH = os.path.join(SCRIPT_DIR, "..", "..", "train", "dataset", "corpus.txt")
+OUT_DIR = os.path.join(SCRIPT_DIR, "..")
 
 CHARACTER_COVERAGE = 0.9995
 

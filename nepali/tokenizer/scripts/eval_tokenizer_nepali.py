@@ -34,8 +34,8 @@ from nepali_logging_setup import get_logger
 log = get_logger("eval_tokenizer_nepali")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "nepali", "dataset", "final")
-DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "nepali", "tokenizer", "nepali_bpe_10000.model")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "nepali_bpe_10000.model")
 
 SOURCE_NAMES = [
     "wikipedia", "wikibooks", "onlinekhabar", "nepalnews", "nepalpatra", "deshsanchar",

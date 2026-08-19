@@ -1,12 +1,12 @@
 """
-Reports the three Phase-1 tokenizer deliverables eval_tokenizer_hindi.py
-doesn't cover for the final Hindi tokenizer (hindi_unigram_10000.model):
+Reports the three Phase-1 tokenizer deliverables eval_tokenizer_nepali.py
+doesn't cover for the final Nepali tokenizer (nepali_unigram_10000.model):
 per-piece token-frequency statistics, worked tokenization examples, and
 unknown-token statistics (true <unk> plus byte-fallback emissions).
-Independent of the Nepali side (tokenizer_report_nepali.py), no shared code.
+Independent of the Hindi side (tokenizer_report_hindi.py), no shared code.
 
 Run with the project venv (works from any cwd):
-    myenv/bin/python data_preprocessing/tokenizer_report_hindi.py
+    myenv/bin/python data_preprocessing/tokenizer_report_nepali.py
 """
 
 import argparse
@@ -18,27 +18,44 @@ from collections import Counter
 
 import sentencepiece as spm
 
-from hindi_logging_setup import get_logger
+from nepali_logging_setup import get_logger
 
-log = get_logger("tokenizer_report_hindi")
+log = get_logger("tokenizer_report_nepali")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "dataset", "final")
-DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "hindi", "tokenizer", "hindi_unigram_10000.model")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "nepali_unigram_10000.model")
 
-SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
+SOURCE_NAMES = [
+    "wikipedia", "wikibooks", "onlinekhabar", "nepalnews", "nepalpatra", "deshsanchar",
+    "sangraha", "indiccorp", "nepali_text_corpus", "iitb",
+    "gorkhapatraonline", "kantipur_epaper",
+]
 SAMPLE_DOCS_PER_SOURCE = 2000
 TOP_N = 30
-EXAMPLE_SOURCES = ["wikipedia", "pib_hindi", "jagran"]
+EXAMPLE_SOURCES = ["wikipedia", "onlinekhabar", "gorkhapatraonline"]
+
+TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')
 
 
 def sample_docs(path, n, seed=0):
+    """Reservoir-sample n docs. Falls back to a regex text-field extraction
+    for malformed JSON lines (kantipur_epaper.jsonl has a stray token
+    spliced into some records) rather than dropping the source entirely."""
     rng = random.Random(seed)
     reservoir = []
     with open(path, encoding="utf-8") as f:
         for i, line in enumerate(f):
-            rec = json.loads(line)
-            text = rec["text"]
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                text = json.loads(line)["text"]
+            except json.JSONDecodeError:
+                m = TEXT_RE.search(line)
+                if not m:
+                    continue
+                text = m.group(1)
             if len(reservoir) < n:
                 reservoir.append(text)
             else:
@@ -89,7 +106,7 @@ def main():
                 piece = sp.id_to_piece(tid)
                 if piece.startswith("<0x") and piece.endswith(">"):
                     byte_fallback_count += 1
-        log.info(f"  {name:<12} sampled {len(texts)} docs")
+        log.info(f"  {name:<20} sampled {len(texts)} docs")
 
     most_common = piece_counts.most_common(TOP_N)
     top_n_coverage = sum(c for _, c in most_common) / max(total_tokens, 1)

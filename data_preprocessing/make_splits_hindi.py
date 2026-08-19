@@ -1,0 +1,116 @@
+"""
+Assigns every document in hindi/dataset/final/*.jsonl to train/val/test,
+document-level and stratified per source, via a deterministic hash of
+(source, line-index) -- same assignment on every run, no random state to
+store. This is a fresh implementation (the original split script isn't
+present anywhere in this repo, only its outputs were) but matches the
+documented method: hash-based, stratified per source, 98% / 1% / 1%.
+Independent of the Nepali side (make_splits_nepali.py), no shared code.
+
+Assignment: blake2b(f"{source}:{index}", digest_size=8) -> uint64 -> a
+float in [0, 1); r < 0.01 -> test, 0.01 <= r < 0.02 -> val, else -> train.
+Per-source hashing (not a single corpus-wide hash) is what makes this
+stratified -- every source lands at ~98/1/1 individually, not just in
+aggregate.
+
+Output (all under hindi/dataset/splits/):
+  split_ids.json      -- {"train"|"val"|"test": {source: [line_index, ...]}}
+  split_manifest.json -- {"train"|"val"|"test": {source: {"docs": N, "words": N}}}
+                          ("words" omitted for train, to match the existing
+                          convention -- train isn't materialized so its
+                          word count isn't tracked per-source here either)
+  val.jsonl, test.jsonl -- the original JSONL lines for those documents,
+                          verbatim (not re-serialized), one file across all
+                          sources. Train is NOT materialized -- it's every
+                          (source, index) in dataset/final/ not listed
+                          under val/test in split_ids.json, avoiding a
+                          second copy of ~98% of the corpus.
+
+Run with the project venv (works from any cwd):
+    myenv/bin/python data_preprocessing/make_splits_hindi.py
+"""
+
+import hashlib
+import json
+import os
+
+from hindi_logging_setup import get_logger
+
+log = get_logger("make_splits_hindi")
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "dataset", "final")
+OUT_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "dataset", "splits")
+
+SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
+
+VAL_FRAC = 0.01
+TEST_FRAC = 0.01
+
+
+def assign_split(source, index):
+    digest = hashlib.blake2b(f"{source}:{index}".encode("utf-8"), digest_size=8).digest()
+    r = int.from_bytes(digest, "big") / 2 ** 64
+    if r < TEST_FRAC:
+        return "test"
+    if r < TEST_FRAC + VAL_FRAC:
+        return "val"
+    return "train"
+
+
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    split_ids = {"train": {}, "val": {}, "test": {}}
+    manifest = {"train": {}, "val": {}, "test": {}}
+    val_lines, test_lines = [], []
+
+    for name in SOURCE_NAMES:
+        path = os.path.join(DATASET_DIR, f"{name}.jsonl")
+        ids = {"train": [], "val": [], "test": []}
+        words = {"val": 0, "test": 0}
+
+        with open(path, encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                line = line.rstrip("\n")
+                if not line.strip():
+                    continue
+                split = assign_split(name, i)
+                ids[split].append(i)
+                if split in ("val", "test"):
+                    rec = json.loads(line)
+                    words[split] += rec.get("words", len(rec["text"].split()))
+                    (val_lines if split == "val" else test_lines).append(line)
+
+        for split in ("train", "val", "test"):
+            split_ids[split][name] = ids[split]
+        manifest["train"][name] = {"docs": len(ids["train"])}
+        manifest["val"][name] = {"docs": len(ids["val"]), "words": words["val"]}
+        manifest["test"][name] = {"docs": len(ids["test"]), "words": words["test"]}
+
+        log.info(f"[{name}] train={len(ids['train']):,} val={len(ids['val']):,} "
+                 f"({words['val']:,} words) test={len(ids['test']):,} ({words['test']:,} words)")
+
+    with open(os.path.join(OUT_DIR, "split_ids.json"), "w", encoding="utf-8") as f:
+        json.dump(split_ids, f)
+    with open(os.path.join(OUT_DIR, "split_manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, ensure_ascii=False)
+    with open(os.path.join(OUT_DIR, "val.jsonl"), "w", encoding="utf-8") as f:
+        f.write("\n".join(val_lines) + "\n")
+    with open(os.path.join(OUT_DIR, "test.jsonl"), "w", encoding="utf-8") as f:
+        f.write("\n".join(test_lines) + "\n")
+
+    total_train = sum(len(v) for v in split_ids["train"].values())
+    total_val = sum(len(v) for v in split_ids["val"].values())
+    total_test = sum(len(v) for v in split_ids["test"].values())
+    total_val_words = sum(manifest["val"][s]["words"] for s in SOURCE_NAMES)
+    total_test_words = sum(manifest["test"][s]["words"] for s in SOURCE_NAMES)
+
+    log.info("=== HINDI SPLITS DONE ===")
+    log.info(f"train docs={total_train:,}")
+    log.info(f"val   docs={total_val:,} words={total_val_words:,}")
+    log.info(f"test  docs={total_test:,} words={total_test_words:,}")
+    log.info(f"Output: {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

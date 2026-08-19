@@ -85,8 +85,8 @@ from hindi_logging_setup import get_logger
 log = get_logger("build_tokenizer_corpus_hindi")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "dataset", "final")
-OUT_DIR = os.path.join(SCRIPT_DIR, "..", "hindi", "train", "dataset")
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "train", "dataset")
 CORPUS_PATH = os.path.join(OUT_DIR, "corpus.txt")
 
 SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
