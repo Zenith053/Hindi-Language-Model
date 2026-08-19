@@ -1,0 +1,98 @@
+{
+  "model": "../nepali/tokenizer/nepali_unigram_10000.model",
+  "vocab_size": 10000,
+  "sources": [
+    {
+      "source": "wikipedia",
+      "docs_sampled": 2000,
+      "words": 479195,
+      "tokens": 870752,
+      "fertility": 1.8171,
+      "compression_chars_per_token": 3.6483,
+      "compression_bytes_per_token": 9.6886
+    },
+    {
+      "source": "wikibooks",
+      "docs_sampled": 177,
+      "words": 430013,
+      "tokens": 915111,
+      "fertility": 2.1281,
+      "compression_chars_per_token": 2.9354,
+      "compression_bytes_per_token": 7.7107
+    },
+    {
+      "source": "onlinekhabar",
+      "docs_sampled": 2000,
+      "words": 752945,
+      "tokens": 1116158,
+      "fertility": 1.4824,
+      "compression_chars_per_token": 4.4117,
+      "compression_bytes_per_token": 11.7994
+    },
+    {
+      "source": "nepalnews",
+      "docs_sampled": 2000,
+      "words": 591074,
+      "tokens": 907776,
+      "fertility": 1.5358,
+      "compression_chars_per_token": 4.4599,
+      "compression_bytes_per_token": 11.9955
+    },
+    {
+      "source": "nepalpatra",
+      "docs_sampled": 2000,
+      "words": 489538,
+      "tokens": 707485,
+      "fertility": 1.4452,
+      "compression_chars_per_token": 4.4781,
+      "compression_bytes_per_token": 11.9673
+    },
+    {
+      "source": "deshsanchar",
+      "docs_sampled": 1696,
+      "words": 399041,
+      "tokens": 612987,
+      "fertility": 1.5362,
+      "compression_chars_per_token": 4.4572,
+      "compression_bytes_per_token": 11.9882
+    },
+    {
+      "source": "sangraha",
+      "docs_sampled": 2000,
+      "words": 83482,
+      "tokens": 123910,
+      "fertility": 1.4843,
+      "compression_chars_per_token": 4.3351,
+      "compression_bytes_per_token": 11.5705
+    },
+    {
+      "source": "indiccorp",
+      "docs_sampled": 2000,
+      "words": 66768,
+      "tokens": 98850,
+      "fertility": 1.4805,
+      "compression_chars_per_token": 4.358,
+      "compression_bytes_per_token": 11.6584
+    },
+    {
+      "source": "nepali_text_corpus",
+      "docs_sampled": 2000,
+      "words": 481181,
+      "tokens": 684460,
+      "fertility": 1.4225,
+      "compression_chars_per_token": 4.5665,
+      "compression_bytes_per_token": 12.2299
+    },
+    {
+      "source": "iitb",
+      "docs_sampled": 2000,
+      "words": 545525,
+      "tokens": 814980,
+      "fertility": 1.4939,
+      "compression_chars_per_token": 4.3374,
+      "compression_bytes_per_token": 11.5922
+    }
+  ],
+  "overall_fertility": 1.5867,
+  "overall_compression_chars_per_token": 4.1393
+}
