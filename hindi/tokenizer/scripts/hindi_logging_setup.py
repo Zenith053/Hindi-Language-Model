@@ -25,23 +25,23 @@ _configured = False
 
 
 def get_logger(name: str) -> logging.Logger:
-    global _configured
+    global _configured  # mutate module-level flag so handlers are only attached once
     if not _configured:
         formatter = logging.Formatter(
             "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
             datefmt="%Y-%m-%d %H:%M:%S",
         )
 
-        file_handler = logging.FileHandler(LOG_PATH, encoding="utf-8")
+        file_handler = logging.FileHandler(LOG_PATH, encoding="utf-8")  # appends to hindi.log across runs
         file_handler.setFormatter(formatter)
 
-        console_handler = logging.StreamHandler()
+        console_handler = logging.StreamHandler()  # mirrors log records to stderr/terminal
         console_handler.setFormatter(formatter)
 
-        root = logging.getLogger()
+        root = logging.getLogger()  # root logger: configuring it affects every named logger below it
         root.setLevel(logging.INFO)
         root.addHandler(file_handler)
         root.addHandler(console_handler)
         _configured = True
 
-    return logging.getLogger(name)
+    return logging.getLogger(name)  # named child logger propagates up to the configured root

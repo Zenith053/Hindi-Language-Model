@@ -15,7 +15,7 @@ import os
 from datasets import load_dataset
 
 OUT_DIR = "hindi_data/iitb"
-os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(OUT_DIR, exist_ok=True)  # create dir tree, no error if it already exists
 
 
 def extract_hindi_from_parallel_corpus():
@@ -23,12 +23,12 @@ def extract_hindi_from_parallel_corpus():
     print("Loading cfilt/iitb-english-hindi (parallel corpus)...")
     ds = load_dataset("cfilt/iitb-english-hindi")
 
-    out_path = os.path.join(OUT_DIR, "iitb_parallel_hindi_side.txt")
+    out_path = os.path.join(OUT_DIR, "iitb_parallel_hindi_side.txt")  # os.path.join for portable path
     total_words = 0
-    with open(out_path, "w", encoding="utf-8") as f:
-        for split in ds:
+    with open(out_path, "w", encoding="utf-8") as f:  # write mode, explicit UTF-8 for Devanagari
+        for split in ds:  # iterating a DatasetDict yields its split names
             for example in ds[split]:
-                hi_text = example["translation"]["hi"]
+                hi_text = example["translation"]["hi"]  # nested dict access for the Hindi side
                 if hi_text and hi_text.strip():
                     f.write(hi_text.strip() + "\n")
                     total_words += len(hi_text.split())
@@ -44,8 +44,8 @@ def download_indicmonodoc(lang_code: str, out_name: str):
     configs vary; this attempts the common patterns."""
     print(f"Loading cfilt/IITB-IndicMonoDoc for {lang_code}...")
     try:
-        ds = load_dataset("cfilt/IITB-IndicMonoDoc", lang_code, streaming=True)
-    except Exception as e:
+        ds = load_dataset("cfilt/IITB-IndicMonoDoc", lang_code, streaming=True)  # streaming avoids full download
+    except Exception as e:  # broad catch: fall back if this config name doesn't exist
         print(f"  Config-based load failed ({e}); trying default config "
               f"with split filter instead.")
         ds = load_dataset("cfilt/IITB-IndicMonoDoc", streaming=True)
@@ -53,9 +53,9 @@ def download_indicmonodoc(lang_code: str, out_name: str):
     out_path = os.path.join(OUT_DIR, out_name)
     total_words = 0
     with open(out_path, "w", encoding="utf-8") as f:
-        split_name = "train" if "train" in ds else list(ds.keys())[0]
+        split_name = "train" if "train" in ds else list(ds.keys())[0]  # inline conditional fallback
         for example in ds[split_name]:
-            text = example.get("text", "")
+            text = example.get("text", "")  # .get() with default avoids KeyError
             if text and text.strip():
                 f.write(text.strip() + "\n")
                 total_words += len(text.split())

@@ -48,25 +48,25 @@ CHARACTER_COVERAGE = 0.9995
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse setup; reuses module docstring as --help text
     ap.add_argument("--vocab-size", type=int, default=10000)
-    ap.add_argument("--model-type", choices=["bpe", "unigram"], default="bpe")
+    ap.add_argument("--model-type", choices=["bpe", "unigram"], default="bpe")  # choices= restricts valid CLI values
     args = ap.parse_args()
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)  # exist_ok=True: no error if dir already exists
     model_prefix = os.path.join(OUT_DIR, f"hindi_{args.model_type}_{args.vocab_size}")
 
     log.info(f"training: corpus={CORPUS_PATH} vocab_size={args.vocab_size} "
               f"model_type={args.model_type} -> {model_prefix}.model")
 
-    spm.SentencePieceTrainer.train(
+    spm.SentencePieceTrainer.train(  # kwargs-only call: trains and writes {model_prefix}.model/.vocab to disk
         input=CORPUS_PATH,
         model_prefix=model_prefix,
         vocab_size=args.vocab_size,
         model_type=args.model_type,
         character_coverage=CHARACTER_COVERAGE,
-        byte_fallback=True,
-        normalization_rule_name="identity",
+        byte_fallback=True,  # falls back to raw bytes for chars outside the trained vocab, instead of <unk>
+        normalization_rule_name="identity",  # skip SentencePiece's default NFKC re-normalization
         unk_id=0,
         bos_id=1,
         eos_id=2,
@@ -75,10 +75,10 @@ def main():
 
     log.info(f"DONE: wrote {model_prefix}.model and {model_prefix}.vocab")
 
-    sp = spm.SentencePieceProcessor(model_file=f"{model_prefix}.model")
+    sp = spm.SentencePieceProcessor(model_file=f"{model_prefix}.model")  # reload trained model to sanity-check it
     log.info(f"loaded back OK, vocab_size={sp.get_piece_size()}")
     for sample in ["भारत सरकार ने आज एक नई योजना की घोषणा की।", "प्रधानमंत्री नरेन्द्र मोदी ने कहा"]:
-        pieces = sp.encode(sample, out_type=str)
+        pieces = sp.encode(sample, out_type=str)  # out_type=str -> human-readable subword strings, not ids
         log.info(f"  sample: {sample!r} -> {pieces}")
 
 

@@ -90,7 +90,7 @@ OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "train", "dataset")
 CORPUS_PATH = os.path.join(OUT_DIR, "corpus.txt")
 
 SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
-BUDGETED_SOURCES = [n for n in SOURCE_NAMES if n != "pib_hindi"]
+BUDGETED_SOURCES = [n for n in SOURCE_NAMES if n != "pib_hindi"]  # list comprehension: exclude pib_hindi
 TARGET_WORDS = 20_000_000
 
 # Near-deduped word counts per source (hindi/dataset/final/stats.json), used
@@ -110,15 +110,16 @@ MIN_CHARS = 100
 MIN_WORDS = 30
 DEVANAGARI_MIN_RATIO = 0.75
 
-LATIN_CHARS_ONLY_RE = re.compile(r"^[A-Za-z0-9.,;:!?'\"()\-]+$")
-HAS_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
-DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")
-MULTI_SPACE_RE = re.compile(r"[ \t]+")
-MULTI_BLANK_RE = re.compile(r"\n{3,}")
-URL_RE = re.compile(r"https?://\S+")
+# precompiled regexes: reused per-line/per-doc across the whole corpus, so compile once
+LATIN_CHARS_ONLY_RE = re.compile(r"^[A-Za-z0-9.,;:!?'\"()\-]+$")  # whole token is ASCII punctuation/letters/digits
+HAS_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")  # token contains at least one Latin letter
+DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")  # matches any Devanagari Unicode block codepoint
+MULTI_SPACE_RE = re.compile(r"[ \t]+")  # collapse runs of spaces/tabs to a single space
+MULTI_BLANK_RE = re.compile(r"\n{3,}")  # collapse 3+ newlines down to a blank line
+URL_RE = re.compile(r"https?://\S+")  # matches http(s) URLs up to the next whitespace
 
-INITIALS_DEVANAGARI_RE = re.compile(r"^[ऀ-ॿ]{1,6}(?:/[ऀ-ॿ]{1,6}){1,4}$")
-INITIALS_LATIN_RE = re.compile(r"^[A-Za-z]{1,4}(?:/[A-Za-z]{1,4}){1,4}$")
+INITIALS_DEVANAGARI_RE = re.compile(r"^[ऀ-ॿ]{1,6}(?:/[ऀ-ॿ]{1,6}){1,4}$")  # e.g. "एके/एपी" initials-only line
+INITIALS_LATIN_RE = re.compile(r"^[A-Za-z]{1,4}(?:/[A-Za-z]{1,4}){1,4}$")  # e.g. "AK/AP" initials-only line
 
 
 def strip_pib_header(text):
@@ -129,7 +130,7 @@ def strip_pib_header(text):
 
 
 def is_initials_line(s):
-    return bool(INITIALS_DEVANAGARI_RE.match(s) or INITIALS_LATIN_RE.match(s))
+    return bool(INITIALS_DEVANAGARI_RE.match(s) or INITIALS_LATIN_RE.match(s))  # bool() coerces Match/None to True/False
 
 
 def is_english_token(w):
@@ -137,7 +138,7 @@ def is_english_token(w):
 
 
 def remove_links(text):
-    return URL_RE.subn("", text)
+    return URL_RE.subn("", text)  # subn returns (new_text, num_substitutions) tuple
 
 
 def clean_lines(text, drop_initials):
@@ -149,13 +150,13 @@ def clean_lines(text, drop_initials):
             dropped_initials += 1
             continue
         words = line.split()
-        if any(is_english_token(w) for w in words):
+        if any(is_english_token(w) for w in words):  # generator + any(): short-circuits on first match
             dropped_english += 1
             continue
         kept_lines.append(line)
     out = "\n".join(kept_lines)
     out = MULTI_SPACE_RE.sub(" ", out)
-    out = "\n".join(l.strip() for l in out.split("\n"))
+    out = "\n".join(l.strip() for l in out.split("\n"))  # generator expr strips each line before rejoining
     out = MULTI_BLANK_RE.sub("\n\n", out).strip()
     return out, dropped_initials, dropped_english
 
@@ -166,7 +167,7 @@ def passes_floor(text):
     words = text.split()
     if len(words) < MIN_WORDS:
         return False, 0
-    ratio = len(DEVANAGARI_RE.findall(text)) / max(len(text), 1)
+    ratio = len(DEVANAGARI_RE.findall(text)) / max(len(text), 1)  # max(..., 1) guards divide-by-zero
     if ratio < DEVANAGARI_MIN_RATIO:
         return False, 0
     return True, len(words)
@@ -174,18 +175,19 @@ def passes_floor(text):
 
 def compute_budgets(sizes, target_words):
     """sqrt(source size)-weighted split of target_words across sources."""
-    sqrt_weights = {k: v ** 0.5 for k, v in sizes.items()}
+    sqrt_weights = {k: v ** 0.5 for k, v in sizes.items()}  # dict comprehension: sqrt of each source's size
     total_weight = sum(sqrt_weights.values())
-    return {k: round(target_words * w / total_weight) for k, w in sqrt_weights.items()}
+    return {k: round(target_words * w / total_weight) for k, w in sqrt_weights.items()}  # dict comprehension: normalize to budgets
 
 
 def subsample_to_budget(lines_with_words, budget, seed=0):
     """Shuffle then take docs (as an unbiased random subset of the filtered
     pool, not a prefix of file order) until the word budget is hit."""
     if budget is None:
+        # list/gen comprehensions unpack (text, words) tuples; "_" discards the unused element
         return [text for text, _ in lines_with_words], sum(w for _, w in lines_with_words), len(lines_with_words)
     pool = list(lines_with_words)
-    random.Random(seed).shuffle(pool)
+    random.Random(seed).shuffle(pool)  # seeded RNG instance for reproducible shuffling
     sampled, sampled_words = [], 0
     for text, w in pool:
         if sampled_words >= budget:
@@ -202,23 +204,23 @@ def process_source(name, budget=None, limit=None):
     filtered = []  # (text, words) pairs that passed the strict floor
     start = time.time()
 
-    with open(in_path, encoding="utf-8") as in_f:
+    with open(in_path, encoding="utf-8") as in_f:  # context manager: file auto-closed even on error
         for line in in_f:
             line = line.strip()
             if not line:
                 continue
             docs_in += 1
-            rec = json.loads(line)
+            rec = json.loads(line)  # each line is one JSON record (JSONL format)
             text = rec["text"]
 
             if name == "pib_hindi":
                 text = strip_pib_header(text)
 
-            text = unicodedata.normalize("NFC", text)
-            text, n_urls = remove_links(text)
+            text = unicodedata.normalize("NFC", text)  # canonical composition, e.g. base+combining -> precomposed
+            text, n_urls = remove_links(text)  # unpacks the (text, count) tuple from subn()
             urls_removed += n_urls
 
-            text, n_init, n_eng = clean_lines(text, drop_initials=(name == "pib_hindi"))
+            text, n_init, n_eng = clean_lines(text, drop_initials=(name == "pib_hindi"))  # 3-way unpack
             initials_dropped += n_init
             english_lines_dropped += n_eng
 
@@ -231,7 +233,7 @@ def process_source(name, budget=None, limit=None):
             docs_filtered += 1
             words_filtered += words
 
-            if docs_in % 500000 == 0:
+            if docs_in % 500000 == 0:  # periodic progress log every 500k docs
                 log.info(f"[{name}] {docs_in:,} read | {docs_filtered:,} pass filter | {words_filtered:,} words so far")
             if limit is not None and docs_in >= limit:
                 break
@@ -260,11 +262,11 @@ def process_source(name, budget=None, limit=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse setup; reuses module docstring as --help text
     ap.add_argument("--limit", type=int, default=None, help="cap docs read per source (smoke testing only)")
     args = ap.parse_args()
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)  # exist_ok=True: no error if dir already exists
     all_lines = []
     per_source_by_name = {}
 
@@ -288,8 +290,8 @@ def main():
 
     per_source = [per_source_by_name[name] for name in SOURCE_NAMES]
 
-    random.Random(0).shuffle(all_lines)
-    with open(CORPUS_PATH, "w", encoding="utf-8") as f:
+    random.Random(0).shuffle(all_lines)  # fixed-seed shuffle for reproducible corpus order
+    with open(CORPUS_PATH, "w", encoding="utf-8") as f:  # context manager, explicit utf-8 for Devanagari
         for line in all_lines:
             f.write(line + "\n")
 
@@ -306,7 +308,7 @@ def main():
         "total_words": total_words,
     }
     with open(os.path.join(OUT_DIR, "stats.json"), "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2, ensure_ascii=False)
+        json.dump(stats, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Devanagari unescaped
 
     log.info("=== HINDI STRICT TOKENIZER CORPUS BUILD DONE ===")
     for s in per_source:

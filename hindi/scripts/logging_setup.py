@@ -19,29 +19,29 @@ in the shared file:
 import logging
 import os
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_DIR = os.path.join(SCRIPT_DIR, "..", "logs")
-os.makedirs(LOG_DIR, exist_ok=True)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # anchor paths to this file, not cwd
+LOG_DIR = os.path.join(SCRIPT_DIR, "..", "logs")  # ".." walks up a dir
+os.makedirs(LOG_DIR, exist_ok=True)  # create dir tree, no error if it already exists
 LOG_PATH = os.path.join(LOG_DIR, "hindi.log")
 
-_configured = False
+_configured = False  # module-level flag so handlers are only attached once
 
 
 def get_logger(name: str) -> logging.Logger:
-    global _configured
+    global _configured  # mutate the module-level flag defined above
     if not _configured:
         formatter = logging.Formatter(
-            "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+            "%(asctime)s [%(levelname)s] %(name)s: %(message)s",  # logging % placeholders
             datefmt="%Y-%m-%d %H:%M:%S",
         )
 
-        file_handler = logging.FileHandler(LOG_PATH, encoding="utf-8")
+        file_handler = logging.FileHandler(LOG_PATH, encoding="utf-8")  # appends by default
         file_handler.setFormatter(formatter)
 
-        console_handler = logging.StreamHandler()
+        console_handler = logging.StreamHandler()  # mirrors output to stderr/terminal
         console_handler.setFormatter(formatter)
 
-        root = logging.getLogger()
+        root = logging.getLogger()  # root logger: handlers here apply to all named loggers
         root.setLevel(logging.INFO)
         root.addHandler(file_handler)
         root.addHandler(console_handler)

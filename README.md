@@ -8,32 +8,36 @@ Two independent monolingual language models — **Hindi** (`hindi/`, Model H) an
 
 ```
 Assignment1/
-  data_preprocessing/       # shared-shape, independently-implemented dataset pipeline (both languages)
-    preprocess_{hindi,nepali}.py       # clean & normalize
-    postprocess_{hindi,nepali}.py      # PII/boilerplate/exact-dedup
-    near_dedup_{hindi,nepali}.py       # MinHash+LSH near-dedup
-    make_splits_{hindi,nepali}.py      # train/val/test split assignment
-    {hindi,nepali}_logging_setup.py
-  hindi/                     # Model H
-    scripts/                 # collection: dump processors, HF importers, web scrapers
-    dataset/
-      collected/  imported/  cleaned/  final/   # pipeline stages, in order
-      splits/                # split_ids.json, split_manifest.json, val.jsonl, test.jsonl
-      tokenized/              # hindi_unigram_10000.{bin,offsets.npy,manifest.json}
-    train/dataset/            # tokenizer-training corpus.txt (~20M-word budgeted sample)
-    tokenizer/
-      *.{model,vocab}         # trained SentencePiece models (BPE & Unigram, multiple vocab sizes)
-      *_eval.json             # per-model fertility/compression eval
-      *_freq_report.json      # token-frequency/examples/unknown-token stats
-      scripts/                 # build_tokenizer_corpus, train_tokenizer, eval_tokenizer,
-                                # tokenizer_report, tokenize_dataset (all _hindi)
-    logs/
-  nepali/                    # Model L — same shape as hindi/ (scripts/, dataset/, train/, tokenizer/, logs/)
-  report/
-    Report.md                 # full pipeline writeup, decisions, statistics
-    make_figures.py           # regenerates every chart in Report.md
-    figures/
-  ocr_pipeline/               # OCR extraction tooling, not currently wired into the corpora
+├── data_preprocessing/            # shared-shape, independently-implemented dataset pipeline (both languages)
+│   ├── preprocess_{hindi,nepali}.py       # clean & normalize
+│   ├── postprocess_{hindi,nepali}.py      # PII/boilerplate/exact-dedup
+│   ├── near_dedup_{hindi,nepali}.py       # MinHash+LSH near-dedup
+│   ├── make_splits_{hindi,nepali}.py      # train/val/test split assignment
+│   └── {hindi,nepali}_logging_setup.py
+│
+├── hindi/                         # Model H
+│   ├── scripts/                   # collection: dump processors, HF importers, web scrapers
+│   ├── dataset/
+│   │   ├── collected/  imported/  cleaned/  final/   # pipeline stages, in order
+│   │   ├── splits/                # split_ids.json, split_manifest.json, val.jsonl, test.jsonl
+│   │   └── tokenized/             # hindi_unigram_10000.{bin,offsets.npy,manifest.json}
+│   ├── train/dataset/             # tokenizer-training corpus.txt (~20M-word budgeted sample)
+│   ├── tokenizer/
+│   │   ├── *.{model,vocab}        # trained SentencePiece models (BPE & Unigram, multiple vocab sizes)
+│   │   ├── *_eval.json            # per-model fertility/compression eval
+│   │   ├── *_freq_report.json     # token-frequency/examples/unknown-token stats
+│   │   └── scripts/               # build_tokenizer_corpus, train_tokenizer, eval_tokenizer,
+│   │                               # tokenizer_report, tokenize_dataset (all _hindi)
+│   └── logs/
+│
+├── nepali/                        # Model L — same shape as hindi/ (scripts/, dataset/, train/, tokenizer/, logs/)
+│
+├── report/
+│   ├── Report.md                  # full pipeline writeup, decisions, statistics
+│   ├── make_figures.py            # regenerates every chart in Report.md
+│   └── figures/
+│
+└── ocr_pipeline/                  # OCR extraction tooling, not currently wired into the corpora
 ```
 
 ## Large artifacts (Google Drive)
@@ -78,18 +82,30 @@ myenv/bin/python data_preprocessing/postprocess_hindi.py   # PII/boilerplate/exa
 myenv/bin/python data_preprocessing/near_dedup_hindi.py    # MinHash+LSH near-dedup      -> dataset/final/
 ```
 
-### 3. Build and evaluate the tokenizer
+### 3. Assign train / val / test splits
 
 ```bash
-myenv/bin/python data_preprocessing/build_tokenizer_corpus_hindi.py  # ~20M-word budgeted sample -> hindi/train/dataset/corpus.txt
-myenv/bin/python data_preprocessing/train_tokenizer_hindi.py         # trains BPE + Unigram, multiple vocab sizes
-myenv/bin/python data_preprocessing/eval_tokenizer_hindi.py          # fertility / compression per source
-myenv/bin/python data_preprocessing/tokenizer_report_hindi.py        # token-frequency, examples, unknown-token stats
+myenv/bin/python data_preprocessing/make_splits_hindi.py   # deterministic hash-based, 98/1/1 -> hindi/dataset/splits/
+```
+
+### 4. Build and evaluate the tokenizer
+
+```bash
+myenv/bin/python hindi/tokenizer/scripts/build_tokenizer_corpus_hindi.py  # ~20M-word budgeted sample -> hindi/train/dataset/corpus.txt
+myenv/bin/python hindi/tokenizer/scripts/train_tokenizer_hindi.py         # trains BPE + Unigram, multiple vocab sizes
+myenv/bin/python hindi/tokenizer/scripts/eval_tokenizer_hindi.py          # fertility / compression per source
+myenv/bin/python hindi/tokenizer/scripts/tokenizer_report_hindi.py        # token-frequency, examples, unknown-token stats
 ```
 
 Final tokenizer: `hindi/tokenizer/hindi_unigram_10000.{model,vocab}`.
 
-### 4. Regenerate the report figures
+### 5. Binarize the pretraining corpus
+
+```bash
+myenv/bin/python hindi/tokenizer/scripts/tokenize_dataset_hindi.py   # full-corpus token stream -> hindi/dataset/tokenized/
+```
+
+### 6. Regenerate the report figures
 
 ```bash
 myenv/bin/python report/make_figures.py    # regenerates every chart in report/Report.md

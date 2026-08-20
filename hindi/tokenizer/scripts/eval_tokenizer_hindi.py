@@ -45,16 +45,16 @@ SAMPLE_DOCS_PER_SOURCE = 2000
 
 
 def sample_docs(path, n, seed=0):
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # seeded RNG instance for reproducible sampling
     reservoir = []
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:  # context manager, auto-closes file
         for i, line in enumerate(f):
-            rec = json.loads(line)
+            rec = json.loads(line)  # each JSONL line is one JSON record
             text = rec["text"]
             if len(reservoir) < n:
                 reservoir.append(text)
             else:
-                j = rng.randint(0, i)
+                j = rng.randint(0, i)  # reservoir sampling: replace with decaying probability
                 if j < n:
                     reservoir[j] = text
     return reservoir
@@ -65,8 +65,8 @@ def eval_source(sp, name, texts):
     for text in texts:
         total_words += len(text.split())
         total_chars += len(text)
-        total_bytes += len(text.encode("utf-8"))
-        total_tokens += len(sp.encode(text, out_type=int))
+        total_bytes += len(text.encode("utf-8"))  # byte length of the utf-8 encoding, not char count
+        total_tokens += len(sp.encode(text, out_type=int))  # SentencePiece encode, out_type=int -> token ids
 
     fertility = total_tokens / max(total_words, 1)
     compression_chars = total_chars / max(total_tokens, 1)
@@ -86,12 +86,12 @@ def eval_source(sp, name, texts):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse setup; reuses module docstring as --help text
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--sample-docs", type=int, default=SAMPLE_DOCS_PER_SOURCE)
     args = ap.parse_args()
 
-    sp = spm.SentencePieceProcessor(model_file=args.model)
+    sp = spm.SentencePieceProcessor(model_file=args.model)  # load trained SentencePiece model
     log.info(f"loaded {args.model}, vocab_size={sp.get_piece_size()}")
 
     results = []
@@ -100,12 +100,12 @@ def main():
         texts = sample_docs(path, args.sample_docs)
         results.append(eval_source(sp, name, texts))
 
-    trained_on = {"pib_hindi"}
-    in_domain = [r for r in results if r["source"] in trained_on]
+    trained_on = {"pib_hindi"}  # set literal, used for fast "in" membership checks below
+    in_domain = [r for r in results if r["source"] in trained_on]  # list comprehension: filter by membership
     out_domain = [r for r in results if r["source"] not in trained_on]
 
-    def weighted_avg(rows, key):
-        tw = sum(r["tokens"] if key != "fertility" else r["words"] for r in rows)
+    def weighted_avg(rows, key):  # unused helper (superseded by inline avg calc below); kept for reference
+        tw = sum(r["tokens"] if key != "fertility" else r["words"] for r in rows)  # inline conditional expr
         return sum(getattr_val(r, key) * (r["tokens"] if key != "fertility" else r["words"]) for r in rows) / max(tw, 1)
 
     def getattr_val(r, key):
@@ -119,9 +119,10 @@ def main():
         avg_comp = sum(r["compression_chars_per_token"] * r["tokens"] for r in rows) / max(sum(r["tokens"] for r in rows), 1)
         log.info(f"  {label:<28} avg_fertility={avg_fert:.3f}  avg_chars/tok={avg_comp:.3f}")
 
+    # os.path.dirname/basename chaining: derive sibling output path from the model path
     out_path = os.path.join(os.path.dirname(args.model), os.path.basename(args.model).replace(".model", "_eval.json"))
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"model": args.model, "vocab_size": sp.get_piece_size(), "sources": results}, f, indent=2, ensure_ascii=False)
+        json.dump({"model": args.model, "vocab_size": sp.get_piece_size(), "sources": results}, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Devanagari readable
     log.info(f"Wrote {out_path}")
 
 

@@ -40,7 +40,7 @@ log = get_logger("import_sangraha_nepali")
 
 TARGET_WORDS = 200_000_000
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # anchor paths to this file, not the cwd
 OUT_DIR = os.path.join(SCRIPT_DIR, "..", "dataset", "imported", "sangraha")
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_PATH = os.path.join(OUT_DIR, "sangraha_nepali.txt")
@@ -55,7 +55,7 @@ def existing_word_count(path):
     if not os.path.exists(path):
         return 0
     total = 0
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:  # context manager auto-closes the file
         for line in f:
             total += len(line.split())
     return total
@@ -73,7 +73,7 @@ def main():
 
     log.info(f"Streaming {DATASET_NAME} (config={CONFIG_NAME}, split={SPLIT_NAME}), "
               f"target {TARGET_WORDS:,} total words ({remaining:,} more needed) ...")
-    ds = load_dataset(DATASET_NAME, CONFIG_NAME, split=SPLIT_NAME, streaming=True)
+    ds = load_dataset(DATASET_NAME, CONFIG_NAME, split=SPLIT_NAME, streaming=True)  # lazy iterable, no full download
 
     skipped_words = 0
     new_words = 0
@@ -81,13 +81,13 @@ def main():
     start = time.time()
     writing = already == 0
 
-    with open(OUT_PATH, "a", encoding="utf-8") as out_f:
+    with open(OUT_PATH, "a", encoding="utf-8") as out_f:  # "a" appends, resuming a prior partial run
         for example in ds:
             text = example.get("text", "")
             if not text or not text.strip():
                 continue
 
-            if not writing:
+            if not writing:  # re-walk the stream, skipping words already written on a prior run
                 skipped_words += len(text.split())
                 if skipped_words >= already:
                     writing = True
@@ -118,7 +118,7 @@ def main():
         "elapsed_seconds": round(time.time() - start, 1),
     }
     with open(STATS_PATH, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2, ensure_ascii=False)
+        json.dump(stats, f, indent=2, ensure_ascii=False)  # pretty-print JSON, keep non-ASCII as-is
 
     log.info("--- DONE ---")
     log.info(json.dumps(stats, indent=2, ensure_ascii=False))

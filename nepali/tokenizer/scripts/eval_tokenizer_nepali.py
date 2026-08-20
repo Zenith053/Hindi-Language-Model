@@ -45,16 +45,16 @@ SAMPLE_DOCS_PER_SOURCE = 2000
 
 
 def sample_docs(path, n, seed=0):
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # seeded RNG for reproducible sampling
     reservoir = []
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:  # context manager: auto-closes the file
         for i, line in enumerate(f):
             rec = json.loads(line)
             text = rec["text"]
             if len(reservoir) < n:
                 reservoir.append(text)
             else:
-                j = rng.randint(0, i)
+                j = rng.randint(0, i)  # reservoir sampling: replace with decaying probability
                 if j < n:
                     reservoir[j] = text
     return reservoir
@@ -66,7 +66,7 @@ def eval_source(sp, name, texts):
         total_words += len(text.split())
         total_chars += len(text)
         total_bytes += len(text.encode("utf-8"))
-        total_tokens += len(sp.encode(text, out_type=int))
+        total_tokens += len(sp.encode(text, out_type=int))  # sentencepiece: encode text to token ids
 
     fertility = total_tokens / max(total_words, 1)
     compression_chars = total_chars / max(total_tokens, 1)
@@ -86,12 +86,12 @@ def eval_source(sp, name, texts):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse: reuses module docstring as CLI help text
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--sample-docs", type=int, default=SAMPLE_DOCS_PER_SOURCE)
     args = ap.parse_args()
 
-    sp = spm.SentencePieceProcessor(model_file=args.model)
+    sp = spm.SentencePieceProcessor(model_file=args.model)  # sentencepiece: loads trained tokenizer model
     log.info(f"loaded {args.model}, vocab_size={sp.get_piece_size()}")
 
     results = []
@@ -108,11 +108,12 @@ def main():
     log.info("=== SUMMARY ===")
     log.info(f"  overall (all 10 sources)   avg_fertility={avg_fert:.3f}  avg_chars/tok={avg_comp:.3f}")
 
+    # os.path tricks: swap model dir/basename to derive the sibling *_eval.json path
     out_path = os.path.join(os.path.dirname(args.model), os.path.basename(args.model).replace(".model", "_eval.json"))
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8") as f:  # context manager: auto-closes the file
         json.dump({"model": args.model, "vocab_size": sp.get_piece_size(), "sources": results,
                     "overall_fertility": round(avg_fert, 4), "overall_compression_chars_per_token": round(avg_comp, 4)},
-                   f, indent=2, ensure_ascii=False)
+                   f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Unicode readable in file
     log.info(f"Wrote {out_path}")
 
 

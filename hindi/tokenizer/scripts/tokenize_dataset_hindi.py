@@ -41,11 +41,11 @@ OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "tokenized")
 DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "hindi_unigram_10000.model")
 
 SOURCE_NAMES = ["wikipedia", "wikisource", "pib_hindi", "jagran", "bhaskar", "gigalekh", "indiccorp", "iitb"]
-DTYPE = np.uint16
+DTYPE = np.uint16  # 2-byte unsigned int; vocab_size must fit within its range (checked below)
 EOS_ID = 2
 
 
-def iter_texts(path):
+def iter_texts(path):  # generator: yields doc texts lazily instead of loading the whole file into memory
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -55,14 +55,14 @@ def iter_texts(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse setup; reuses module docstring as --help text
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--out-dir", default=OUT_DIR)
     args = ap.parse_args()
 
-    sp = spm.SentencePieceProcessor(model_file=args.model)
+    sp = spm.SentencePieceProcessor(model_file=args.model)  # load trained SentencePiece model
     vocab_size = sp.get_piece_size()
-    if vocab_size > np.iinfo(DTYPE).max + 1:
+    if vocab_size > np.iinfo(DTYPE).max + 1:  # np.iinfo: max representable value for the chosen integer dtype
         raise ValueError(f"vocab_size {vocab_size} doesn't fit in {DTYPE}")
     log.info(f"loaded {args.model}, vocab_size={vocab_size}, eos_id={EOS_ID}, dtype={DTYPE.__name__}")
 
@@ -76,16 +76,16 @@ def main():
     total_docs = total_words = total_tokens = 0
     t_start = time.time()
 
-    with open(bin_path, "wb") as bin_f:
+    with open(bin_path, "wb") as bin_f:  # binary write mode; raw token ids written as fixed-width bytes
         for name in SOURCE_NAMES:
             path = os.path.join(DATASET_DIR, f"{name}.jsonl")
             t0 = time.time()
-            src_docs = src_words = src_tokens = 0
+            src_docs = src_words = src_tokens = 0  # chained assignment: all three start at 0
             for text in iter_texts(path):
-                ids = sp.encode(text, out_type=int)
+                ids = sp.encode(text, out_type=int)  # SentencePiece encode, out_type=int -> token ids
                 ids.append(EOS_ID)
-                bin_f.write(np.asarray(ids, dtype=DTYPE).tobytes())
-                offsets.append(offsets[-1] + len(ids))
+                bin_f.write(np.asarray(ids, dtype=DTYPE).tobytes())  # cast to fixed dtype, serialize to raw bytes
+                offsets.append(offsets[-1] + len(ids))  # cumulative offset marks this doc's end in the stream
                 src_docs += 1
                 src_words += len(text.split())
                 src_tokens += len(ids) - 1  # exclude the eos we just appended
@@ -101,7 +101,7 @@ def main():
             total_tokens += src_tokens
 
     offsets_arr = np.asarray(offsets, dtype=np.int64)
-    np.save(offsets_path, offsets_arr)
+    np.save(offsets_path, offsets_arr)  # persists as a .npy binary array file
 
     total_stream_length_with_eos = int(offsets_arr[-1])
     overall_fertility = total_tokens / max(total_words, 1)
@@ -124,7 +124,7 @@ def main():
         "sources": source_stats,
     }
     with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2, ensure_ascii=False)
+        json.dump(manifest, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps non-ASCII text readable
 
     log.info("=== TOTAL ===")
     log.info(f"docs={total_docs:,} words={total_words:,} tokens_no_separators={total_tokens:,} "

@@ -24,9 +24,9 @@ from datasets import load_dataset
 SKIP_WORDS = 40_873_906 + 100_000
 ADD_BYTES = 1 * 1024 * 1024 * 1024  # how much *new* text to add this run
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.path.join(SCRIPT_DIR, "..", "dataset", "imported", "indiccorp")
-os.makedirs(OUT_DIR, exist_ok=True)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # anchor paths to this file, not cwd
+OUT_DIR = os.path.join(SCRIPT_DIR, "..", "dataset", "imported", "indiccorp")  # ".." walks up a dir
+os.makedirs(OUT_DIR, exist_ok=True)  # create dir tree, no error if it already exists
 OUT_PATH = os.path.join(OUT_DIR, "indiccorp_hindi.txt")
 STATS_PATH = os.path.join(OUT_DIR, "next_stats.json")
 
@@ -37,22 +37,22 @@ SPLIT_NAME = "hin_Deva"
 def main():
     print(f"Streaming {DATASET_NAME} (split={SPLIT_NAME}), "
           f"skipping until {SKIP_WORDS:,} words have passed ...")
-    ds = load_dataset(DATASET_NAME, split=SPLIT_NAME, streaming=True)
+    ds = load_dataset(DATASET_NAME, split=SPLIT_NAME, streaming=True)  # stream, don't fetch full split
 
     words_seen = 0
     new_bytes = 0
     new_docs = 0
     skipped_docs = 0
     start = time.time()
-    writing = False
+    writing = False  # flag flips once we've skipped past the previously-collected words
 
-    with open(OUT_PATH, "a", encoding="utf-8") as out_f:
+    with open(OUT_PATH, "a", encoding="utf-8") as out_f:  # append mode: continues the prior file
         for example in ds:
-            text = example.get("text", "")
+            text = example.get("text", "")  # .get() with default avoids KeyError
             if not text or not text.strip():
                 continue
 
-            w = len(text.split())
+            w = len(text.split())  # whitespace word count
 
             if not writing:
                 words_seen += w
@@ -65,7 +65,7 @@ def main():
 
             line = text.strip() + "\n"
             out_f.write(line)
-            new_bytes += len(line.encode("utf-8"))
+            new_bytes += len(line.encode("utf-8"))  # byte length, not char length (UTF-8 encode)
             new_docs += 1
 
             if new_docs % 5000 == 0:
@@ -86,7 +86,7 @@ def main():
         "elapsed_seconds": round(time.time() - start, 1),
     }
     with open(STATS_PATH, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2, ensure_ascii=False)
+        json.dump(stats, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Unicode readable
 
     print("\n--- DONE ---")
     print(json.dumps(stats, indent=2, ensure_ascii=False))

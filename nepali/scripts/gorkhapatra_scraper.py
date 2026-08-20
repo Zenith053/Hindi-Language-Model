@@ -50,7 +50,7 @@ DISALLOWED_PREFIXES = ("/admin", "/login", "/password/", "/api/", "/search")
 def fetch(url: str, timeout: int = 15):
     """GET a URL with a polite delay and a small retry budget. Returns
     (status_code, text) or (None, None) on repeated network failure."""
-    time.sleep(random.uniform(*REQUEST_DELAY_RANGE))
+    time.sleep(random.uniform(*REQUEST_DELAY_RANGE))  # *tuple unpack; random politeness delay
     for attempt in range(3):
         try:
             r = requests.get(url, headers=HEADERS, timeout=timeout)
@@ -58,9 +58,9 @@ def fetch(url: str, timeout: int = 15):
                 return 404, None
             if r.status_code == 200:
                 return 200, r.text
-        except requests.RequestException:
+        except requests.RequestException:  # catches any network/timeout/HTTP error from requests
             pass
-        time.sleep(2 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))  # simple linear backoff before retrying
     return None, None
 
 
@@ -70,7 +70,7 @@ def detect_latest_id() -> int:
     status, html = fetch(BASE + "/")
     if status != 200:
         raise RuntimeError("could not fetch homepage to detect latest article id")
-    ids = [int(m) for m in re.findall(r"/news/(\d+)", html)]
+    ids = [int(m) for m in re.findall(r"/news/(\d+)", html)]  # list comp over regex matches
     if not ids:
         raise RuntimeError("no /news/<id> links found on homepage")
     return max(ids)
@@ -81,15 +81,15 @@ def extract_article(html: str):
     The body lives in the single <div class="blog-details"> that has no
     other classes -- the meta/byline blocks reuse "blog-details" too but
     always with extra classes like "meta", so that's the discriminator."""
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")  # built-in parser, no lxml dependency
 
     title = None
-    og_title = soup.find("meta", property="og:title")
+    og_title = soup.find("meta", property="og:title")  # BS4 attribute-based tag lookup
     if og_title and og_title.get("content"):
         title = og_title["content"].strip()
 
     body_div = None
-    for div in soup.find_all("div", class_="blog-details"):
+    for div in soup.find_all("div", class_="blog-details"):  # class_ avoids clashing with `class` keyword
         classes = div.get("class", [])
         if classes == ["blog-details"]:
             body_div = div
@@ -98,8 +98,8 @@ def extract_article(html: str):
     if body_div is None:
         return title, None
 
-    paragraphs = [p.get_text(" ", strip=True) for p in body_div.find_all("p")]
-    text = "\n".join(p for p in paragraphs if p)
+    paragraphs = [p.get_text(" ", strip=True) for p in body_div.find_all("p")]  # list comp over BS4 tags
+    text = "\n".join(p for p in paragraphs if p)  # generator expr filtering empty strings
     return title, text
 
 
@@ -109,29 +109,29 @@ def clean_text(raw, title):
     if not raw:
         return None
     combined = f"{title}\n{raw}" if title else raw
-    text = unicodedata.normalize("NFC", combined)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    devanagari_chars = len(re.findall(r"[ऀ-ॿ]", text))
+    text = unicodedata.normalize("NFC", combined)  # canonicalize Unicode (composed form)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()  # collapse 3+ blank lines to one
+    devanagari_chars = len(re.findall(r"[ऀ-ॿ]", text))  # regex matches Devanagari Unicode block
     if len(text) < 200 or devanagari_chars / max(len(text), 1) < 0.5:
         return None
     return text
 
 
 def is_disallowed(path: str) -> bool:
-    return any(path.startswith(p) for p in DISALLOWED_PREFIXES)
+    return any(path.startswith(p) for p in DISALLOWED_PREFIXES)  # generator expr short-circuit
 
 
 def load_ids(path: Path) -> set:
     if not path.exists():
         return set()
-    return {int(x) for x in path.read_text(encoding="utf-8").split() if x.strip()}
+    return {int(x) for x in path.read_text(encoding="utf-8").split() if x.strip()}  # set comp
 
 
 def next_output_id(shard_path: Path) -> int:
     if not shard_path.exists():
         return 0
-    with shard_path.open("r", encoding="utf-8") as f:
-        return sum(1 for _ in f)
+    with shard_path.open("r", encoding="utf-8") as f:  # context manager auto-closes the file
+        return sum(1 for _ in f)  # count lines via generator, without loading them all
 
 
 def scrape(start_id: int, count: int, out_dir: Path):
@@ -144,15 +144,15 @@ def scrape(start_id: int, count: int, out_dir: Path):
     total_words = 0
     if shard_path.exists():
         with shard_path.open("r", encoding="utf-8") as f:
-            total_words = sum(json.loads(line)["words"] for line in f if line.strip())
+            total_words = sum(json.loads(line)["words"] for line in f if line.strip())  # parse each JSONL line
 
     log.info(f"starting sweep from id={start_id} down to {max(start_id - count + 1, 1)}, "
              f"{len(done_ids)} ids already done, next output id={next_id}")
 
     scraped = 0
     with shard_path.open("a", encoding="utf-8") as shard_f, \
-         ckpt_path.open("a", encoding="utf-8") as ckpt_f:
-        for i, article_id in enumerate(range(start_id, max(start_id - count, 0), -1)):
+         ckpt_path.open("a", encoding="utf-8") as ckpt_f:  # two context managers via line continuation
+        for i, article_id in enumerate(range(start_id, max(start_id - count, 0), -1)):  # descending range
             if article_id in done_ids:
                 continue
 
@@ -174,7 +174,7 @@ def scrape(start_id: int, count: int, out_dir: Path):
                         "source_type": "collected",
                         "words": words,
                         "text": text,
-                    }, ensure_ascii=False) + "\n")
+                    }, ensure_ascii=False) + "\n")  # ensure_ascii=False keeps Devanagari unescaped
                     next_id += 1
                     total_words += words
                     scraped += 1
@@ -191,14 +191,14 @@ def scrape(start_id: int, count: int, out_dir: Path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Resumable id-sweep scraper for gorkhapatraonline.com.")
+    ap = argparse.ArgumentParser(description="Resumable id-sweep scraper for gorkhapatraonline.com.")  # CLI parser setup
     ap.add_argument("--start-id", type=int, default=None,
                      help="Highest article id to start from (default: auto-detect from homepage)")
     ap.add_argument("--count", type=int, default=5000,
                      help="How many ids to sweep, walking downward from --start-id")
     ap.add_argument("--out", default="../dataset/collected/gorkhapatra",
                      help="Output directory for the JSONL shard + checkpoint")
-    args = ap.parse_args()
+    args = ap.parse_args()  # parses sys.argv into a Namespace
 
     start_id = args.start_id if args.start_id is not None else detect_latest_id()
     scrape(start_id, args.count, Path(args.out))

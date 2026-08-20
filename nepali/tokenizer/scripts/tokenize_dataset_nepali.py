@@ -45,8 +45,8 @@ from nepali_logging_setup import get_logger
 
 log = get_logger("tokenize_dataset_nepali")
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # absolute dir of this script, cwd-independent
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")  # os.path.join with ".." walks up dirs
 OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "tokenized")
 DEFAULT_MODEL = os.path.join(SCRIPT_DIR, "..", "nepali_unigram_10000.model")
 
@@ -55,23 +55,23 @@ SOURCE_NAMES = [
     "sangraha", "indiccorp", "nepali_text_corpus", "iitb",
     "gorkhapatraonline", "kantipur_epaper",
 ]
-DTYPE = np.uint16
+DTYPE = np.uint16  # numpy dtype: 16-bit unsigned ints, must fit vocab_size (checked below)
 EOS_ID = 2
 
-TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')
+TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')  # regex: fallback extraction of "text" field from malformed JSON
 
 
 def iter_texts(path):
     """Yield each doc's text; falls back to a regex text-field extraction
     for malformed JSON lines (kantipur_epaper.jsonl has a stray token
     spliced into some records) rather than dropping the source entirely."""
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:  # context manager: auto-closes the file
         for line in f:
             line = line.strip()
             if not line:
                 continue
-            try:
-                yield json.loads(line)["text"]
+            try:  # try/except: fall back to regex when a line fails strict JSON parsing
+                yield json.loads(line)["text"]  # generator function: yields lazily, one doc at a time
             except json.JSONDecodeError:
                 m = TEXT_RE.search(line)
                 if m:
@@ -79,18 +79,18 @@ def iter_texts(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse: reuses module docstring as CLI help text
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--out-dir", default=OUT_DIR)
     args = ap.parse_args()
 
-    sp = spm.SentencePieceProcessor(model_file=args.model)
+    sp = spm.SentencePieceProcessor(model_file=args.model)  # sentencepiece: loads trained tokenizer model
     vocab_size = sp.get_piece_size()
-    if vocab_size > np.iinfo(DTYPE).max + 1:
+    if vocab_size > np.iinfo(DTYPE).max + 1:  # numpy: max representable value for the chosen dtype
         raise ValueError(f"vocab_size {vocab_size} doesn't fit in {DTYPE}")
     log.info(f"loaded {args.model}, vocab_size={vocab_size}, eos_id={EOS_ID}, dtype={DTYPE.__name__}")
 
-    os.makedirs(args.out_dir, exist_ok=True)
+    os.makedirs(args.out_dir, exist_ok=True)  # exist_ok=True: no error if dir already exists
     bin_path = os.path.join(args.out_dir, "nepali_unigram_10000.bin")
     offsets_path = os.path.join(args.out_dir, "nepali_unigram_10000.offsets.npy")
     manifest_path = os.path.join(args.out_dir, "nepali_unigram_10000.manifest.json")
@@ -100,15 +100,15 @@ def main():
     total_docs = total_words = total_tokens = 0
     t_start = time.time()
 
-    with open(bin_path, "wb") as bin_f:
+    with open(bin_path, "wb") as bin_f:  # context manager: binary write mode, auto-closes
         for name in SOURCE_NAMES:
             path = os.path.join(DATASET_DIR, f"{name}.jsonl")
             t0 = time.time()
-            src_docs = src_words = src_tokens = 0
+            src_docs = src_words = src_tokens = 0  # chained assignment: all three start at 0
             for text in iter_texts(path):
-                ids = sp.encode(text, out_type=int)
+                ids = sp.encode(text, out_type=int)  # sentencepiece: encode text to token ids
                 ids.append(EOS_ID)
-                bin_f.write(np.asarray(ids, dtype=DTYPE).tobytes())
+                bin_f.write(np.asarray(ids, dtype=DTYPE).tobytes())  # numpy: cast ids to dtype, write raw bytes
                 offsets.append(offsets[-1] + len(ids))
                 src_docs += 1
                 src_words += len(text.split())
@@ -125,7 +125,7 @@ def main():
             total_tokens += src_tokens
 
     offsets_arr = np.asarray(offsets, dtype=np.int64)
-    np.save(offsets_path, offsets_arr)
+    np.save(offsets_path, offsets_arr)  # numpy: serializes array to .npy binary format
 
     total_stream_length_with_eos = int(offsets_arr[-1])
     overall_fertility = total_tokens / max(total_words, 1)
@@ -147,8 +147,8 @@ def main():
         "elapsed_seconds": round(elapsed_total, 1),
         "sources": source_stats,
     }
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2, ensure_ascii=False)
+    with open(manifest_path, "w", encoding="utf-8") as f:  # context manager: auto-closes the file
+        json.dump(manifest, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Unicode readable in file
 
     log.info("=== TOTAL ===")
     log.info(f"docs={total_docs:,} words={total_words:,} tokens_no_separators={total_tokens:,} "

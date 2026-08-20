@@ -62,26 +62,26 @@ SOURCES = [
     {"name": "deshsanchar", "base": "https://deshsanchar.com"},
 ]
 
-DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")
+DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")  # regex matches Devanagari Unicode block
 MIN_CHARS = 200
 DEVANAGARI_MIN_RATIO = 0.5
 
 
 def html_to_text(html: str) -> str:
-    soup = BeautifulSoup(html or "", "html.parser")
-    for tag in soup(["script", "style"]):
-        tag.decompose()
+    soup = BeautifulSoup(html or "", "html.parser")  # built-in parser, no lxml dependency
+    for tag in soup(["script", "style"]):  # soup(...) is shorthand for find_all(...)
+        tag.decompose()  # remove tag and its contents from the tree entirely
     text = soup.get_text(separator="\n")
-    text = unicodedata.normalize("NFC", text)
-    text = re.sub(r"\n{2,}", "\n", text)
-    text = re.sub(r"[ \t]+", " ", text)
+    text = unicodedata.normalize("NFC", text)  # canonicalize Unicode (composed form)
+    text = re.sub(r"\n{2,}", "\n", text)  # collapse repeated blank lines
+    text = re.sub(r"[ \t]+", " ", text)  # collapse repeated spaces/tabs
     return text.strip()
 
 
 def clean_text(text):
     if not text or len(text) < MIN_CHARS:
         return None
-    devanagari_chars = len(DEVANAGARI_RE.findall(text))
+    devanagari_chars = len(DEVANAGARI_RE.findall(text))  # count Devanagari-script characters
     if devanagari_chars / max(len(text), 1) < DEVANAGARI_MIN_RATIO:
         return None
     return text
@@ -92,19 +92,19 @@ def fetch_page(base, page):
     params = {"page": page, "per_page": PER_PAGE}
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            resp = requests.get(url, params=params, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            resp = requests.get(url, params=params, headers=HEADERS, timeout=REQUEST_TIMEOUT)  # params -> query string
             if resp.status_code == 400:
                 return None  # past the last page
-            resp.raise_for_status()
-            return resp.json()
-        except requests.RequestException as e:
+            resp.raise_for_status()  # raises HTTPError on other 4xx/5xx statuses
+            return resp.json()  # parse JSON response body
+        except requests.RequestException as e:  # catches connection/timeout/HTTP errors
             log.warning(f"  page {page}: attempt {attempt}/{MAX_RETRIES} failed -- {e}")
-            time.sleep(3 * attempt)
+            time.sleep(3 * attempt)  # linear backoff before retrying
     return None
 
 
 def load_done_ids(path: Path):
-    return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()
+    return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()  # inline conditional expr
 
 
 def scrape_source(name, base, out_root: Path, max_pages):
@@ -117,7 +117,7 @@ def scrape_source(name, base, out_root: Path, max_pages):
     saved = 0
     total_words = 0
 
-    with shard_path.open("a", encoding="utf-8") as shard_f, ckpt_path.open("a", encoding="utf-8") as ckpt_f:
+    with shard_path.open("a", encoding="utf-8") as shard_f, ckpt_path.open("a", encoding="utf-8") as ckpt_f:  # two context managers, one line
         page = 1
         while page <= max_pages:
             posts = fetch_page(base, page)
@@ -127,7 +127,7 @@ def scrape_source(name, base, out_root: Path, max_pages):
                 pid = str(post.get("id"))
                 if pid in done_ids:
                     continue
-                raw_html = post.get("content", {}).get("rendered", "")
+                raw_html = post.get("content", {}).get("rendered", "")  # chained .get() with {} default avoids KeyError
                 text = clean_text(html_to_text(raw_html))
                 if text:
                     rec = {
@@ -137,7 +137,7 @@ def scrape_source(name, base, out_root: Path, max_pages):
                         "date": post.get("date"),
                         "text": text,
                     }
-                    shard_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    shard_f.write(json.dumps(rec, ensure_ascii=False) + "\n")  # ensure_ascii=False keeps Devanagari unescaped
                     saved += 1
                     total_words += len(text.split())
                 ckpt_f.write(pid + "\n")
@@ -151,18 +151,18 @@ def scrape_source(name, base, out_root: Path, max_pages):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # reuse the module docstring as CLI help text
     ap.add_argument("--max-pages", type=int, default=100,
                      help="pages per source (WordPress core caps anonymous offset "
                           "pagination around here regardless of site size)")
     ap.add_argument("--sources", default=None,
                      help="comma-separated subset of source names to run (default: all)")
-    args = ap.parse_args()
+    args = ap.parse_args()  # parses sys.argv into a Namespace
 
     sources = SOURCES
     if args.sources:
         wanted = set(args.sources.split(","))
-        sources = [s for s in SOURCES if s["name"] in wanted]
+        sources = [s for s in SOURCES if s["name"] in wanted]  # list comp filtering by name
 
     for s in sources:
         scrape_source(s["name"], s["base"], OUT_ROOT, args.max_pages)

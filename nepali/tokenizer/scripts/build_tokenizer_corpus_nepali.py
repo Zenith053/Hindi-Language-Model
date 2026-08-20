@@ -73,8 +73,8 @@ from nepali_logging_setup import get_logger
 
 log = get_logger("build_tokenizer_corpus_nepali")
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # absolute dir of this script, cwd-independent
+DATASET_DIR = os.path.join(SCRIPT_DIR, "..", "..", "dataset", "final")  # os.path.join with ".." walks up dirs
 OUT_DIR = os.path.join(SCRIPT_DIR, "..", "..", "train", "dataset")
 CORPUS_PATH = os.path.join(OUT_DIR, "corpus.txt")
 
@@ -111,21 +111,21 @@ MIN_CHARS = 100
 MIN_WORDS = 30
 DEVANAGARI_MIN_RATIO = 0.75
 
-LATIN_CHARS_ONLY_RE = re.compile(r"^[A-Za-z0-9.,;:!?'\"()\-]+$")
-HAS_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
-DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")
-MULTI_SPACE_RE = re.compile(r"[ \t]+")
-MULTI_BLANK_RE = re.compile(r"\n{3,}")
-URL_RE = re.compile(r"https?://\S+")
-TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')
+LATIN_CHARS_ONLY_RE = re.compile(r"^[A-Za-z0-9.,;:!?'\"()\-]+$")  # regex: token made only of Latin chars/punct
+HAS_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")  # regex: at least one Latin letter present
+DEVANAGARI_RE = re.compile(r"[ऀ-ॿ]")  # regex: matches any char in the Devanagari Unicode block
+MULTI_SPACE_RE = re.compile(r"[ \t]+")  # regex: collapses runs of spaces/tabs
+MULTI_BLANK_RE = re.compile(r"\n{3,}")  # regex: collapses 3+ consecutive newlines
+URL_RE = re.compile(r"https?://\S+")  # regex: matches http(s) URLs
+TEXT_RE = re.compile(r'"text":\s*"(.*)"\}\s*$')  # regex: fallback extraction of "text" field from malformed JSON
 
 
 def is_english_token(w):
-    return bool(LATIN_CHARS_ONLY_RE.match(w) and HAS_LATIN_LETTER_RE.search(w))
+    return bool(LATIN_CHARS_ONLY_RE.match(w) and HAS_LATIN_LETTER_RE.search(w))  # combines two regex checks
 
 
 def remove_links(text):
-    return URL_RE.subn("", text)
+    return URL_RE.subn("", text)  # subn returns (new_text, num_substitutions) tuple
 
 
 def strip_english_lines(text):
@@ -133,14 +133,14 @@ def strip_english_lines(text):
     dropped = 0
     for line in text.split("\n"):
         words = line.split()
-        if any(is_english_token(w) for w in words):
+        if any(is_english_token(w) for w in words):  # generator expr, short-circuits on first match
             dropped += 1
             continue
         kept_lines.append(line)
     out = "\n".join(kept_lines)
     out = MULTI_SPACE_RE.sub(" ", out)
-    out = "\n".join(l.strip() for l in out.split("\n"))
-    out = MULTI_BLANK_RE.sub("\n\n", out).strip()
+    out = "\n".join(l.strip() for l in out.split("\n"))  # generator expression strips each line
+    out = MULTI_BLANK_RE.sub("\n\n", out).strip()  # chained regex sub + str.strip
     return out, dropped
 
 
@@ -150,7 +150,7 @@ def passes_floor(text):
     words = text.split()
     if len(words) < MIN_WORDS:
         return False, 0
-    ratio = len(DEVANAGARI_RE.findall(text)) / max(len(text), 1)
+    ratio = len(DEVANAGARI_RE.findall(text)) / max(len(text), 1)  # findall counts all Devanagari chars
     if ratio < DEVANAGARI_MIN_RATIO:
         return False, 0
     return True, len(words)
@@ -158,16 +158,16 @@ def passes_floor(text):
 
 def compute_budgets(sizes, target_words):
     """sqrt(source size)-weighted split of target_words across sources."""
-    sqrt_weights = {k: v ** 0.5 for k, v in sizes.items()}
+    sqrt_weights = {k: v ** 0.5 for k, v in sizes.items()}  # dict comprehension
     total_weight = sum(sqrt_weights.values())
-    return {k: round(target_words * w / total_weight) for k, w in sqrt_weights.items()}
+    return {k: round(target_words * w / total_weight) for k, w in sqrt_weights.items()}  # dict comprehension
 
 
 def subsample_to_budget(lines_with_words, budget, seed=0):
     """Shuffle then take docs (as an unbiased random subset of the filtered
     pool, not a prefix of file order) until the word budget is hit."""
     pool = list(lines_with_words)
-    random.Random(seed).shuffle(pool)
+    random.Random(seed).shuffle(pool)  # seeded RNG instance for a reproducible shuffle
     sampled, sampled_words = [], 0
     for text, w in pool:
         if sampled_words >= budget:
@@ -181,11 +181,11 @@ def read_record_text(line):
     """Parse one jsonl line's "text" field; falls back to a regex
     extraction for malformed lines (kantipur_epaper.jsonl has a stray
     token spliced into some records) rather than dropping the source."""
-    try:
+    try:  # try/except: fall back to regex when a line fails strict JSON parsing
         return json.loads(line)["text"]
     except json.JSONDecodeError:
         m = TEXT_RE.search(line)
-        return m.group(1) if m else None
+        return m.group(1) if m else None  # ternary: None if the fallback regex also failed
 
 
 def process_source(name, budget, limit=None):
@@ -195,7 +195,7 @@ def process_source(name, budget, limit=None):
     filtered = []  # (text, words) pairs that passed the strict floor
     start = time.time()
 
-    with open(in_path, encoding="utf-8") as in_f:
+    with open(in_path, encoding="utf-8") as in_f:  # context manager: auto-closes the file
         for line in in_f:
             line = line.strip()
             if not line:
@@ -247,11 +247,11 @@ def process_source(name, budget, limit=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__)  # argparse: reuses module docstring as CLI help text
     ap.add_argument("--limit", type=int, default=None, help="cap docs read per source (smoke testing only)")
     args = ap.parse_args()
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)  # exist_ok=True: no error if dir already exists
     budgets = compute_budgets(SOURCE_SIZES, TARGET_WORDS)
     log.info(f"word budgets (sqrt(source size)-weighted, target {TARGET_WORDS:,}): {budgets}")
 
@@ -265,8 +265,8 @@ def main():
         all_lines.extend(lines_out)
         per_source.append(stats)
 
-    random.Random(0).shuffle(all_lines)
-    with open(CORPUS_PATH, "w", encoding="utf-8") as f:
+    random.Random(0).shuffle(all_lines)  # seeded shuffle for reproducible output ordering
+    with open(CORPUS_PATH, "w", encoding="utf-8") as f:  # context manager: auto-closes the file
         for line in all_lines:
             f.write(line + "\n")
 
@@ -282,7 +282,7 @@ def main():
         "total_words": total_words,
     }
     with open(os.path.join(OUT_DIR, "stats.json"), "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2, ensure_ascii=False)
+        json.dump(stats, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Unicode readable in file
 
     log.info("=== NEPALI STRICT TOKENIZER CORPUS BUILD DONE ===")
     for s in per_source:

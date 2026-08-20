@@ -50,22 +50,22 @@ CATEGORIES = [
     "bagmati-pradesh", "gandaki-pradesh", "karnali-pradesh",
 ]
 
-ARTICLE_URL_RE = re.compile(
+ARTICLE_URL_RE = re.compile(  # matches category/date/slug article URLs
     r"https://ekantipur\.com/[a-z-]+/\d{4}/\d{2}/\d{2}/[^\"'\s]+\.html"
 )
 
 
 def fetch(url: str, timeout: int = 15):
     """GET a URL with a polite delay and a small retry budget."""
-    time.sleep(random.uniform(*REQUEST_DELAY_RANGE))
+    time.sleep(random.uniform(*REQUEST_DELAY_RANGE))  # *tuple unpack; random politeness delay
     for attempt in range(3):
         try:
             r = requests.get(url, headers=HEADERS, timeout=timeout)
             if r.status_code == 200:
                 return r.text
-        except requests.RequestException:
+        except requests.RequestException:  # catches any network/timeout/HTTP error from requests
             pass
-        time.sleep(2 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))  # simple linear backoff before retrying
     return None
 
 
@@ -82,7 +82,7 @@ def collect_article_urls(max_urls: int):
         html = fetch(f"{BASE}/{category}")
         if not html:
             continue
-        for m in ARTICLE_URL_RE.finditer(html):
+        for m in ARTICLE_URL_RE.finditer(html):  # iterate over all regex matches lazily
             url = m.group(0)
             if url not in seen:
                 seen.add(url)
@@ -98,18 +98,18 @@ def extract_article(html: str):
     of the server-rendered HTML is nav/share-button/related-article
     boilerplate. Paragraph text comes back as numeric HTML entities
     (e.g. &#2325;), which BeautifulSoup decodes automatically."""
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")  # built-in parser, no lxml dependency
 
     title = None
-    og_title = soup.find("meta", property="og:title")
+    og_title = soup.find("meta", property="og:title")  # BS4 attribute-based tag lookup
     if og_title and og_title.get("content"):
         title = og_title["content"].strip()
 
-    wrapper = soup.find("div", class_="news-inner-wrapper")
+    wrapper = soup.find("div", class_="news-inner-wrapper")  # class_ avoids clashing with `class` keyword
     if wrapper is None:
         return title, None
 
-    paragraphs = [p.get_text(" ", strip=True) for p in wrapper.find_all("p")]
+    paragraphs = [p.get_text(" ", strip=True) for p in wrapper.find_all("p")]  # list comp over BS4 tags
     text = "\n".join(p for p in paragraphs if p)
     return title, text
 
@@ -120,23 +120,23 @@ def clean_text(raw, title):
     if not raw:
         return None
     combined = f"{title}\n{raw}" if title else raw
-    text = unicodedata.normalize("NFC", combined)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    devanagari_chars = len(re.findall(r"[ऀ-ॿ]", text))
+    text = unicodedata.normalize("NFC", combined)  # canonicalize Unicode (composed form)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()  # collapse 3+ blank lines to one
+    devanagari_chars = len(re.findall(r"[ऀ-ॿ]", text))  # regex matches Devanagari Unicode block
     if len(text) < 200 or devanagari_chars / max(len(text), 1) < 0.5:
         return None
     return text
 
 
 def load_lines(path: Path) -> set:
-    return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()
+    return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()  # inline conditional expr
 
 
 def next_output_id(shard_path: Path) -> int:
     if not shard_path.exists():
         return 0
-    with shard_path.open("r", encoding="utf-8") as f:
-        return sum(1 for _ in f)
+    with shard_path.open("r", encoding="utf-8") as f:  # context manager auto-closes the file
+        return sum(1 for _ in f)  # count lines via generator, without loading them all
 
 
 def scrape(max_articles: int, out_dir: Path):
@@ -149,7 +149,7 @@ def scrape(max_articles: int, out_dir: Path):
     total_words = 0
     if shard_path.exists():
         with shard_path.open("r", encoding="utf-8") as f:
-            total_words = sum(json.loads(line)["words"] for line in f if line.strip())
+            total_words = sum(json.loads(line)["words"] for line in f if line.strip())  # parse each JSONL line
 
     log.info(f"[kantipur] discovering article urls (up to {max_articles})...")
     urls = collect_article_urls(max_articles)
@@ -157,7 +157,7 @@ def scrape(max_articles: int, out_dir: Path):
 
     scraped = 0
     with shard_path.open("a", encoding="utf-8") as shard_f, \
-         ckpt_path.open("a", encoding="utf-8") as ckpt_f:
+         ckpt_path.open("a", encoding="utf-8") as ckpt_f:  # two context managers via line continuation
         for i, url in enumerate(urls):
             if url in done_urls:
                 continue
@@ -174,7 +174,7 @@ def scrape(max_articles: int, out_dir: Path):
                         "source_type": "collected",
                         "words": words,
                         "text": text,
-                    }, ensure_ascii=False) + "\n")
+                    }, ensure_ascii=False) + "\n")  # ensure_ascii=False keeps Devanagari unescaped
                     next_id += 1
                     total_words += words
                     scraped += 1
@@ -191,12 +191,12 @@ def scrape(max_articles: int, out_dir: Path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Resumable category-crawl scraper for ekantipur.com.")
+    ap = argparse.ArgumentParser(description="Resumable category-crawl scraper for ekantipur.com.")  # CLI parser setup
     ap.add_argument("--max-articles", type=int, default=5000,
                      help="Max candidate article urls to discover across all categories")
     ap.add_argument("--out", default="../dataset/collected/kantipur",
                      help="Output directory for the JSONL shard + checkpoint")
-    args = ap.parse_args()
+    args = ap.parse_args()  # parses sys.argv into a Namespace
 
     scrape(args.max_articles, Path(args.out))
 

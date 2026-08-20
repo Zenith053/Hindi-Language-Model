@@ -18,7 +18,7 @@ from datasets import load_dataset
 
 TARGET_BYTES = 1 * 1024 * 1024 * 1024  # 1GB
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))  # anchor paths to this file, not cwd
 OUT_PATH = os.path.join(SCRIPT_DIR, "indiccorp_hindi.txt")
 STATS_PATH = os.path.join(SCRIPT_DIR, "stats.json")
 
@@ -28,21 +28,21 @@ SPLIT_NAME = "hin_Deva"
 
 def main():
     print(f"Streaming {DATASET_NAME} (split={SPLIT_NAME}) ...")
-    ds = load_dataset(DATASET_NAME, split=SPLIT_NAME, streaming=True)
+    ds = load_dataset(DATASET_NAME, split=SPLIT_NAME, streaming=True)  # stream, don't fetch full split
 
     total_bytes = 0
     total_docs = 0
-    start = time.time()
+    start = time.time()  # wall-clock reference for elapsed-time logging
 
     with open(OUT_PATH, "w", encoding="utf-8") as out_f:
         for example in ds:
-            text = example.get("text", "")
+            text = example.get("text", "")  # .get() with default avoids KeyError
             if not text or not text.strip():
                 continue
 
             line = text.strip() + "\n"
             out_f.write(line)
-            total_bytes += len(line.encode("utf-8"))
+            total_bytes += len(line.encode("utf-8"))  # byte length, not char length (UTF-8 encode)
             total_docs += 1
 
             if total_docs % 5000 == 0:
@@ -62,7 +62,7 @@ def main():
         "elapsed_seconds": round(time.time() - start, 1),
     }
     with open(STATS_PATH, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2, ensure_ascii=False)
+        json.dump(stats, f, indent=2, ensure_ascii=False)  # ensure_ascii=False keeps Unicode readable
 
     print("\n--- DONE ---")
     print(json.dumps(stats, indent=2, ensure_ascii=False))
