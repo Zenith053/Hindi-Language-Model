@@ -1,7 +1,18 @@
 *.txt
 .env
 *.jsonl
-*.json
+*.JSON
 *.log
 *.pyc
 *.bz2
+*.bin
+*.npy
+*.json
+*.vocab
+
+# Small report/manifest JSON artifacts are deliverables, not large data --
+# keep them out of the blanket *.json ignore above.
+!**/tokenizer/*_eval.json
+!**/train/dataset/stats.json
+!**/dataset/splits/split_manifest.json
+!**/dataset/tokenized/*.manifest.json

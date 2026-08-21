@@ -1,42 +1,42 @@
 {
   "train": {
     "wikipedia": {
-      "docs": 135007
+      "docs": 134529
     },
     "wikisource": {
-      "docs": 73343
+      "docs": 72500
     },
     "pib_hindi": {
-      "docs": 3793
+      "docs": 3792
     },
     "jagran": {
-      "docs": 490
+      "docs": 489
     },
     "bhaskar": {
-      "docs": 488
+      "docs": 484
     },
     "gigalekh": {
-      "docs": 288558
+      "docs": 285884
     },
     "indiccorp": {
-      "docs": 2084786
+      "docs": 2083016
     },
     "iitb": {
-      "docs": 159692
+      "docs": 159441
     }
   },
   "val": {
     "wikipedia": {
-      "docs": 1377,
-      "words": 410612
+      "docs": 1373,
+      "words": 426268
     },
     "wikisource": {
-      "docs": 764,
-      "words": 226917
+      "docs": 758,
+      "words": 228130
     },
     "pib_hindi": {
       "docs": 41,
-      "words": 45692
+      "words": 30338
     },
     "jagran": {
       "docs": 2,
@@ -44,53 +44,53 @@
     },
     "bhaskar": {
       "docs": 4,
-      "words": 1698
+      "words": 777
     },
     "gigalekh": {
-      "docs": 2958,
-      "words": 2226900
+      "docs": 2935,
+      "words": 2465870
     },
     "indiccorp": {
-      "docs": 21217,
-      "words": 1205694
+      "docs": 21206,
+      "words": 1228728
     },
     "iitb": {
-      "docs": 1603,
-      "words": 575884
+      "docs": 1600,
+      "words": 593008
     }
   },
   "test": {
     "wikipedia": {
-      "docs": 1415,
-      "words": 443509
+      "docs": 1413,
+      "words": 471640
     },
     "wikisource": {
-      "docs": 753,
-      "words": 219333
+      "docs": 740,
+      "words": 217626
     },
     "pib_hindi": {
       "docs": 37,
-      "words": 36300
+      "words": 33123
     },
     "jagran": {
       "docs": 6,
-      "words": 2585
+      "words": 2599
     },
     "bhaskar": {
       "docs": 8,
-      "words": 2342
+      "words": 2375
     },
     "gigalekh": {
-      "docs": 2961,
-      "words": 2505778
+      "docs": 2927,
+      "words": 2413884
     },
     "indiccorp": {
-      "docs": 21193,
-      "words": 1194912
+      "docs": 21175,
+      "words": 1197004
     },
     "iitb": {
-      "docs": 1661,
-      "words": 603275
+      "docs": 1658,
+      "words": 643123
     }
   }
 }

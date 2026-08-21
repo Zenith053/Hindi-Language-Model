@@ -6,76 +6,76 @@
   "dtype": "uint16",
   "bin_path": "/home/cypher/LMA/Assignment1/hindi/dataset/tokenized/hindi_unigram_10000.bin",
   "offsets_path": "/home/cypher/LMA/Assignment1/hindi/dataset/tokenized/hindi_unigram_10000.offsets.npy",
-  "total_docs": 2802157,
-  "total_words": 496787790,
-  "total_tokens_no_separators": 701049530,
-  "total_stream_length_with_eos": 703851687,
-  "fertility": 1.4112,
-  "elapsed_seconds": 311.5,
+  "total_docs": 2796018,
+  "total_words": 486655416,
+  "total_tokens_no_separators": 684561141,
+  "total_stream_length_with_eos": 687357159,
+  "fertility": 1.4067,
+  "elapsed_seconds": 294.6,
   "sources": [
     {
       "source": "wikipedia",
-      "docs": 137799,
-      "words": 47083035,
-      "tokens": 75511423,
-      "fertility": 1.6038,
-      "elapsed_seconds": 31.8
+      "docs": 137315,
+      "words": 46080745,
+      "tokens": 73268013,
+      "fertility": 1.59,
+      "elapsed_seconds": 28.2
     },
     {
       "source": "wikisource",
-      "docs": 74860,
-      "words": 22082770,
-      "tokens": 36168914,
-      "fertility": 1.6379,
-      "elapsed_seconds": 13.3
+      "docs": 73998,
+      "words": 21765093,
+      "tokens": 35544936,
+      "fertility": 1.6331,
+      "elapsed_seconds": 12.6
     },
     {
       "source": "pib_hindi",
-      "docs": 3871,
-      "words": 3422544,
-      "tokens": 4913797,
-      "fertility": 1.4357,
-      "elapsed_seconds": 2.1
+      "docs": 3870,
+      "words": 3419658,
+      "tokens": 4867623,
+      "fertility": 1.4234,
+      "elapsed_seconds": 2.0
     },
     {
       "source": "jagran",
-      "docs": 498,
-      "words": 233771,
-      "tokens": 322191,
-      "fertility": 1.3782,
+      "docs": 497,
+      "words": 232934,
+      "tokens": 321444,
+      "fertility": 1.38,
       "elapsed_seconds": 0.1
     },
     {
       "source": "bhaskar",
-      "docs": 500,
-      "words": 181722,
-      "tokens": 239467,
-      "fertility": 1.3178,
+      "docs": 496,
+      "words": 178063,
+      "tokens": 234434,
+      "fertility": 1.3166,
       "elapsed_seconds": 0.1
     },
     {
       "source": "gigalekh",
-      "docs": 294477,
-      "words": 241528060,
-      "tokens": 339168720,
-      "fertility": 1.4043,
-      "elapsed_seconds": 140.8
+      "docs": 291746,
+      "words": 233834115,
+      "tokens": 326857831,
+      "fertility": 1.3978,
+      "elapsed_seconds": 134.2
     },
     {
       "source": "indiccorp",
-      "docs": 2127196,
-      "words": 122431249,
-      "tokens": 160900562,
-      "fertility": 1.3142,
-      "elapsed_seconds": 88.4
+      "docs": 2125397,
+      "words": 121734201,
+      "tokens": 160117665,
+      "fertility": 1.3153,
+      "elapsed_seconds": 83.5
     },
     {
       "source": "iitb",
-      "docs": 162956,
-      "words": 59824639,
-      "tokens": 83824456,
-      "fertility": 1.4012,
-      "elapsed_seconds": 34.3
+      "docs": 162699,
+      "words": 59410607,
+      "tokens": 83349195,
+      "fertility": 1.4029,
+      "elapsed_seconds": 33.7
     }
   ]
 }

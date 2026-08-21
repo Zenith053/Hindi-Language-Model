@@ -12,6 +12,9 @@ Assignment1/
 │   ├── preprocess_{hindi,nepali}.py       # clean & normalize
 │   ├── postprocess_{hindi,nepali}.py      # PII/boilerplate/exact-dedup
 │   ├── near_dedup_{hindi,nepali}.py       # MinHash+LSH near-dedup
+│   ├── remove_profanity_hindi.py          # drops docs matching profanity.txt (Hindi only)
+│   ├── text_cleanup_hindi.py              # strips markup/URL/symbol-run artifacts (Hindi only)
+│   ├── profanity.txt                      # curated wordlist used by remove_profanity_hindi.py
 │   ├── make_splits_{hindi,nepali}.py      # train/val/test split assignment
 │   └── {hindi,nepali}_logging_setup.py
 │
@@ -80,6 +83,8 @@ Output: `<lang>/dataset/collected/` (scraped/dumps) and `<lang>/dataset/imported
 myenv/bin/python data_preprocessing/preprocess_hindi.py    # normalize/floor    -> dataset/preprocessed_partial/
 myenv/bin/python data_preprocessing/postprocess_hindi.py   # PII/boilerplate/exact-dedup -> dataset/cleaned/
 myenv/bin/python data_preprocessing/near_dedup_hindi.py    # MinHash+LSH near-dedup      -> dataset/final/
+myenv/bin/python data_preprocessing/remove_profanity_hindi.py  # drops docs matching profanity.txt (Hindi only) -> dataset/final/
+myenv/bin/python data_preprocessing/text_cleanup_hindi.py      # strips markup/URL/symbol-run artifacts (Hindi only) -> dataset/final/
 ```
 
 ### 3. Assign train / val / test splits

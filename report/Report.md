@@ -17,13 +17,13 @@ Datasets, tokenized corpora, and other large binary artifacts are not committed 
 
 | | Hindi | Nepali |
 |---|---:|---:|
-| Final documents (`dataset/final/`) | 2,802,157 | 9,482,114 |
-| Final words | 496,787,790 | 495,136,094 |
+| Final documents (`dataset/final/`) | 2,796,018 | 9,482,114 |
+| Final words | 486,655,416 | 495,136,094 |
 | Sources | 8 | 12 |
 | Tokenizer | SentencePiece Unigram, 10,000 vocab | SentencePiece Unigram, 10,000 vocab |
-| **Tokens** (full corpus, not sampled) | **701,049,530** | **726,239,019** |
-| Tokenizer fertility | 1.4112 | 1.4667 |
-| Manual-collection (tokens) |117,155,792 | 54,885,229|
+| **Tokens** (full corpus, not sampled) | **684,561,141** | **726,239,019** |
+| Tokenizer fertility | 1.4067 | 1.4667 |
+| Manual-collection (tokens) |114,236,450 | 54,885,229|
 
 Both languages clear the ~500M-token pretraining target. 
 
@@ -75,8 +75,8 @@ done-URLs checkpoint.
 
 ## Preprocessing
 
-Three stages per language, each reading the previous stage's output, implemented in
-[`data_preprocessing/`](../data_preprocessing/):
+Three stages per language, plus a fourth Hindi-only stage, each reading the previous stage's
+output, implemented in [`data_preprocessing/`](../data_preprocessing/):
 
 1. **Clean & normalize** (`preprocess_{hindi,nepali}.py`) — NFC-normalize, strip HTML remnants and
    control characters, collapse whitespace, drop documents under 8 chars / 3 words or under 50%
@@ -92,6 +92,12 @@ Three stages per language, each reading the previous stage's output, implemented
    Jaccard ≥ 0.6, on documents with ≥50 words (shorter bulk-import fragments are already
    exact-deduped and pass through). `num_perm=64` for Hindi, `num_perm=64` for Nepali (reduced to
    fit available RAM against Nepali's larger ~2.5M-doc eligible pool).
+4. **Profanity & artifact cleanup** (Hindi only — `remove_profanity_hindi.py`,
+   `text_cleanup_hindi.py`) — drops any document matching a curated wordlist
+   (`data_preprocessing/profanity.txt`), then strips leftover extraction artifacts from the
+   remaining documents' text: wiki markup (`[[links]]`, `{{templates}}`, `==headers==`, `<ref>`
+   tags, category/file tags), raw URLs, footnote markers, and repeated symbol runs (`----`,
+   `****`, `....`), dropping any document left empty. No Nepali equivalent.
 
 **Final totals:**
 
@@ -99,6 +105,7 @@ Three stages per language, each reading the previous stage's output, implemented
 |---|---:|---:|---:|---:|
 | `cleaned/` (exact-dedup) | 2,810,654 | 498,703,670 | 9,564,597 | 508,234,210 |
 | `final/` (+ near-dedup) | 2,802,157 | 496,787,790 | 9,482,114 | 495,136,094 |
+| `final/` (+ profanity/artifact cleanup, Hindi only) | 2,796,018 | 486,655,416 | — | — |
 
 ### Raw per-source stats (near-dedup stage)
 
@@ -150,8 +157,8 @@ genuine duplication in that bulk import).
 
 | | Hindi | Nepali |
 |---|---:|---:|
-| Manual/scraped tokens | 117,155,792 (16.7%) | 54,885,229 (7.6%) |
-| Downloaded/bulk tokens | 583,893,738 (83.3%) | 671,353,790 (92.4%) |
+| Manual/scraped tokens | 114,236,450 (16.7%) | 54,885,229 (7.6%) |
+| Downloaded/bulk tokens | 570,324,691 (83.3%) | 671,353,790 (92.4%) |
 
 Manual = custom scraping/collection code in this repo (`pib_hindi`, `jagran`, `bhaskar`,
 `wikipedia`, `wikisource` for Hindi; `wikipedia`, `wikibooks`, `onlinekhabar`, `nepalnews`,
@@ -176,8 +183,10 @@ sources (gigalekh/indiccorp for Hindi; sangraha/indiccorp/nepali_text_corpus for
 enough that proportional sampling would dominate the mix and reproduce a narrow-domain vocabulary.
 Hindi's `pib_hindi` is kept in full (curated, cleanly-formatted data) rather than sampled; the
 remaining ~18M-word budget is split across the other 7 sources. Nepali splits the full ~20M budget
-across all 12 sources. Current corpus: **20,001,374 words** (Hindi, 8 sources), **20,005,598
-words** (Nepali, 12 sources).
+across all 12 sources. Current corpus: **20,002,631 words** (Hindi, 8 sources), **20,005,598
+words** (Nepali, 12 sources). Hindi's `corpus.txt` and chosen model (`hindi_unigram_10000`) were
+rebuilt/retrained after the profanity/artifact cleanup pass above; the other swept variants below
+(BPE 10K–60K, Unigram 15K/20K) predate that pass and were not retrained.
 
 **Training**: `model_type` swept over `bpe` and `unigram`; `character_coverage=0.9995`;
 `normalization_rule_name="identity"` (the corpus is already NFC-normalized upstream, so
@@ -196,9 +205,12 @@ compression (chars/token) on 2,000-doc-per-source samples from `dataset/final/`
 
 | Vocab | BPE fertility | Unigram fertility | BPE chars/tok | Unigram chars/tok |
 |---:|---:|---:|---:|---:|
-| 10K | 1.490 | **1.465** | 3.524 | **3.583** |
-| 15K | 1.418 | **1.400** | 3.704 | **3.751** |
-| 20K | 1.376 | **1.364** | 3.816 | **3.850** |
+| 10K | 1.479 | **1.451** | 3.551 | **3.621** |
+| 15K\* | 1.418 | **1.400** | 3.704 | **3.751** |
+| 20K\* | 1.376 | **1.364** | 3.816 | **3.850** |
+
+\*15K/20K rows predate the Hindi profanity/artifact cleanup pass and were not re-evaluated; only
+the chosen 10K Unigram model was retrained and re-measured (see Tokenizer-corpus paragraph above).
 
 **Nepali** (overall fertility / chars-per-token):
 
@@ -232,8 +244,8 @@ per-piece counts and example encodings: `{hindi,nepali}/tokenizer/
 
 | | Hindi | Nepali |
 |---|---:|---:|
-| Distinct pieces used (of 10,000) | 9,897 (99.0%) | 9,918 (99.2%) |
-| Top-30 pieces' share of all tokens | 30.2% | 23.1% |
+| Distinct pieces used (of 10,000) | 9,905 (99.1%) | 9,918 (99.2%) |
+| Top-30 pieces' share of all tokens | 30.4% | 23.1% |
 | True `<unk>` rate | 0.0000% | 0.0000% |
 | Byte-fallback rate | 3.42% | 3.05% |
 
@@ -244,8 +256,8 @@ informative unknown-token number) tracks each corpus's ~2–3% code-mixed Englis
 
 **Worked examples** (real sentences from `dataset/final/`):
 
-- Hindi, pib_hindi: "केंद्रीय मंत्री आज नई दिल्ली में हीरो मोटोकोर्प के पहले फ्लेक्स-फ्यूल मोटरसाइकिल के लॉन्च के अवसर पर ये बातें कही।"
-  → `▁केंद्रीय ▁मंत्री ▁आज ▁नई ▁दिल्ली ▁में ▁ही रो ▁मो टो को र्प ▁के ▁पहले ▁फ्ल ेक्स - फ्यू ल ▁मोटरसाइकिल ▁के ▁लॉन्च ▁के ▁अवसर ▁पर ▁ये ▁बातें ▁कही ।` (20 words → 29 tokens, fertility 1.450)
+- Hindi, pib_hindi: "खबरों के मुताबिक, पीड़िता और तीन अन्य लड़कियों को नौकरी दिलाने के बहाने उत्तर प्रदेश ले जाया गया था।"
+  → `▁खबरों ▁के ▁मुताबिक , ▁पीड़िता ▁और ▁तीन ▁अन्य ▁लड़कियों ▁को ▁नौकरी ▁दिलाने ▁के ▁बहाने ▁उत्तर ▁प्रदेश ▁ले ▁जाया ▁गया ▁था ।` (19 words → 21 tokens, fertility 1.105)
 - Nepali, onlinekhabar: "फिफा विश्वकप २०२६ को आज राती अमेरिका र क्यानडामा उद्घाटन समारोह आयोजना हुँदैछ ।"
   → `▁फिफा ▁विश्वकप ▁२० २६ ▁को ▁आज ▁राती ▁अमेरिका ▁र ▁क्यानडा मा ▁उद्घाटन ▁समारोह ▁आयोजना ▁हुँदैछ ▁।` (14 words → 16 tokens, fertility 1.143)
 
