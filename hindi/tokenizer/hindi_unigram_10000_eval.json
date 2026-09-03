@@ -1,78 +1,78 @@
 {
-  "model": "../hindi/tokenizer/hindi_unigram_10000.model",
+  "model": "hindi/tokenizer/hindi_unigram_10000.model",
   "vocab_size": 10000,
   "sources": [
     {
       "source": "wikipedia",
       "docs_sampled": 2000,
-      "words": 667561,
-      "tokens": 1073286,
-      "fertility": 1.6078,
-      "compression_chars_per_token": 3.3828,
-      "compression_bytes_per_token": 8.6167
+      "words": 622394,
+      "tokens": 986766,
+      "fertility": 1.5854,
+      "compression_chars_per_token": 3.4363,
+      "compression_bytes_per_token": 8.7593
     },
     {
       "source": "wikisource",
       "docs_sampled": 2000,
-      "words": 590350,
-      "tokens": 968326,
-      "fertility": 1.6403,
-      "compression_chars_per_token": 3.2062,
-      "compression_bytes_per_token": 8.2592
+      "words": 587766,
+      "tokens": 958526,
+      "fertility": 1.6308,
+      "compression_chars_per_token": 3.2251,
+      "compression_bytes_per_token": 8.3108
     },
     {
       "source": "pib_hindi",
       "docs_sampled": 2000,
-      "words": 1694616,
-      "tokens": 2428482,
-      "fertility": 1.4331,
-      "compression_chars_per_token": 4.0099,
-      "compression_bytes_per_token": 10.3224
+      "words": 1668145,
+      "tokens": 2377186,
+      "fertility": 1.425,
+      "compression_chars_per_token": 4.0283,
+      "compression_bytes_per_token": 10.372
     },
     {
       "source": "jagran",
-      "docs_sampled": 498,
-      "words": 233771,
-      "tokens": 322191,
-      "fertility": 1.3782,
-      "compression_chars_per_token": 3.7826,
-      "compression_bytes_per_token": 9.6808
+      "docs_sampled": 497,
+      "words": 232934,
+      "tokens": 321444,
+      "fertility": 1.38,
+      "compression_chars_per_token": 3.7781,
+      "compression_bytes_per_token": 9.6696
     },
     {
       "source": "bhaskar",
-      "docs_sampled": 500,
-      "words": 181722,
-      "tokens": 239467,
-      "fertility": 1.3178,
-      "compression_chars_per_token": 3.9158,
-      "compression_bytes_per_token": 10.0807
+      "docs_sampled": 496,
+      "words": 178063,
+      "tokens": 234434,
+      "fertility": 1.3166,
+      "compression_chars_per_token": 3.9201,
+      "compression_bytes_per_token": 10.0949
     },
     {
       "source": "gigalekh",
       "docs_sampled": 2000,
-      "words": 1677317,
-      "tokens": 2355184,
-      "fertility": 1.4041,
-      "compression_chars_per_token": 3.7408,
-      "compression_bytes_per_token": 9.5444
+      "words": 1594872,
+      "tokens": 2216906,
+      "fertility": 1.39,
+      "compression_chars_per_token": 3.7913,
+      "compression_bytes_per_token": 9.6868
     },
     {
       "source": "indiccorp",
       "docs_sampled": 2000,
-      "words": 117342,
-      "tokens": 155261,
-      "fertility": 1.3231,
-      "compression_chars_per_token": 3.8755,
-      "compression_bytes_per_token": 9.9489
+      "words": 114605,
+      "tokens": 151252,
+      "fertility": 1.3198,
+      "compression_chars_per_token": 3.8737,
+      "compression_bytes_per_token": 9.9435
     },
     {
       "source": "iitb",
       "docs_sampled": 2000,
-      "words": 732025,
-      "tokens": 1040948,
-      "fertility": 1.422,
-      "compression_chars_per_token": 3.6034,
-      "compression_bytes_per_token": 9.1381
+      "words": 768363,
+      "tokens": 1076355,
+      "fertility": 1.4008,
+      "compression_chars_per_token": 3.6465,
+      "compression_bytes_per_token": 9.2699
     }
   ]
 }

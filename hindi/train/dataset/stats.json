@@ -1,0 +1,112 @@
+{
+  "language": "hindi",
+  "stage": "strict-quality, link-free, English-free tokenizer-corpus build (all 8 sources, ~20,000,000-word budget, pib_hindi kept in full, remaining sqrt(source-size)-weighted across the other 7)",
+  "sources": [
+    {
+      "source": "wikipedia",
+      "docs_in": 137315,
+      "docs_pass_filter": 89307,
+      "docs_kept": 6189,
+      "word_budget": 2534774,
+      "dropped_by_strict_floor": 48008,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 139461,
+      "words_kept": 2534842,
+      "elapsed_seconds": 59.8
+    },
+    {
+      "source": "wikisource",
+      "docs_in": 73998,
+      "docs_pass_filter": 70224,
+      "docs_kept": 5855,
+      "word_budget": 1735936,
+      "dropped_by_strict_floor": 3774,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 4839,
+      "words_kept": 1736283,
+      "elapsed_seconds": 29.8
+    },
+    {
+      "source": "pib_hindi",
+      "docs_in": 3870,
+      "docs_pass_filter": 3530,
+      "docs_kept": 3530,
+      "word_budget": null,
+      "dropped_by_strict_floor": 340,
+      "urls_removed": 0,
+      "initials_lines_dropped": 105,
+      "english_lines_dropped": 5037,
+      "words_kept": 2707466,
+      "elapsed_seconds": 4.6
+    },
+    {
+      "source": "jagran",
+      "docs_in": 497,
+      "docs_pass_filter": 472,
+      "docs_kept": 427,
+      "word_budget": 178609,
+      "dropped_by_strict_floor": 25,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 769,
+      "words_kept": 178786,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "source": "bhaskar",
+      "docs_in": 496,
+      "docs_pass_filter": 484,
+      "docs_kept": 464,
+      "word_budget": 157475,
+      "dropped_by_strict_floor": 12,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 275,
+      "words_kept": 157674,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "source": "gigalekh",
+      "docs_in": 291746,
+      "docs_pass_filter": 199292,
+      "docs_kept": 9574,
+      "word_budget": 5741043,
+      "dropped_by_strict_floor": 92454,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 74031,
+      "words_kept": 5742822,
+      "elapsed_seconds": 215.1
+    },
+    {
+      "source": "indiccorp",
+      "docs_in": 2125397,
+      "docs_pass_filter": 1107455,
+      "docs_kept": 52185,
+      "word_budget": 4087456,
+      "dropped_by_strict_floor": 1017942,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 169399,
+      "words_kept": 4087494,
+      "elapsed_seconds": 152.8
+    },
+    {
+      "source": "iitb",
+      "docs_in": 162699,
+      "docs_pass_filter": 125355,
+      "docs_kept": 7896,
+      "word_budget": 2857242,
+      "dropped_by_strict_floor": 37344,
+      "urls_removed": 0,
+      "initials_lines_dropped": 0,
+      "english_lines_dropped": 240147,
+      "words_kept": 2857264,
+      "elapsed_seconds": 75.9
+    }
+  ],
+  "total_docs_kept": 86120,
+  "total_words": 20002631
+}
