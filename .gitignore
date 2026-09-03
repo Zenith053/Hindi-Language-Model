@@ -12,7 +12,41 @@
 
 # Small report/manifest JSON artifacts are deliverables, not large data --
 # keep them out of the blanket *.json ignore above.
-!**/tokenizer/*_eval.json
+!**/tokenizer/hindi_unigram_10000_eval.json
+!**/tokenizer/nepali_unigram_10000_eval.json
 !**/train/dataset/stats.json
 !**/dataset/splits/split_manifest.json
 !**/dataset/tokenized/*.manifest.json
+!**/train/loss_history.json
+!**/configs/*.json
+
+# Tokenizer *.model files are otherwise untouched by the blanket rules above (no
+# *.model pattern), but only the chosen unigram_10000 model per language is a
+# required deliverable -- the rest of the BPE/Unigram vocab-size sweep from Phase 1
+# (kept locally to justify the choice) shouldn't get committed by accident.
+**/tokenizer/*.model
+!**/tokenizer/hindi_unigram_10000.model
+!**/tokenizer/nepali_unigram_10000.model
+
+# --- Phase 2 additions ---
+
+# Python virtualenv and bytecode caches -- large, machine-specific, never committed
+myenv/
+__pycache__/
+
+# Model checkpoints: mandatory per the assignment to live on Google Drive, not git
+# (model weights + optimizer/scheduler state per checkpoint is large and binary)
+*.pt
+*.pth
+*.ckpt
+**/train/checkpoints/
+
+# Kaggle API credentials -- must never be committed
+kaggle.json
+.kaggle/
+
+# Jupyter notebook checkpoint junk (the .ipynb itself is a tracked deliverable)
+.ipynb_checkpoints/
+
+# OS/editor junk
+.DS_Store
