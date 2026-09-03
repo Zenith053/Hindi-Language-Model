@@ -1,0 +1,13 @@
+{
+  "vocab_size": 10000,
+  "block_size": 256,
+  "d_model": 384,
+  "n_layer": 12,
+  "n_head": 6,
+  "d_ff": 1536,
+  "dropout": 0.1,
+  "positional_embedding": "learned_absolute",
+  "tie_embeddings": true,
+  "tokenizer_model": "hindi/tokenizer/hindi_unigram_10000.model",
+  "eos_id": 2
+}

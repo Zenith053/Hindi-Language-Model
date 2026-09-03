@@ -1,0 +1,15 @@
+{
+  "batch_size": 32,
+  "grad_accum_steps": 4,
+  "max_steps": 15259,
+  "warmup_steps": 300,
+  "learning_rate": 3e-4,
+  "min_lr": 3e-5,
+  "weight_decay": 0.1,
+  "grad_clip": 1.0,
+  "eval_interval": 250,
+  "eval_iters": 50,
+  "checkpoint_interval": 250,
+  "log_interval": 20,
+  "device": "cuda"
+}

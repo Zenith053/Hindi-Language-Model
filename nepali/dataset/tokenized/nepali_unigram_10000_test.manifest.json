@@ -1,0 +1,13 @@
+{
+  "language": "nepali",
+  "split": "test",
+  "source_manifest": "/home/cypher/LMA/Assignment1/nepali/dataset/tokenized/nepali_unigram_10000.manifest.json",
+  "vocab_size": 10000,
+  "eos_id": 2,
+  "dtype": "uint16",
+  "bin_path": "/home/cypher/LMA/Assignment1/nepali/dataset/tokenized/nepali_unigram_10000_test.bin",
+  "offsets_path": "/home/cypher/LMA/Assignment1/nepali/dataset/tokenized/nepali_unigram_10000_test.offsets.npy",
+  "total_docs": 94701,
+  "total_tokens_no_separators": 7259956,
+  "total_stream_length_with_eos": 7354657
+}

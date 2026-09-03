@@ -1,0 +1,152 @@
+{
+  "language": "nepali",
+  "stage": "strict-quality, link-free, English-free tokenizer-corpus build (all 12 sources, ~20,000,000-word budget, sqrt(source-size)-weighted)",
+  "sources": [
+    {
+      "source": "wikipedia",
+      "docs_in": 26695,
+      "docs_pass_filter": 23376,
+      "docs_kept": 3771,
+      "word_budget": 920231,
+      "dropped_by_strict_floor": 3319,
+      "urls_removed": 53,
+      "english_lines_dropped": 9469,
+      "words_kept": 920427,
+      "elapsed_seconds": 8.8
+    },
+    {
+      "source": "wikibooks",
+      "docs_in": 177,
+      "docs_pass_filter": 171,
+      "docs_kept": 110,
+      "word_budget": 239258,
+      "dropped_by_strict_floor": 6,
+      "urls_removed": 0,
+      "english_lines_dropped": 78,
+      "words_kept": 242999,
+      "elapsed_seconds": 0.7
+    },
+    {
+      "source": "onlinekhabar",
+      "docs_in": 9912,
+      "docs_pass_filter": 9910,
+      "docs_kept": 1826,
+      "word_budget": 701384,
+      "dropped_by_strict_floor": 2,
+      "urls_removed": 2,
+      "english_lines_dropped": 149,
+      "words_kept": 702064,
+      "elapsed_seconds": 5.3
+    },
+    {
+      "source": "nepalnews",
+      "docs_in": 9717,
+      "docs_pass_filter": 9704,
+      "docs_kept": 2116,
+      "word_budget": 607421,
+      "dropped_by_strict_floor": 13,
+      "urls_removed": 3,
+      "english_lines_dropped": 111,
+      "words_kept": 607642,
+      "elapsed_seconds": 4.2
+    },
+    {
+      "source": "nepalpatra",
+      "docs_in": 8854,
+      "docs_pass_filter": 8852,
+      "docs_kept": 2165,
+      "word_budget": 540785,
+      "dropped_by_strict_floor": 2,
+      "urls_removed": 2,
+      "english_lines_dropped": 97,
+      "words_kept": 541015,
+      "elapsed_seconds": 3.1
+    },
+    {
+      "source": "deshsanchar",
+      "docs_in": 1696,
+      "docs_pass_filter": 1691,
+      "docs_kept": 1006,
+      "word_budget": 230480,
+      "dropped_by_strict_floor": 5,
+      "urls_removed": 0,
+      "english_lines_dropped": 184,
+      "words_kept": 230517,
+      "elapsed_seconds": 0.6
+    },
+    {
+      "source": "sangraha",
+      "docs_in": 4286460,
+      "docs_pass_filter": 2306370,
+      "docs_kept": 87390,
+      "word_budget": 4851543,
+      "dropped_by_strict_floor": 1980090,
+      "urls_removed": 764,
+      "english_lines_dropped": 164479,
+      "words_kept": 4851573,
+      "elapsed_seconds": 232.5
+    },
+    {
+      "source": "indiccorp",
+      "docs_in": 4075628,
+      "docs_pass_filter": 1657005,
+      "docs_kept": 75693,
+      "word_budget": 4274280,
+      "dropped_by_strict_floor": 2418623,
+      "urls_removed": 340,
+      "english_lines_dropped": 122815,
+      "words_kept": 4274311,
+      "elapsed_seconds": 186.3
+    },
+    {
+      "source": "nepali_text_corpus",
+      "docs_in": 552617,
+      "docs_pass_filter": 533170,
+      "docs_kept": 16532,
+      "word_budget": 4265789,
+      "dropped_by_strict_floor": 19447,
+      "urls_removed": 0,
+      "english_lines_dropped": 0,
+      "words_kept": 4266102,
+      "elapsed_seconds": 191.1
+    },
+    {
+      "source": "iitb",
+      "docs_in": 34622,
+      "docs_pass_filter": 29459,
+      "docs_kept": 4184,
+      "word_budget": 1098407,
+      "dropped_by_strict_floor": 5163,
+      "urls_removed": 0,
+      "english_lines_dropped": 3471,
+      "words_kept": 1098415,
+      "elapsed_seconds": 11.9
+    },
+    {
+      "source": "gorkhapatraonline",
+      "docs_in": 200896,
+      "docs_pass_filter": 106915,
+      "docs_kept": 18805,
+      "word_budget": 1048111,
+      "dropped_by_strict_floor": 93981,
+      "urls_removed": 31,
+      "english_lines_dropped": 7969,
+      "words_kept": 1048141,
+      "elapsed_seconds": 11.1
+    },
+    {
+      "source": "kantipur_epaper",
+      "docs_in": 274840,
+      "docs_pass_filter": 146523,
+      "docs_kept": 22195,
+      "word_budget": 1222312,
+      "dropped_by_strict_floor": 128317,
+      "urls_removed": 54,
+      "english_lines_dropped": 10512,
+      "words_kept": 1222392,
+      "elapsed_seconds": 15.7
+    }
+  ],
+  "total_docs_kept": 235793,
+  "total_words": 20005598
+}
