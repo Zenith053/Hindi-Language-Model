@@ -112,6 +112,7 @@ class CausalSelfAttention(nn.Module):
         scores = scores.masked_fill(~self.causal_mask[:T, :T], float("-inf"))
 
         attn = torch.softmax(scores, dim=-1)  # normalize over the key dimension (last axis) -> a distribution per query position
+        self.last_attn = attn.detach()  # stashed for attention-analysis tooling (eval-only introspection; no effect on training)
         attn = self.attn_dropout(attn)
 
         out = attn @ v  # (B, n_head, T, T) @ (B, n_head, T, d_k) -> (B, n_head, T, d_k)

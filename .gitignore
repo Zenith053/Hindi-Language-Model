@@ -19,6 +19,7 @@
 !**/dataset/tokenized/*.manifest.json
 !**/train/loss_history.json
 !**/configs/*.json
+!**/eval/*.json
 
 # Tokenizer *.model files are otherwise untouched by the blanket rules above (no
 # *.model pattern), but only the chosen unigram_10000 model per language is a

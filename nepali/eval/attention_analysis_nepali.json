@@ -1,0 +1,442 @@
+{
+  "language": "nepali",
+  "checkpoint": "/home/cypher/LMA/Assignment1/nepali/train/checkpoints/checkpoint.pt",
+  "n_examples": 20,
+  "seq_len": 32,
+  "per_head": [
+    {
+      "layer": 0,
+      "head": 0,
+      "entropy": 2.1127,
+      "mean_distance": 9.6123
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "entropy": 2.0404,
+      "mean_distance": 8.2943
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "entropy": 1.9169,
+      "mean_distance": 9.0997
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "entropy": 2.273,
+      "mean_distance": 9.4597
+    },
+    {
+      "layer": 0,
+      "head": 4,
+      "entropy": 2.2641,
+      "mean_distance": 6.9737
+    },
+    {
+      "layer": 0,
+      "head": 5,
+      "entropy": 2.341,
+      "mean_distance": 8.6763
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "entropy": 1.865,
+      "mean_distance": 4.3127
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "entropy": 2.2835,
+      "mean_distance": 5.4723
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "entropy": 1.9552,
+      "mean_distance": 4.1156
+    },
+    {
+      "layer": 1,
+      "head": 3,
+      "entropy": 1.8466,
+      "mean_distance": 4.0719
+    },
+    {
+      "layer": 1,
+      "head": 4,
+      "entropy": 2.244,
+      "mean_distance": 7.629
+    },
+    {
+      "layer": 1,
+      "head": 5,
+      "entropy": 1.4047,
+      "mean_distance": 1.8477
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "entropy": 2.3563,
+      "mean_distance": 8.3844
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "entropy": 2.3513,
+      "mean_distance": 10.0539
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "entropy": 2.444,
+      "mean_distance": 6.4675
+    },
+    {
+      "layer": 2,
+      "head": 3,
+      "entropy": 1.976,
+      "mean_distance": 9.548
+    },
+    {
+      "layer": 2,
+      "head": 4,
+      "entropy": 1.9868,
+      "mean_distance": 2.911
+    },
+    {
+      "layer": 2,
+      "head": 5,
+      "entropy": 2.4172,
+      "mean_distance": 6.113
+    },
+    {
+      "layer": 3,
+      "head": 0,
+      "entropy": 2.4988,
+      "mean_distance": 7.9887
+    },
+    {
+      "layer": 3,
+      "head": 1,
+      "entropy": 2.42,
+      "mean_distance": 7.3617
+    },
+    {
+      "layer": 3,
+      "head": 2,
+      "entropy": 2.2293,
+      "mean_distance": 5.0396
+    },
+    {
+      "layer": 3,
+      "head": 3,
+      "entropy": 2.2408,
+      "mean_distance": 4.4674
+    },
+    {
+      "layer": 3,
+      "head": 4,
+      "entropy": 1.196,
+      "mean_distance": 6.7758
+    },
+    {
+      "layer": 3,
+      "head": 5,
+      "entropy": 1.8407,
+      "mean_distance": 6.1388
+    },
+    {
+      "layer": 4,
+      "head": 0,
+      "entropy": 2.1934,
+      "mean_distance": 6.3377
+    },
+    {
+      "layer": 4,
+      "head": 1,
+      "entropy": 2.4068,
+      "mean_distance": 5.4582
+    },
+    {
+      "layer": 4,
+      "head": 2,
+      "entropy": 1.684,
+      "mean_distance": 1.9413
+    },
+    {
+      "layer": 4,
+      "head": 3,
+      "entropy": 1.7694,
+      "mean_distance": 2.1945
+    },
+    {
+      "layer": 4,
+      "head": 4,
+      "entropy": 2.1841,
+      "mean_distance": 7.1758
+    },
+    {
+      "layer": 4,
+      "head": 5,
+      "entropy": 2.3052,
+      "mean_distance": 5.1694
+    },
+    {
+      "layer": 5,
+      "head": 0,
+      "entropy": 1.9879,
+      "mean_distance": 3.1752
+    },
+    {
+      "layer": 5,
+      "head": 1,
+      "entropy": 2.3213,
+      "mean_distance": 6.4334
+    },
+    {
+      "layer": 5,
+      "head": 2,
+      "entropy": 2.1097,
+      "mean_distance": 7.6457
+    },
+    {
+      "layer": 5,
+      "head": 3,
+      "entropy": 2.2795,
+      "mean_distance": 7.0975
+    },
+    {
+      "layer": 5,
+      "head": 4,
+      "entropy": 1.902,
+      "mean_distance": 2.6821
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "entropy": 1.486,
+      "mean_distance": 1.8254
+    },
+    {
+      "layer": 6,
+      "head": 0,
+      "entropy": 2.3409,
+      "mean_distance": 7.4166
+    },
+    {
+      "layer": 6,
+      "head": 1,
+      "entropy": 2.0596,
+      "mean_distance": 4.5533
+    },
+    {
+      "layer": 6,
+      "head": 2,
+      "entropy": 2.2994,
+      "mean_distance": 6.1514
+    },
+    {
+      "layer": 6,
+      "head": 3,
+      "entropy": 1.7488,
+      "mean_distance": 2.6896
+    },
+    {
+      "layer": 6,
+      "head": 4,
+      "entropy": 1.6912,
+      "mean_distance": 2.1909
+    },
+    {
+      "layer": 6,
+      "head": 5,
+      "entropy": 1.4678,
+      "mean_distance": 1.8614
+    },
+    {
+      "layer": 7,
+      "head": 0,
+      "entropy": 2.0433,
+      "mean_distance": 4.4593
+    },
+    {
+      "layer": 7,
+      "head": 1,
+      "entropy": 1.7579,
+      "mean_distance": 4.8235
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "entropy": 1.8722,
+      "mean_distance": 3.9514
+    },
+    {
+      "layer": 7,
+      "head": 3,
+      "entropy": 2.0462,
+      "mean_distance": 3.9287
+    },
+    {
+      "layer": 7,
+      "head": 4,
+      "entropy": 1.2887,
+      "mean_distance": 1.8192
+    },
+    {
+      "layer": 7,
+      "head": 5,
+      "entropy": 1.0197,
+      "mean_distance": 1.4238
+    },
+    {
+      "layer": 8,
+      "head": 0,
+      "entropy": 1.9741,
+      "mean_distance": 5.3548
+    },
+    {
+      "layer": 8,
+      "head": 1,
+      "entropy": 1.5858,
+      "mean_distance": 2.9836
+    },
+    {
+      "layer": 8,
+      "head": 2,
+      "entropy": 1.7659,
+      "mean_distance": 6.9761
+    },
+    {
+      "layer": 8,
+      "head": 3,
+      "entropy": 1.9653,
+      "mean_distance": 6.8796
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "entropy": 1.9592,
+      "mean_distance": 6.1953
+    },
+    {
+      "layer": 8,
+      "head": 5,
+      "entropy": 0.1375,
+      "mean_distance": 1.0343
+    },
+    {
+      "layer": 9,
+      "head": 0,
+      "entropy": 1.7222,
+      "mean_distance": 5.4292
+    },
+    {
+      "layer": 9,
+      "head": 1,
+      "entropy": 1.9705,
+      "mean_distance": 7.5586
+    },
+    {
+      "layer": 9,
+      "head": 2,
+      "entropy": 1.7517,
+      "mean_distance": 5.4518
+    },
+    {
+      "layer": 9,
+      "head": 3,
+      "entropy": 1.3407,
+      "mean_distance": 3.0261
+    },
+    {
+      "layer": 9,
+      "head": 4,
+      "entropy": 1.7495,
+      "mean_distance": 4.095
+    },
+    {
+      "layer": 9,
+      "head": 5,
+      "entropy": 1.4678,
+      "mean_distance": 2.8563
+    },
+    {
+      "layer": 10,
+      "head": 0,
+      "entropy": 1.5043,
+      "mean_distance": 9.757
+    },
+    {
+      "layer": 10,
+      "head": 1,
+      "entropy": 2.089,
+      "mean_distance": 6.1227
+    },
+    {
+      "layer": 10,
+      "head": 2,
+      "entropy": 2.0734,
+      "mean_distance": 7.7859
+    },
+    {
+      "layer": 10,
+      "head": 3,
+      "entropy": 2.032,
+      "mean_distance": 5.7171
+    },
+    {
+      "layer": 10,
+      "head": 4,
+      "entropy": 1.9194,
+      "mean_distance": 7.4333
+    },
+    {
+      "layer": 10,
+      "head": 5,
+      "entropy": 1.9738,
+      "mean_distance": 7.1481
+    },
+    {
+      "layer": 11,
+      "head": 0,
+      "entropy": 1.2767,
+      "mean_distance": 10.9961
+    },
+    {
+      "layer": 11,
+      "head": 1,
+      "entropy": 1.9214,
+      "mean_distance": 8.9914
+    },
+    {
+      "layer": 11,
+      "head": 2,
+      "entropy": 0.8297,
+      "mean_distance": 11.7126
+    },
+    {
+      "layer": 11,
+      "head": 3,
+      "entropy": 1.9093,
+      "mean_distance": 5.3758
+    },
+    {
+      "layer": 11,
+      "head": 4,
+      "entropy": 1.9001,
+      "mean_distance": 7.9304
+    },
+    {
+      "layer": 11,
+      "head": 5,
+      "entropy": 2.1647,
+      "mean_distance": 7.5354
+    }
+  ],
+  "heatmap_figure": "/home/cypher/LMA/Assignment1/report/figures/nepali_attention_heatmaps.png",
+  "summary_figure": "/home/cypher/LMA/Assignment1/report/figures/nepali_attention_entropy_distance.png"
+}
