@@ -1,0 +1,10 @@
+{
+  "language": "nepali",
+  "checkpoint": "/home/cypher/LMA/Assignment1/nepali/train/checkpoints/checkpoint.pt",
+  "tokens_scored": 7325952,
+  "test_bytes": 85345068,
+  "bytes_per_token": 11.7556,
+  "cross_entropy_nats": 4.1747,
+  "perplexity": 65.0206,
+  "bits_per_byte": 0.5123
+}
