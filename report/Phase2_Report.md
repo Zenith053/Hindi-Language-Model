@@ -4,6 +4,14 @@ Two independent, from-scratch decoder-only Transformer language models — **Hin
 Model H) and **Nepali** (`nepali/`, Model L) — implemented, pretrained on ~500M tokens each, and
 evaluated. No shared code, data, tokenizer, or weights between the two languages at any stage.
 
+## Submission links
+
+- **GitHub repository (branch `phase2`):** https://github.com/CL3-410/individual-project-Zenith053/tree/phase2
+- **Kaggle pretraining notebook — Model H (Hindi):** https://www.kaggle.com/code/peeyushprashant/notebookb2f7ddb5ef
+- **Kaggle pretraining notebook — Model L (Nepali):** https://www.kaggle.com/code/peeyushprashant/notebook02f7f43afe
+- **Google Drive — pretrained checkpoints (`checkpoint.pt`, Model H & Model L):** https://drive.google.com/drive/u/0/folders/1Bhsjh5UeeqFafXt25KyMT5bbckCPSVJx
+- **Google Drive — Phase 1 datasets & tokenized corpora:** https://drive.google.com/drive/folders/1TMDi6dwRRbXGT1YDR4Edruh8nqgzgjJb?usp=drive_link
+
 ## 1. Architecture
 
 Both models are built from primitive PyTorch layers only (`nn.Linear`, `nn.Embedding`,
