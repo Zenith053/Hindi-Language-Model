@@ -31,7 +31,7 @@ was a deliberate choice to give the attention analysis (Section 5) a genuine com
 not an oversight — nothing in the assignment requires identical architectures across languages,
 only independent data/tokenizer/weights.
 
-## 2. Pretraining
+## 2. Pretraining Methodology
 
 Trained on Kaggle (T4 GPU) using AdamW (β₂=0.95), a linear-warmup/cosine-decay learning-rate
 schedule, gradient clipping, mixed precision, and step-based checkpointing. Full recipe in
@@ -86,13 +86,13 @@ the apparent H-vs-L perplexity gap is a tokenization-granularity artifact rather
 language-modeling-quality gap — see Section 6 for the full resource-comparison discussion this
 motivates.
 
-## 4. Generation quality
+## 4. Generation Quality Evaluation
 
 Greedy decoding and temperature sampling (0.5 / 1.0 / 1.5) from 100 held-out test-document
 prefixes (64 tokens of context, 64 tokens generated), scored against each document's actual
 continuation (`hindi/eval/generate_hindi.py`, `nepali/eval/generate_nepali.py`).
 
-### 4.1 BLEU / chrF / ROUGE-L
+### 4.1 Automatic Metrics: BLEU, chrF, and ROUGE-L
 
 **Model H (Hindi)**
 
@@ -127,7 +127,7 @@ in 4.3, whereas BLEU actually *falls* with temperature (as expected — more ran
 diverges further from the one specific reference continuation, even as the text itself gets more
 natural).
 
-### 4.2 Diversity and repetition diagnostics
+### 4.2 Diversity and Repetition Analysis
 
 **Model H (Hindi)**
 
@@ -157,7 +157,7 @@ with the qualitative example in 4.3, this looks like Model H's greedy mode gets 
 short repeated phrase loops slightly more readily, though both models show the same overall
 pattern and both fully resolve it at higher temperatures.
 
-### 4.3 Qualitative samples
+### 4.3 Qualitative Sample Analysis
 
 **Model H (Hindi), greedy — visible repetition loop** (illustrates the 48% repetition rate above):
 
@@ -186,7 +186,7 @@ learned language structure, not just memorized n-grams, given these are held-out
 result sets (all 100 examples × 4 strategies, both languages) are in
 `hindi/eval/generation_eval_hindi.json` and `nepali/eval/generation_eval_nepali.json`.
 
-## 5. Attention analysis
+## 5. Attention Pattern Analysis
 
 Extracted directly from the trained models' own forward pass (`CausalSelfAttention.last_attn`,
 stashed for introspection — no effect on training). Heatmaps show one early layer (0) and one
@@ -232,9 +232,9 @@ positional encoding alone — a cleaner test would be training both schemes on t
 which is exactly what the assignment's optional bonus ablation (no positional embeddings at all)
 would extend further.
 
-## 6. Resource-level comparison
+## 6. Cross-Lingual Resource-Level Comparison
 
-### 6.1 Perplexity looks like a 2x gap; BPB says otherwise
+### 6.1 Reconciling the Perplexity Gap with Bits-per-Byte
 
 Model H (Hindi) shows substantially lower test perplexity than Model L (Nepali) — **32.93 vs.
 65.02** — despite identical architecture scale, training-token budget, and optimizer/schedule.
@@ -249,7 +249,7 @@ Model L are much closer in genuine language-modeling ability than the headline p
 suggest — the tokenizer choice, not just the corpus or the model, is doing a lot of the work in
 that 2x figure.
 
-### 6.2 What's actually going on with the tokens, then
+### 6.2 Token and Document Composition Analysis
 
 Given BPB reads roughly the same but perplexity doesn't, the more interesting question is *why*
 Nepali tokens are individually harder to predict per-token. Two concrete, quantifiable candidates
@@ -276,7 +276,7 @@ from what's already known about the two corpora (Phase 1 report, `report/Report.
    it means this H-vs-L result isn't perfectly controlled for architecture — some of the token-level
    gap could partly reflect that choice rather than purely the data/language difference.
 
-### 6.3 Does the H-vs-L pattern hold in generation quality too?
+### 6.3 Consistency of the Resource-Level Gap in Generation Quality
 
 Not cleanly — which itself supports the Section 6.1 conclusion that the raw perplexity gap
 overstates the real quality difference. chrF (the more informative of the n-gram metrics here,
