@@ -51,3 +51,14 @@ kaggle.json
 
 # OS/editor junk
 .DS_Store
+
+# --- Phase 3 additions ---
+
+# Reasoning dataset splits, manifests, loss history, and eval/attention results are
+# small deliverables, not large data -- keep them out of the blanket *.json/*.jsonl
+# ignores above (same class of exception as the Phase 2 entries further up).
+!**/reasoning/dataset/*.jsonl
+!**/reasoning/dataset/reasoning_manifest.json
+!**/reasoning/reasoning_loss_history.json
+!**/reasoning/results/*.json
+!**/reasoning/attention_compare_*.json
