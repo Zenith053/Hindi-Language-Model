@@ -1,0 +1,22 @@
+{
+  "language": "nepali",
+  "tokenizer_model": "/home/cypher/LMA/Assignment1/nepali/tokenizer/nepali_unigram_10000.model",
+  "block_size": 256,
+  "eos_id": 2,
+  "answer_cue": "\nजवाफ: ",
+  "loss_masking": "prompt+answer_cue tokens excluded from loss; only the answer tokens onward are trained on",
+  "splits": [
+    {
+      "split": "train",
+      "kept": 2000,
+      "dropped_too_long": 0,
+      "total_tokens": 75450
+    },
+    {
+      "split": "val",
+      "kept": 300,
+      "dropped_too_long": 0,
+      "total_tokens": 11121
+    }
+  ]
+}
