@@ -1,0 +1,587 @@
+{
+  "language": "hindi",
+  "pretrained_checkpoint": "/home/cypher/LMA/Assignment1/hindi/train/checkpoints/checkpoint.pt",
+  "finetuned_checkpoint": "/home/cypher/LMA/Assignment1/hindi/reasoning/checkpoints/checkpoint.pt",
+  "n_examples": 20,
+  "seq_len": 24,
+  "per_head": [
+    {
+      "layer": 0,
+      "head": 0,
+      "entropy_pretrained": 2.1609,
+      "entropy_finetuned": 2.145,
+      "distance_pretrained": 5.2104,
+      "distance_finetuned": 5.1782
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "entropy_pretrained": 2.0368,
+      "entropy_finetuned": 2.066,
+      "distance_pretrained": 5.2883,
+      "distance_finetuned": 5.2543
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "entropy_pretrained": 2.0844,
+      "entropy_finetuned": 2.0525,
+      "distance_pretrained": 5.2693,
+      "distance_finetuned": 5.3485
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "entropy_pretrained": 2.2096,
+      "entropy_finetuned": 2.2011,
+      "distance_pretrained": 5.1714,
+      "distance_finetuned": 5.1305
+    },
+    {
+      "layer": 0,
+      "head": 4,
+      "entropy_pretrained": 1.7,
+      "entropy_finetuned": 1.741,
+      "distance_pretrained": 5.8342,
+      "distance_finetuned": 5.8003
+    },
+    {
+      "layer": 0,
+      "head": 5,
+      "entropy_pretrained": 1.8875,
+      "entropy_finetuned": 1.8949,
+      "distance_pretrained": 5.1005,
+      "distance_finetuned": 5.1699
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "entropy_pretrained": 2.0692,
+      "entropy_finetuned": 2.0788,
+      "distance_pretrained": 5.2993,
+      "distance_finetuned": 5.3956
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "entropy_pretrained": 2.0282,
+      "entropy_finetuned": 2.0988,
+      "distance_pretrained": 5.9847,
+      "distance_finetuned": 5.8982
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "entropy_pretrained": 2.0636,
+      "entropy_finetuned": 2.0984,
+      "distance_pretrained": 5.2273,
+      "distance_finetuned": 5.303
+    },
+    {
+      "layer": 1,
+      "head": 3,
+      "entropy_pretrained": 2.0708,
+      "entropy_finetuned": 2.0365,
+      "distance_pretrained": 5.3985,
+      "distance_finetuned": 5.2415
+    },
+    {
+      "layer": 1,
+      "head": 4,
+      "entropy_pretrained": 2.2169,
+      "entropy_finetuned": 2.2126,
+      "distance_pretrained": 5.7252,
+      "distance_finetuned": 5.9499
+    },
+    {
+      "layer": 1,
+      "head": 5,
+      "entropy_pretrained": 2.181,
+      "entropy_finetuned": 2.1913,
+      "distance_pretrained": 5.5584,
+      "distance_finetuned": 5.5998
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "entropy_pretrained": 1.8618,
+      "entropy_finetuned": 1.7881,
+      "distance_pretrained": 2.9657,
+      "distance_finetuned": 3.1653
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "entropy_pretrained": 1.806,
+      "entropy_finetuned": 1.7611,
+      "distance_pretrained": 2.6941,
+      "distance_finetuned": 2.9166
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "entropy_pretrained": 1.8125,
+      "entropy_finetuned": 1.8012,
+      "distance_pretrained": 3.0135,
+      "distance_finetuned": 3.1399
+    },
+    {
+      "layer": 2,
+      "head": 3,
+      "entropy_pretrained": 2.0849,
+      "entropy_finetuned": 2.0518,
+      "distance_pretrained": 4.6124,
+      "distance_finetuned": 4.7105
+    },
+    {
+      "layer": 2,
+      "head": 4,
+      "entropy_pretrained": 1.6665,
+      "entropy_finetuned": 1.5402,
+      "distance_pretrained": 3.0196,
+      "distance_finetuned": 3.1775
+    },
+    {
+      "layer": 2,
+      "head": 5,
+      "entropy_pretrained": 2.0941,
+      "entropy_finetuned": 2.1689,
+      "distance_pretrained": 6.395,
+      "distance_finetuned": 5.7127
+    },
+    {
+      "layer": 3,
+      "head": 0,
+      "entropy_pretrained": 1.9504,
+      "entropy_finetuned": 1.9444,
+      "distance_pretrained": 6.195,
+      "distance_finetuned": 5.1459
+    },
+    {
+      "layer": 3,
+      "head": 1,
+      "entropy_pretrained": 1.7103,
+      "entropy_finetuned": 1.5185,
+      "distance_pretrained": 3.2291,
+      "distance_finetuned": 3.4398
+    },
+    {
+      "layer": 3,
+      "head": 2,
+      "entropy_pretrained": 1.6703,
+      "entropy_finetuned": 1.531,
+      "distance_pretrained": 2.3354,
+      "distance_finetuned": 2.6178
+    },
+    {
+      "layer": 3,
+      "head": 3,
+      "entropy_pretrained": 2.0405,
+      "entropy_finetuned": 2.0088,
+      "distance_pretrained": 4.9795,
+      "distance_finetuned": 4.581
+    },
+    {
+      "layer": 3,
+      "head": 4,
+      "entropy_pretrained": 2.0378,
+      "entropy_finetuned": 1.9709,
+      "distance_pretrained": 5.5981,
+      "distance_finetuned": 5.4385
+    },
+    {
+      "layer": 3,
+      "head": 5,
+      "entropy_pretrained": 1.7571,
+      "entropy_finetuned": 1.6096,
+      "distance_pretrained": 2.6773,
+      "distance_finetuned": 2.6791
+    },
+    {
+      "layer": 4,
+      "head": 0,
+      "entropy_pretrained": 1.7789,
+      "entropy_finetuned": 1.6619,
+      "distance_pretrained": 3.5773,
+      "distance_finetuned": 3.5607
+    },
+    {
+      "layer": 4,
+      "head": 1,
+      "entropy_pretrained": 1.2921,
+      "entropy_finetuned": 1.1903,
+      "distance_pretrained": 2.0139,
+      "distance_finetuned": 2.0869
+    },
+    {
+      "layer": 4,
+      "head": 2,
+      "entropy_pretrained": 1.7881,
+      "entropy_finetuned": 1.6506,
+      "distance_pretrained": 3.2236,
+      "distance_finetuned": 3.098
+    },
+    {
+      "layer": 4,
+      "head": 3,
+      "entropy_pretrained": 1.6986,
+      "entropy_finetuned": 1.9659,
+      "distance_pretrained": 6.7606,
+      "distance_finetuned": 4.7285
+    },
+    {
+      "layer": 4,
+      "head": 4,
+      "entropy_pretrained": 1.8891,
+      "entropy_finetuned": 1.8888,
+      "distance_pretrained": 5.0173,
+      "distance_finetuned": 4.7003
+    },
+    {
+      "layer": 4,
+      "head": 5,
+      "entropy_pretrained": 0.6006,
+      "entropy_finetuned": 0.6025,
+      "distance_pretrained": 1.248,
+      "distance_finetuned": 1.2945
+    },
+    {
+      "layer": 5,
+      "head": 0,
+      "entropy_pretrained": 0.2798,
+      "entropy_finetuned": 0.2617,
+      "distance_pretrained": 1.3919,
+      "distance_finetuned": 1.2269
+    },
+    {
+      "layer": 5,
+      "head": 1,
+      "entropy_pretrained": 1.0091,
+      "entropy_finetuned": 1.1273,
+      "distance_pretrained": 7.6404,
+      "distance_finetuned": 6.5449
+    },
+    {
+      "layer": 5,
+      "head": 2,
+      "entropy_pretrained": 1.6784,
+      "entropy_finetuned": 1.5565,
+      "distance_pretrained": 4.2174,
+      "distance_finetuned": 3.5799
+    },
+    {
+      "layer": 5,
+      "head": 3,
+      "entropy_pretrained": 1.3506,
+      "entropy_finetuned": 1.3116,
+      "distance_pretrained": 4.1971,
+      "distance_finetuned": 3.2712
+    },
+    {
+      "layer": 5,
+      "head": 4,
+      "entropy_pretrained": 1.5026,
+      "entropy_finetuned": 1.4517,
+      "distance_pretrained": 2.6876,
+      "distance_finetuned": 2.3824
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "entropy_pretrained": 1.7045,
+      "entropy_finetuned": 1.5691,
+      "distance_pretrained": 3.3648,
+      "distance_finetuned": 2.6499
+    },
+    {
+      "layer": 6,
+      "head": 0,
+      "entropy_pretrained": 1.7695,
+      "entropy_finetuned": 1.6171,
+      "distance_pretrained": 5.1152,
+      "distance_finetuned": 3.6407
+    },
+    {
+      "layer": 6,
+      "head": 1,
+      "entropy_pretrained": 0.588,
+      "entropy_finetuned": 0.5454,
+      "distance_pretrained": 2.5668,
+      "distance_finetuned": 1.9117
+    },
+    {
+      "layer": 6,
+      "head": 2,
+      "entropy_pretrained": 1.4099,
+      "entropy_finetuned": 1.2349,
+      "distance_pretrained": 3.5429,
+      "distance_finetuned": 2.7676
+    },
+    {
+      "layer": 6,
+      "head": 3,
+      "entropy_pretrained": 1.5677,
+      "entropy_finetuned": 1.5297,
+      "distance_pretrained": 5.8233,
+      "distance_finetuned": 5.2108
+    },
+    {
+      "layer": 6,
+      "head": 4,
+      "entropy_pretrained": 1.1199,
+      "entropy_finetuned": 0.9493,
+      "distance_pretrained": 2.3133,
+      "distance_finetuned": 1.8902
+    },
+    {
+      "layer": 6,
+      "head": 5,
+      "entropy_pretrained": 1.2323,
+      "entropy_finetuned": 1.1686,
+      "distance_pretrained": 5.4637,
+      "distance_finetuned": 3.8928
+    },
+    {
+      "layer": 7,
+      "head": 0,
+      "entropy_pretrained": 1.7176,
+      "entropy_finetuned": 1.3054,
+      "distance_pretrained": 6.9799,
+      "distance_finetuned": 6.5068
+    },
+    {
+      "layer": 7,
+      "head": 1,
+      "entropy_pretrained": 0.5601,
+      "entropy_finetuned": 0.6721,
+      "distance_pretrained": 8.2846,
+      "distance_finetuned": 6.5578
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "entropy_pretrained": 1.3139,
+      "entropy_finetuned": 1.0106,
+      "distance_pretrained": 4.5241,
+      "distance_finetuned": 2.7345
+    },
+    {
+      "layer": 7,
+      "head": 3,
+      "entropy_pretrained": 1.575,
+      "entropy_finetuned": 1.2659,
+      "distance_pretrained": 5.6647,
+      "distance_finetuned": 4.089
+    },
+    {
+      "layer": 7,
+      "head": 4,
+      "entropy_pretrained": 1.4492,
+      "entropy_finetuned": 1.2613,
+      "distance_pretrained": 4.3474,
+      "distance_finetuned": 2.7095
+    },
+    {
+      "layer": 7,
+      "head": 5,
+      "entropy_pretrained": 1.6476,
+      "entropy_finetuned": 1.728,
+      "distance_pretrained": 6.5953,
+      "distance_finetuned": 5.6713
+    },
+    {
+      "layer": 8,
+      "head": 0,
+      "entropy_pretrained": 1.5276,
+      "entropy_finetuned": 1.3886,
+      "distance_pretrained": 5.1105,
+      "distance_finetuned": 3.5349
+    },
+    {
+      "layer": 8,
+      "head": 1,
+      "entropy_pretrained": 1.4381,
+      "entropy_finetuned": 1.354,
+      "distance_pretrained": 4.2654,
+      "distance_finetuned": 4.0868
+    },
+    {
+      "layer": 8,
+      "head": 2,
+      "entropy_pretrained": 1.7033,
+      "entropy_finetuned": 1.559,
+      "distance_pretrained": 5.6512,
+      "distance_finetuned": 4.0747
+    },
+    {
+      "layer": 8,
+      "head": 3,
+      "entropy_pretrained": 1.5587,
+      "entropy_finetuned": 1.62,
+      "distance_pretrained": 6.0151,
+      "distance_finetuned": 3.4474
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "entropy_pretrained": 1.6788,
+      "entropy_finetuned": 1.8325,
+      "distance_pretrained": 6.2675,
+      "distance_finetuned": 4.3627
+    },
+    {
+      "layer": 8,
+      "head": 5,
+      "entropy_pretrained": 1.1746,
+      "entropy_finetuned": 1.2856,
+      "distance_pretrained": 4.8298,
+      "distance_finetuned": 3.3515
+    },
+    {
+      "layer": 9,
+      "head": 0,
+      "entropy_pretrained": 1.281,
+      "entropy_finetuned": 1.5064,
+      "distance_pretrained": 5.853,
+      "distance_finetuned": 4.3849
+    },
+    {
+      "layer": 9,
+      "head": 1,
+      "entropy_pretrained": 0.8603,
+      "entropy_finetuned": 1.2108,
+      "distance_pretrained": 8.7389,
+      "distance_finetuned": 6.4069
+    },
+    {
+      "layer": 9,
+      "head": 2,
+      "entropy_pretrained": 1.0089,
+      "entropy_finetuned": 1.1917,
+      "distance_pretrained": 7.7249,
+      "distance_finetuned": 6.7862
+    },
+    {
+      "layer": 9,
+      "head": 3,
+      "entropy_pretrained": 1.6702,
+      "entropy_finetuned": 1.3029,
+      "distance_pretrained": 5.1956,
+      "distance_finetuned": 4.3529
+    },
+    {
+      "layer": 9,
+      "head": 4,
+      "entropy_pretrained": 1.6855,
+      "entropy_finetuned": 1.6469,
+      "distance_pretrained": 7.0836,
+      "distance_finetuned": 4.8845
+    },
+    {
+      "layer": 9,
+      "head": 5,
+      "entropy_pretrained": 1.3355,
+      "entropy_finetuned": 1.3874,
+      "distance_pretrained": 8.0728,
+      "distance_finetuned": 6.2281
+    },
+    {
+      "layer": 10,
+      "head": 0,
+      "entropy_pretrained": 1.481,
+      "entropy_finetuned": 1.5667,
+      "distance_pretrained": 7.9122,
+      "distance_finetuned": 6.3754
+    },
+    {
+      "layer": 10,
+      "head": 1,
+      "entropy_pretrained": 1.576,
+      "entropy_finetuned": 1.6422,
+      "distance_pretrained": 7.814,
+      "distance_finetuned": 6.1728
+    },
+    {
+      "layer": 10,
+      "head": 2,
+      "entropy_pretrained": 1.5258,
+      "entropy_finetuned": 1.6438,
+      "distance_pretrained": 6.4486,
+      "distance_finetuned": 6.1256
+    },
+    {
+      "layer": 10,
+      "head": 3,
+      "entropy_pretrained": 1.6668,
+      "entropy_finetuned": 1.6041,
+      "distance_pretrained": 5.8036,
+      "distance_finetuned": 6.1622
+    },
+    {
+      "layer": 10,
+      "head": 4,
+      "entropy_pretrained": 1.0787,
+      "entropy_finetuned": 1.2408,
+      "distance_pretrained": 8.095,
+      "distance_finetuned": 7.3444
+    },
+    {
+      "layer": 10,
+      "head": 5,
+      "entropy_pretrained": 1.57,
+      "entropy_finetuned": 1.5536,
+      "distance_pretrained": 7.6548,
+      "distance_finetuned": 6.3791
+    },
+    {
+      "layer": 11,
+      "head": 0,
+      "entropy_pretrained": 1.7418,
+      "entropy_finetuned": 1.58,
+      "distance_pretrained": 5.0386,
+      "distance_finetuned": 5.1293
+    },
+    {
+      "layer": 11,
+      "head": 1,
+      "entropy_pretrained": 1.7676,
+      "entropy_finetuned": 1.5979,
+      "distance_pretrained": 6.4128,
+      "distance_finetuned": 6.294
+    },
+    {
+      "layer": 11,
+      "head": 2,
+      "entropy_pretrained": 1.3853,
+      "entropy_finetuned": 1.7732,
+      "distance_pretrained": 5.5749,
+      "distance_finetuned": 5.5394
+    },
+    {
+      "layer": 11,
+      "head": 3,
+      "entropy_pretrained": 1.3575,
+      "entropy_finetuned": 1.3076,
+      "distance_pretrained": 7.25,
+      "distance_finetuned": 7.0754
+    },
+    {
+      "layer": 11,
+      "head": 4,
+      "entropy_pretrained": 1.3568,
+      "entropy_finetuned": 1.3367,
+      "distance_pretrained": 7.2694,
+      "distance_finetuned": 7.1555
+    },
+    {
+      "layer": 11,
+      "head": 5,
+      "entropy_pretrained": 1.7781,
+      "entropy_finetuned": 1.6676,
+      "distance_pretrained": 7.1053,
+      "distance_finetuned": 7.1928
+    }
+  ],
+  "heatmap_figure": "/home/cypher/LMA/Assignment1/report/figures/hindi_reasoning_attention_heatmaps_compare.png",
+  "summary_figure": "/home/cypher/LMA/Assignment1/report/figures/hindi_reasoning_attention_entropy_distance_compare.png"
+}
