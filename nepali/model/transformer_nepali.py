@@ -212,7 +212,10 @@ class NepaliTransformer(nn.Module):
         loss = None
         if targets is not None:
             # flatten batch and time dims so cross_entropy treats every position as an independent classification example
-            loss = F.cross_entropy(logits.view(-1, self.config.vocab_size), targets.view(-1))
+            # ignore_index=-100 (F.cross_entropy's default sentinel): lets a caller mask out
+            # positions from the loss (e.g. reasoning-finetuning's prompt tokens) by setting their
+            # target to -100; never affects pretraining, whose targets are always real token ids 0..vocab_size-1
+            loss = F.cross_entropy(logits.view(-1, self.config.vocab_size), targets.view(-1), ignore_index=-100)
         return logits, loss
 
     def get_num_params(self) -> int:
