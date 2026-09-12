@@ -48,6 +48,9 @@ Assignment1/
 Datasets, tokenized corpora, and other large binary artifacts are not committed to git.
 
 - **Drive folder (datasets, tokenized corpora):** https://drive.google.com/drive/folders/1TMDi6dwRRbXGT1YDR4Edruh8nqgzgjJb?usp=drive_link
+- **Drive folder (Phase 2 pretrained checkpoints — Model H & Model L `checkpoint.pt`):** https://drive.google.com/drive/u/0/folders/1Bhsjh5UeeqFafXt25KyMT5bbckCPSVJx
+- **Drive folder (Phase 3 finetuned checkpoint — Model H reasoning `checkpoint.pt`):** https://drive.google.com/drive/u/0/folders/1VRnYNlykod2Es4-JoMkS3w9TKvB9RQYr
+- **Drive folder (Phase 3 finetuned checkpoint — Model L reasoning `checkpoint.pt`):** https://drive.google.com/drive/u/0/folders/10H8kpVDFDS1hvd90h077DK-MLJEqORKS
 
 ## Reproduction
 
@@ -115,3 +118,37 @@ myenv/bin/python hindi/tokenizer/scripts/tokenize_dataset_hindi.py   # full-corp
 ```bash
 myenv/bin/python report/make_figures.py    # regenerates every chart in report/Report.md
 ```
+
+### 7. Pretrain and evaluate the language models (Phase 2)
+
+Full detail in [`report/Phase2_Report.md`](report/Phase2_Report.md) and the per-language READMEs
+([`hindi/README.md`](hindi/README.md), [`nepali/README.md`](nepali/README.md)) — architecture,
+Kaggle deployment notes, and checkpoint/resume design.
+
+```bash
+myenv/bin/python hindi/train/build_pretrain_bins_hindi.py    # leak-free train/val/test .bin splits from split_ids.json
+myenv/bin/python hindi/train/train_hindi.py                  # pretraining loop (ran on Kaggle T4 for the full run)
+myenv/bin/python hindi/eval/evaluate_lm_hindi.py             # perplexity / bits-per-byte
+myenv/bin/python hindi/eval/generate_hindi.py                # BLEU / chrF / ROUGE-L, diversity diagnostics
+myenv/bin/python hindi/eval/attention_analysis_hindi.py      # heatmaps, entropy, mean attention distance
+```
+
+Swap `hindi` for `nepali` for Model L — same steps, independent code/data throughout.
+
+### 8. Finetune on synthetic reasoning tasks (Phase 3)
+
+Full detail, results, and analysis in [`report/Phase3_Report.md`](report/Phase3_Report.md).
+
+```bash
+myenv/bin/python hindi/reasoning/generate_reasoning_hindi.py   # synthetic comparative/transitive dataset -> hindi/reasoning/dataset/
+myenv/bin/python hindi/reasoning/prepare_reasoning_hindi.py    # tokenize + masked-loss binary format
+myenv/bin/python hindi/reasoning/train_reasoning_hindi.py \
+    --pretrained_ckpt hindi/train/checkpoints/checkpoint.pt    # finetune from the Phase 2 checkpoint; --max_steps 100 for Nepali (see report -- 1200 overfits)
+myenv/bin/python hindi/reasoning/evaluate_reasoning_hindi.py \
+    --checkpoint hindi/reasoning/checkpoints/checkpoint.pt --tag finetuned   # exact-match accuracy, pretrained vs. finetuned
+myenv/bin/python hindi/reasoning/attention_compare_hindi.py    # pretrained-vs-finetuned attention heatmaps/entropy/distance
+```
+
+Swap `hindi` for `nepali` for Model L (own generator, own vocabulary, own checkpoint — independent
+throughout). Note the Nepali run needs `--max_steps 100 --eval_interval 25 --checkpoint_interval 100`
+(not the default 1200) — see `report/Phase3_Report.md` §3 for why.
