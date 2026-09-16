@@ -1,12 +1,5 @@
 # Bonus (optional) — No-Positional-Embedding Ablation
 
-> **Status: complete.** Pretraining ran to all 15,259 steps (~500M tokens) in a single Kaggle T4
-> session on 2026-09-14, and the full eval suite (perplexity/BPB, generation quality, attention
-> analysis) has been run and compared against the standard model. §2's prediction was written
-> *before* training, deliberately left unedited below, and §4–6 report what was actually found —
-> the headline result is that the prediction was largely **wrong**: removing positional embeddings
-> hurt far less than expected at this scale, and §6 discusses why.
-
 Chosen language: **Hindi (Model H)**. Rationale: keeping the ablation on the higher-resource
 model isolates the effect of removing positional information from the effect of a smaller
 corpus — Model L (Nepali) already differs from Model H along a second axis (sinusoidal vs.
