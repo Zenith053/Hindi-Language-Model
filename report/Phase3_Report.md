@@ -115,6 +115,13 @@ independently re-verified; Nepali: same, with one initially-flagged case manuall
 | **Steps actually used** | **1,200** | **100** |
 | Wall-clock (GPU) | ~13.5 min | ~1.4 min |
 
+![Hindi reasoning finetuning loss curve](figures/hindi_reasoning_loss_curve.png)
+![Nepali reasoning finetuning loss curve](figures/nepali_reasoning_loss_curve.png)
+
+(Nepali's plot is the final, retrained `--max_steps 100` run whose numbers are reported throughout
+this section — the discarded 1,200-step overfitting run discussed just below was a separate,
+earlier run not preserved in `reasoning_loss_history.json`.)
+
 **Nepali required early stopping.** The originally planned 1,200 steps (identical to Hindi)
 overfit badly: validation perplexity bottomed at **8.47 (step 50)** and then climbed steadily to
 **29.19 by step 1,200** while train loss kept dropping (1.79 → 0.18) — a clean overfitting
