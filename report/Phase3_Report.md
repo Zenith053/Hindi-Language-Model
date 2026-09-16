@@ -314,4 +314,4 @@ two checkpoints and plot them side by side rather than one.
 - [x] Pretrain vs. finetune attention comparison
 - [x] Final comparison tables and error analysis
 - [x] Complete final report
-- [ ] README reproduction steps for the reasoning pipeline — pending
+- [x] README reproduction steps for the reasoning pipeline (see [`README.md`](../README.md) §8)
