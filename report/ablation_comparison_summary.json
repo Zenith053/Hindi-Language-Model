@@ -1,0 +1,92 @@
+{
+  "lm_eval": {
+    "standard": {
+      "cross_entropy_nats": 3.4944,
+      "perplexity": 32.9321,
+      "bits_per_byte": 0.5311
+    },
+    "no_positional_embedding": {
+      "cross_entropy_nats": 3.527,
+      "perplexity": 34.0218,
+      "bits_per_byte": 0.5369
+    }
+  },
+  "generation_eval": {
+    "standard": {
+      "greedy": {
+        "bleu": 0.885,
+        "chrf": 11.498,
+        "rouge_l_f1": 0.0033,
+        "repetition_rate": 0.4795,
+        "distinct_1": 0.1263,
+        "distinct_2": 0.2511,
+        "avg_generated_length": 46.97
+      },
+      "temp_0.5": {
+        "bleu": 1.416,
+        "chrf": 15.785,
+        "rouge_l_f1": 0.0029,
+        "repetition_rate": 0.2304,
+        "distinct_1": 0.2089,
+        "distinct_2": 0.5167,
+        "avg_generated_length": 50.69
+      },
+      "temp_1.0": {
+        "bleu": 0.423,
+        "chrf": 17.019,
+        "rouge_l_f1": 0.0051,
+        "repetition_rate": 0.0114,
+        "distinct_1": 0.3849,
+        "distinct_2": 0.8698,
+        "avg_generated_length": 54.61
+      },
+      "temp_1.5": {
+        "bleu": 0.099,
+        "chrf": 17.151,
+        "rouge_l_f1": 0.0,
+        "repetition_rate": 0.0008,
+        "distinct_1": 0.5367,
+        "distinct_2": 0.9815,
+        "avg_generated_length": 58.75
+      }
+    },
+    "no_positional_embedding": {
+      "greedy": {
+        "bleu": 1.188,
+        "chrf": 12.103,
+        "rouge_l_f1": 0.0197,
+        "repetition_rate": 0.4936,
+        "distinct_1": 0.1253,
+        "distinct_2": 0.2658,
+        "avg_generated_length": 50.13
+      },
+      "temp_0.5": {
+        "bleu": 1.422,
+        "chrf": 14.212,
+        "rouge_l_f1": 0.0153,
+        "repetition_rate": 0.2311,
+        "distinct_1": 0.1952,
+        "distinct_2": 0.5025,
+        "avg_generated_length": 49.07
+      },
+      "temp_1.0": {
+        "bleu": 0.973,
+        "chrf": 17.622,
+        "rouge_l_f1": 0.0149,
+        "repetition_rate": 0.0167,
+        "distinct_1": 0.3756,
+        "distinct_2": 0.8622,
+        "avg_generated_length": 55.22
+      },
+      "temp_1.5": {
+        "bleu": 0.148,
+        "chrf": 17.267,
+        "rouge_l_f1": 0.0147,
+        "repetition_rate": 0.0,
+        "distinct_1": 0.5474,
+        "distinct_2": 0.9836,
+        "avg_generated_length": 60.65
+      }
+    }
+  }
+}

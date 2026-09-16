@@ -62,3 +62,9 @@ kaggle.json
 !**/reasoning/reasoning_loss_history.json
 !**/reasoning/results/*.json
 !**/reasoning/attention_compare_*.json
+
+# --- Bonus ablation additions ---
+
+# Same class of exception as above: small deliverables, not large data.
+!**/train/loss_history_nopos.json
+!report/ablation_comparison_summary.json

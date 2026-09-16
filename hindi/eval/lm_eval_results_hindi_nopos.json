@@ -1,0 +1,11 @@
+{
+  "language": "hindi",
+  "variant": "no_positional_embedding_ablation",
+  "checkpoint": "/home/cypher/LMA/Assignment1/hindi/train/checkpoints_nopos/checkpoint.pt",
+  "tokens_scored": 7005952,
+  "test_bytes": 66392314,
+  "bytes_per_token": 9.4773,
+  "cross_entropy_nats": 3.527,
+  "perplexity": 34.0218,
+  "bits_per_byte": 0.5369
+}

@@ -1,0 +1,443 @@
+{
+  "language": "hindi",
+  "variant": "no_positional_embedding_ablation",
+  "checkpoint": "/home/cypher/LMA/Assignment1/hindi/train/checkpoints_nopos/checkpoint.pt",
+  "n_examples": 20,
+  "seq_len": 32,
+  "per_head": [
+    {
+      "layer": 0,
+      "head": 0,
+      "entropy": 2.1544,
+      "mean_distance": 7.9079
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "entropy": 1.9739,
+      "mean_distance": 5.5262
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "entropy": 2.1414,
+      "mean_distance": 7.1128
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "entropy": 2.1101,
+      "mean_distance": 5.9119
+    },
+    {
+      "layer": 0,
+      "head": 4,
+      "entropy": 2.0759,
+      "mean_distance": 5.8067
+    },
+    {
+      "layer": 0,
+      "head": 5,
+      "entropy": 2.3493,
+      "mean_distance": 7.3315
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "entropy": 2.0633,
+      "mean_distance": 6.7326
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "entropy": 2.4284,
+      "mean_distance": 7.6479
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "entropy": 2.4439,
+      "mean_distance": 7.8603
+    },
+    {
+      "layer": 1,
+      "head": 3,
+      "entropy": 2.0859,
+      "mean_distance": 5.4055
+    },
+    {
+      "layer": 1,
+      "head": 4,
+      "entropy": 1.6265,
+      "mean_distance": 4.1405
+    },
+    {
+      "layer": 1,
+      "head": 5,
+      "entropy": 2.2098,
+      "mean_distance": 6.5967
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "entropy": 2.3473,
+      "mean_distance": 7.5922
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "entropy": 2.3219,
+      "mean_distance": 8.1058
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "entropy": 2.1391,
+      "mean_distance": 7.957
+    },
+    {
+      "layer": 2,
+      "head": 3,
+      "entropy": 2.3851,
+      "mean_distance": 6.9912
+    },
+    {
+      "layer": 2,
+      "head": 4,
+      "entropy": 2.3327,
+      "mean_distance": 7.0831
+    },
+    {
+      "layer": 2,
+      "head": 5,
+      "entropy": 2.2217,
+      "mean_distance": 7.6485
+    },
+    {
+      "layer": 3,
+      "head": 0,
+      "entropy": 2.0836,
+      "mean_distance": 6.7416
+    },
+    {
+      "layer": 3,
+      "head": 1,
+      "entropy": 2.3492,
+      "mean_distance": 6.2535
+    },
+    {
+      "layer": 3,
+      "head": 2,
+      "entropy": 2.2907,
+      "mean_distance": 6.8063
+    },
+    {
+      "layer": 3,
+      "head": 3,
+      "entropy": 2.1031,
+      "mean_distance": 3.7431
+    },
+    {
+      "layer": 3,
+      "head": 4,
+      "entropy": 2.3554,
+      "mean_distance": 6.9654
+    },
+    {
+      "layer": 3,
+      "head": 5,
+      "entropy": 2.434,
+      "mean_distance": 7.5708
+    },
+    {
+      "layer": 4,
+      "head": 0,
+      "entropy": 2.0304,
+      "mean_distance": 3.6231
+    },
+    {
+      "layer": 4,
+      "head": 1,
+      "entropy": 1.9766,
+      "mean_distance": 3.9172
+    },
+    {
+      "layer": 4,
+      "head": 2,
+      "entropy": 2.2782,
+      "mean_distance": 6.9248
+    },
+    {
+      "layer": 4,
+      "head": 3,
+      "entropy": 1.9211,
+      "mean_distance": 3.5857
+    },
+    {
+      "layer": 4,
+      "head": 4,
+      "entropy": 1.8386,
+      "mean_distance": 2.6229
+    },
+    {
+      "layer": 4,
+      "head": 5,
+      "entropy": 2.4768,
+      "mean_distance": 8.0825
+    },
+    {
+      "layer": 5,
+      "head": 0,
+      "entropy": 2.1128,
+      "mean_distance": 4.6462
+    },
+    {
+      "layer": 5,
+      "head": 1,
+      "entropy": 1.5804,
+      "mean_distance": 2.0412
+    },
+    {
+      "layer": 5,
+      "head": 2,
+      "entropy": 1.405,
+      "mean_distance": 2.0328
+    },
+    {
+      "layer": 5,
+      "head": 3,
+      "entropy": 2.4304,
+      "mean_distance": 6.9342
+    },
+    {
+      "layer": 5,
+      "head": 4,
+      "entropy": 2.1617,
+      "mean_distance": 5.2809
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "entropy": 2.0199,
+      "mean_distance": 3.7328
+    },
+    {
+      "layer": 6,
+      "head": 0,
+      "entropy": 1.4177,
+      "mean_distance": 2.495
+    },
+    {
+      "layer": 6,
+      "head": 1,
+      "entropy": 1.1885,
+      "mean_distance": 2.7909
+    },
+    {
+      "layer": 6,
+      "head": 2,
+      "entropy": 1.7863,
+      "mean_distance": 4.0969
+    },
+    {
+      "layer": 6,
+      "head": 3,
+      "entropy": 1.5816,
+      "mean_distance": 2.8343
+    },
+    {
+      "layer": 6,
+      "head": 4,
+      "entropy": 1.7827,
+      "mean_distance": 3.2196
+    },
+    {
+      "layer": 6,
+      "head": 5,
+      "entropy": 0.3917,
+      "mean_distance": 1.2598
+    },
+    {
+      "layer": 7,
+      "head": 0,
+      "entropy": 1.7402,
+      "mean_distance": 4.017
+    },
+    {
+      "layer": 7,
+      "head": 1,
+      "entropy": 0.2201,
+      "mean_distance": 1.2336
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "entropy": 1.7929,
+      "mean_distance": 5.1384
+    },
+    {
+      "layer": 7,
+      "head": 3,
+      "entropy": 1.8266,
+      "mean_distance": 7.1305
+    },
+    {
+      "layer": 7,
+      "head": 4,
+      "entropy": 1.7216,
+      "mean_distance": 3.4185
+    },
+    {
+      "layer": 7,
+      "head": 5,
+      "entropy": 1.5379,
+      "mean_distance": 4.101
+    },
+    {
+      "layer": 8,
+      "head": 0,
+      "entropy": 0.8211,
+      "mean_distance": 11.7865
+    },
+    {
+      "layer": 8,
+      "head": 1,
+      "entropy": 1.8444,
+      "mean_distance": 6.9933
+    },
+    {
+      "layer": 8,
+      "head": 2,
+      "entropy": 1.6596,
+      "mean_distance": 5.9903
+    },
+    {
+      "layer": 8,
+      "head": 3,
+      "entropy": 2.0994,
+      "mean_distance": 7.4134
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "entropy": 1.5151,
+      "mean_distance": 3.7241
+    },
+    {
+      "layer": 8,
+      "head": 5,
+      "entropy": 1.4006,
+      "mean_distance": 6.4248
+    },
+    {
+      "layer": 9,
+      "head": 0,
+      "entropy": 1.4871,
+      "mean_distance": 4.691
+    },
+    {
+      "layer": 9,
+      "head": 1,
+      "entropy": 1.1488,
+      "mean_distance": 11.0768
+    },
+    {
+      "layer": 9,
+      "head": 2,
+      "entropy": 1.8896,
+      "mean_distance": 8.0512
+    },
+    {
+      "layer": 9,
+      "head": 3,
+      "entropy": 1.8978,
+      "mean_distance": 6.8968
+    },
+    {
+      "layer": 9,
+      "head": 4,
+      "entropy": 1.3709,
+      "mean_distance": 10.8359
+    },
+    {
+      "layer": 9,
+      "head": 5,
+      "entropy": 1.8747,
+      "mean_distance": 7.8332
+    },
+    {
+      "layer": 10,
+      "head": 0,
+      "entropy": 1.947,
+      "mean_distance": 8.61
+    },
+    {
+      "layer": 10,
+      "head": 1,
+      "entropy": 1.8039,
+      "mean_distance": 6.7761
+    },
+    {
+      "layer": 10,
+      "head": 2,
+      "entropy": 2.1005,
+      "mean_distance": 8.0273
+    },
+    {
+      "layer": 10,
+      "head": 3,
+      "entropy": 1.7246,
+      "mean_distance": 5.4463
+    },
+    {
+      "layer": 10,
+      "head": 4,
+      "entropy": 1.8625,
+      "mean_distance": 7.8147
+    },
+    {
+      "layer": 10,
+      "head": 5,
+      "entropy": 1.9951,
+      "mean_distance": 7.8998
+    },
+    {
+      "layer": 11,
+      "head": 0,
+      "entropy": 2.1808,
+      "mean_distance": 6.7716
+    },
+    {
+      "layer": 11,
+      "head": 1,
+      "entropy": 2.1429,
+      "mean_distance": 7.9913
+    },
+    {
+      "layer": 11,
+      "head": 2,
+      "entropy": 2.0554,
+      "mean_distance": 8.9664
+    },
+    {
+      "layer": 11,
+      "head": 3,
+      "entropy": 2.0816,
+      "mean_distance": 8.4678
+    },
+    {
+      "layer": 11,
+      "head": 4,
+      "entropy": 1.8559,
+      "mean_distance": 6.3052
+    },
+    {
+      "layer": 11,
+      "head": 5,
+      "entropy": 1.9161,
+      "mean_distance": 7.1878
+    }
+  ],
+  "heatmap_figure": "/home/cypher/LMA/Assignment1/report/figures/hindi_nopos_attention_heatmaps.png",
+  "summary_figure": "/home/cypher/LMA/Assignment1/report/figures/hindi_nopos_attention_entropy_distance.png"
+}

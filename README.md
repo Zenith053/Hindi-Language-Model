@@ -2,7 +2,9 @@
 
 Two independent monolingual language models — **Hindi** (`hindi/`, Model H) and **Nepali**
 (`nepali/`, Model L). Full pipeline writeup, decisions, and statistics:
-[`report/Report.md`](report/Report.md).
+[`report/Report.md`](report/Report.md) (Phase 1), [`report/Phase2_Report.md`](report/Phase2_Report.md)
+(Phase 2), [`report/Phase3_Report.md`](report/Phase3_Report.md) (Phase 3, final), and
+[`report/Bonus_Ablation_Report.md`](report/Bonus_Ablation_Report.md) (optional bonus).
 
 ## Repository layout
 
@@ -31,7 +33,10 @@ Assignment1/
 │   │   ├── *_freq_report.json     # token-frequency/examples/unknown-token stats
 │   │   └── scripts/               # build_tokenizer_corpus, train_tokenizer, eval_tokenizer,
 │   │                               # tokenizer_report, tokenize_dataset (all _hindi)
-│   └── logs/
+│   ├── logs/
+│   └── (bonus ablation, Hindi only) model/transformer_hindi_nopos.py, train/train_hindi_nopos.py,
+│       train/kaggle_train_hindi_nopos.ipynb, configs/*_nopos.json, eval/*_hindi_nopos.py,
+│       eval/compare_positional_ablation_hindi.py
 │
 ├── nepali/                        # Model L — same shape as hindi/ (scripts/, dataset/, train/, tokenizer/, logs/)
 │
@@ -152,3 +157,22 @@ myenv/bin/python hindi/reasoning/attention_compare_hindi.py    # pretrained-vs-f
 Swap `hindi` for `nepali` for Model L (own generator, own vocabulary, own checkpoint — independent
 throughout). Note the Nepali run needs `--max_steps 100 --eval_interval 25 --checkpoint_interval 100`
 (not the default 1200) — see `report/Phase3_Report.md` §3 for why.
+
+### 9. Bonus (optional): no-positional-embedding ablation
+
+Retrains Model H (Hindi) with positional embeddings removed entirely — same data, tokenizer,
+architecture, and hyperparameters as the standard run, so the only variable is whether positional
+information is injected at all. Full writeup in
+[`report/Bonus_Ablation_Report.md`](report/Bonus_Ablation_Report.md).
+
+```bash
+myenv/bin/python hindi/train/train_hindi_nopos.py                     # same pretraining loop, transformer_hindi_nopos.py model (ran on Kaggle T4)
+myenv/bin/python hindi/eval/evaluate_lm_hindi_nopos.py                # perplexity / bits-per-byte
+myenv/bin/python hindi/eval/generate_hindi_nopos.py                   # BLEU / chrF / ROUGE-L, diversity diagnostics
+myenv/bin/python hindi/eval/attention_analysis_hindi_nopos.py         # heatmaps, entropy, mean attention distance
+myenv/bin/python hindi/eval/compare_positional_ablation_hindi.py      # side-by-side vs. the standard model -- run last
+```
+
+Kaggle notebook: [`hindi/train/kaggle_train_hindi_nopos.ipynb`](hindi/train/kaggle_train_hindi_nopos.ipynb)
+(mirrors `kaggle_train_hindi.ipynb`; needs its own checkpoint dataset, e.g.
+`lma-hindi-nopos-checkpoints`, kept separate from the standard model's).
