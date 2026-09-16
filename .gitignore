@@ -62,3 +62,10 @@ kaggle.json
 !**/reasoning/reasoning_loss_history.json
 !**/reasoning/results/*.json
 !**/reasoning/attention_compare_*.json
+
+# 2k-vs-5k finetuning data-scale follow-up (report/Phase3_Report.md §4.3) -- same
+# class of exception as above, just under the _5k-suffixed experiment dirs.
+!**/reasoning/dataset_5k/*.jsonl
+!**/reasoning/dataset_5k/reasoning_manifest.json
+!**/reasoning/reasoning_loss_history_5k.json
+!**/reasoning/results_5k/*.json

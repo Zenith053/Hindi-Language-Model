@@ -190,6 +190,56 @@ plausible but incorrect valid name, e.g. predicting `संजय` for a compari
 was `सूरज`; a rare near-miss spelling hallucination was also observed (`सुरज` for `सूरज` — not a
 name in any pool, a genuine minor generation error rather than an exact-match scoring artifact).
 
+### 4.3 Follow-up: does more finetuning data help?
+
+An additional experiment, run after the numbers above were finalized, to test a specific
+hypothesis: was Nepali's overfitting at 1,200 steps (§3) a symptom of too little training data
+(only 2,000 examples), such that more data would have let it survive the full 1,200-step budget
+the way Hindi did? Both models were refinetuned from their **original Phase 2 pretrained
+checkpoints** on a newly generated **5,000-example** train set (same generator, same task-type mix,
+same anti-leakage design — just a larger `TARGET_COUNTS["train"]`), for the same 1,200-step budget
+as Hindi's official run, then evaluated on that run's own held-out `test_seen`/`test_novel_structure`
+splits.
+
+![Reasoning finetuning accuracy: 2,000 vs. 5,000 training examples](figures/reasoning_data_scale_accuracy.png)
+![Reasoning finetuning validation loss: 2,000 vs. 5,000 training examples](figures/reasoning_data_scale_loss_curves.png)
+
+| | Hindi 2k (official) | Hindi 5k (follow-up) | Nepali 2k (official, 100 steps) | Nepali 5k (follow-up, 1,200 steps) |
+|---|---:|---:|---:|---:|
+| Overall accuracy | 62.2% | 62.6% | 21.5% | 8.0% |
+| Val ppl: bottom → step-1200 | healthy, non-monotonic 2.06–2.6 band | healthy, non-monotonic band, ends 1.97 | 8.47 (step 50) → 29.19 | 9.49 (step 50) → **26.74** |
+
+**Hindi: no change.** More data didn't move accuracy in either direction (62.2% → 62.6%, within
+noise) — consistent with Hindi never having been data-starved or overfitting at 2,000 examples in
+the first place.
+
+**Nepali: more data did *not* fix the overfitting — the curve shape is nearly identical to the
+official run, and it still bottoms out at step 50** (9.49 vs. 8.47 ppl) regardless of having 2.5x
+more unique examples. Forced to run the same 1,200 steps as Hindi, Nepali's 5k run scores *worse*
+(8.0%) than even the discarded, degenerate 2k/1,200-step run (9.45%, §3) — this rules out "not
+enough data" as the cause of Nepali's instability. The actual fix remains what §3 already used:
+**fewer steps** (early stopping around the step-50 minimum), not more examples. This points to the
+answer space itself being the bottleneck — a small, low-entropy set of candidate answers (a
+handful of entity names plus "बराबर") that the model can start overfitting to almost immediately,
+independent of how many differently-worded prompts wrap around it.
+
+**A direct confirmation of the §4.1 "बराबर" hypothesis.** §4.1 attributed Hindi's over-prediction
+of "बराबर" and Nepali's complete non-prediction of it to *how many stable training steps* each
+model got (1,200 vs. 100), not a language-specific difference. This follow-up tests that directly:
+when Nepali is also run for the full 1,200 steps, it **does** start predicting "बराबर" — in fact
+far more aggressively than Hindi (91.3% of `test_novel_structure` predictions are "बराबर" when the
+true rate is only 8.7%, vs. Hindi's 50.7%/6.0% at the same step count). This is not the model
+getting better at detecting ties — accuracy on genuine true-tie cases jumps to 76.9–92.3% purely
+because the model is now guessing "बराबर" on the large majority of *all* examples, ties or not; it's
+the same overfitting collapse responsible for the accuracy drop above, observed from a different
+angle. It confirms the step-count explanation and rules out a tokenizer- or architecture-level
+reason Nepali "can't" learn the tie concept.
+
+Code/data for this follow-up (not part of the official Phase 3 deliverable, kept alongside it for
+transparency): `{hindi,nepali}/reasoning/dataset_5k/`, `results_5k/`, `reasoning_loss_history_5k.json`,
+and [`report/compare_reasoning_data_scale.py`](compare_reasoning_data_scale.py) (regenerates both
+figures above).
+
 ## 5. Attention analysis, pretrained vs. finetuned (§3.2)
 
 Reuses the Phase 2 attention toolkit (`CausalSelfAttention.last_attn`, entropy, mean attention
@@ -230,7 +280,7 @@ queries but a sharp spike back to position 0. Others (e.g. Hindi late-layer head
 show clear content-based, non-positional focus. Finetuning here amplifies existing content-based
 heads slightly rather than creating new local/positional structure from scratch.
 
-## 6. Final report — required questions (§3.3)
+## 6. Final report 
 
 ### 6.1 How did data scale and quality differ between Model H and Model L?
 
@@ -306,12 +356,3 @@ is built directly from `hindi/eval/attention_analysis_hindi.py` / `nepali/eval/a
 approach (same `collect_attn`/`entropy_and_distance`/heatmap-plotting functions), extended to load
 two checkpoints and plot them side by side rather than one.
 
-## 8. Deliverables checklist
-
-- [x] Reasoning data prep / generation scripts, finetune scripts, configs (both languages)
-- [x] Finetuned checkpoints (H and L) via Google Drive links
-- [x] Finetuning logs, metrics, qualitative examples
-- [x] Pretrain vs. finetune attention comparison
-- [x] Final comparison tables and error analysis
-- [x] Complete final report
-- [x] README reproduction steps for the reasoning pipeline (see [`README.md`](../README.md) §8)
