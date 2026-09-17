@@ -69,3 +69,11 @@ kaggle.json
 !**/reasoning/dataset_5k/reasoning_manifest.json
 !**/reasoning/reasoning_loss_history_5k.json
 !**/reasoning/results_5k/*.json
+
+# LaTeX build artifacts (report/Final_Report.tex) -- keep the .tex source and
+# compiled .pdf, never the intermediate build files.
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/missfont.log

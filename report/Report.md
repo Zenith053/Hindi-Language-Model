@@ -89,7 +89,7 @@ output, implemented in [`data_preprocessing/`](../data_preprocessing/):
    the length/script floor, then **SHA-256 exact-dedup**, global across all sources for that
    language.
 3. **Near-duplicate removal** (`near_dedup_{hindi,nepali}.py`) — MinHash + LSH, 5-word shingles,
-   Jaccard ≥ 0.6, on documents with ≥50 words (shorter bulk-import fragments are already
+   Jaccard ≥ 0.6, on documents with ≥35 words (shorter bulk-import fragments are already
    exact-deduped and pass through). `num_perm=64` for Hindi, `num_perm=64` for Nepali (reduced to
    fit available RAM against Nepali's larger ~2.5M-doc eligible pool).
 4. **Profanity & artifact cleanup** (Hindi only — `remove_profanity_hindi.py`,
@@ -152,8 +152,6 @@ direct per-source view of the cleaning pipeline's effect:
 genuine duplication in that bulk import).
 
 ### Manual vs. downloaded split
-
-![Manual-collection share vs. the 20% requirement](figures/manual_vs_downloaded.png)
 
 | | Hindi | Nepali |
 |---|---:|---:|
